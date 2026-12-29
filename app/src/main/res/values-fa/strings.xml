@@ -295,7 +295,7 @@
     <string name="unified_section_title_fmt">تسویه یکپارچه — ارز اصلی: %1$s</string>
     <string name="calc_table_button">جدول محاسبات</string>
     <string name="calc_table_title">جدول محاسبات</string>
-    <string name="calc_table_subtitle_fmt">%1$s • %2$s</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
     <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
     <string name="calc_col_expense"># / شرح خرید</string>
     <string name="calc_col_impact_expense"># / شرح خرید — اثر</string>

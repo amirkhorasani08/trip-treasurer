@@ -39,7 +39,7 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToLong
 
-private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.0-calculations.xlsx"
+private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.1-calculations.xlsx"
 private const val CALC_IMAGE_FILE_NAME = "calculation_table.png"
 
 /** Width of the first (# / expense) column and of each family column, in dp. */
@@ -70,12 +70,18 @@ internal fun openCalculationTableDialog(ctx: Context, trip: Trip) {
     }
     db.btnCalcClose.setOnClickListener { dialog.dismiss() }
     dialog.setOnShowListener {
-        // Near full-screen width so the table has room for several family columns at once.
+        // Near full-screen width (96%) so the table fills the dialog and has room for
+        // several family columns at once.
         val dm = ctx.resources.displayMetrics
+        val width = (dm.widthPixels * 0.96f).toInt().coerceAtLeast(1)
         val height = (dm.heightPixels * 0.90f).toInt().coerceAtLeast(1)
-        dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, height)
-        // In RTL the HorizontalScrollView must start at its start edge (the # / expense column).
-        db.scrollArea.post { db.scrollArea.scrollTo(0, 0) }
+        dialog.window?.setLayout(width, height)
+        // In RTL, scrollX 0 is the LEFT edge on some devices — explicitly scroll to the
+        // start (right-most) edge so the # / expense column is shown first.
+        db.scrollArea.post {
+            if (isRtl) db.scrollArea.fullScroll(View.FOCUS_RIGHT)
+            else db.scrollArea.scrollTo(0, 0)
+        }
     }
     dialog.show()
 }
@@ -115,6 +121,10 @@ internal fun buildCalculationTablesView(
 ): LinearLayout {
     val root = LinearLayout(ctx)
     root.orientation = LinearLayout.VERTICAL
+    // Never let the table wrapper collapse narrower than the full summed column width.
+    val famCount = maxOf(1, trip.families.size)
+    root.minimumWidth = Ui.dp(ctx, TABLE_FIRST_COL_DP + TABLE_FAMILY_COL_DP * famCount).toInt() +
+        Ui.dp(ctx, 8f).toInt()
     for ((i, g) in groups.withIndex()) {
         val title = TextView(ctx)
         title.text = ctx.getString(

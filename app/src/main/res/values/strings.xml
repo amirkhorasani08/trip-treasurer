@@ -295,7 +295,7 @@
     <string name="unified_section_title_fmt">Unified settlement — base: %1$s</string>
     <string name="calc_table_button">Calculation table</string>
     <string name="calc_table_title">Calculation table</string>
-    <string name="calc_table_subtitle_fmt">%1$s • %2$s</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
     <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
     <string name="calc_col_expense"># / Expense</string>
     <string name="calc_col_impact_expense"># / Expense — impact</string>

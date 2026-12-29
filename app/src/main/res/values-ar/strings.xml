@@ -189,4 +189,85 @@
     <string name="report_settlement_line">• %1$s يدفع %2$s إلى %3$s</string>
     <string name="report_all_settled">جميع الحسابات مسواة.</string>
     <string name="report_footer">صُنع بواسطة trip treasurer</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">نوع التقويم</string>
+    <string name="section_calendar_desc">التقويم المستخدم لعرض تواريخ المشتريات واختيارها</string>
+    <string name="calendar_auto">تلقائي (حسب اللغة)</string>
+    <string name="calendar_jalali">شمسي (هجري شمسي)</string>
+    <string name="calendar_hijri">قمري (هجري قمري)</string>
+    <string name="calendar_gregorian">ميلادي</string>
+    <string name="calendar_short_jalali">شمسي</string>
+    <string name="calendar_short_hijri">قمري</string>
+    <string name="calendar_short_gregorian">ميلادي</string>
+    <string name="calendar_active_fmt">التقويم: %1$s</string>
+    <string name="date_full_fmt">%1$s %2$s %3$s</string>
+    <string name="date_year">السنة</string>
+    <string name="date_month">الشهر</string>
+    <string name="date_day">اليوم</string>
+    <string name="expense_date_hint">التاريخ</string>
+    <string name="dialog_date_picker_title">اختيار التاريخ</string>
+    <string-array name="months_jalali">
+        <item>فارفردين</item>
+        <item>أرديبهشت</item>
+        <item>خرداد</item>
+        <item>تير</item>
+        <item>مرداد</item>
+        <item>شهريور</item>
+        <item>مهر</item>
+        <item>آبان</item>
+        <item>آذر</item>
+        <item>دي</item>
+        <item>بهمن</item>
+        <item>اسفند</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">وزن حصة كل طفل</string>
+    <string name="child_weight_short_hint">الوزن</string>
+    <string name="child_ordinal_1">الطفل الأول</string>
+    <string name="child_ordinal_2">الطفل الثاني</string>
+    <string name="child_ordinal_3">الطفل الثالث</string>
+    <string name="child_ordinal_4">الطفل الرابع</string>
+    <string name="child_ordinal_5">الطفل الخامس</string>
+    <string name="child_ordinal_n_fmt">الطفل %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">مشاركة التسوية</string>
+    <string name="share_choice_hint">اختر ما تريد مشاركته من تبويب التسوية</string>
+    <string name="share_option_text">نص التقرير</string>
+    <string name="share_option_text_desc">تقرير الرحلة كاملًا كنص عادي</string>
+    <string name="share_option_image">صورة (لقطة شاشة)</string>
+    <string name="share_option_image_desc">صورة ملخص التسوية والتحويلات</string>
+    <string name="share_image_chooser_title">مشاركة صورة التسوية</string>
+    <string name="share_image_subject">التسوية — trip treasurer</string>
+    <string name="share_image_error">تعذر إنشاء صورة التسوية.</string>
 </resources>

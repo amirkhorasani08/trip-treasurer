@@ -20,6 +20,8 @@ import com.amirkhorasani.triptreasurer.databinding.DialogSettingsBinding
 import com.amirkhorasani.triptreasurer.databinding.DialogTripEditBinding
 import com.amirkhorasani.triptreasurer.databinding.DialogTripsBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemTripBinding
+import com.amirkhorasani.triptreasurer.util.CalendarPrefs
+import com.amirkhorasani.triptreasurer.util.CalendarType
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Texts
 import com.amirkhorasani.triptreasurer.util.ThemeManager
@@ -297,6 +299,25 @@ class MainActivity : AppCompatActivity() {
             prefs.edit().putString(KEY_LANG_CHOICE, choice).apply()
             dialog.dismiss()
             applyLanguage(choice)
+        }
+
+        when (CalendarPrefs.selected(this)) {
+            CalendarType.AUTO -> db.radioCalAuto.isChecked = true
+            CalendarType.JALALI -> db.radioCalJalali.isChecked = true
+            CalendarType.HIJRI -> db.radioCalHijri.isChecked = true
+            CalendarType.GREGORIAN -> db.radioCalGregorian.isChecked = true
+        }
+        db.radioGroupCalendar.setOnCheckedChangeListener { _, checkedId ->
+            val cal = when (checkedId) {
+                R.id.radioCalJalali -> CalendarType.JALALI
+                R.id.radioCalHijri -> CalendarType.HIJRI
+                R.id.radioCalGregorian -> CalendarType.GREGORIAN
+                else -> CalendarType.AUTO
+            }
+            if (cal == CalendarPrefs.selected(this)) return@setOnCheckedChangeListener
+            CalendarPrefs.set(this, cal)
+            dialog.dismiss()
+            recreate()
         }
 
         db.btnResetAll.setOnClickListener {

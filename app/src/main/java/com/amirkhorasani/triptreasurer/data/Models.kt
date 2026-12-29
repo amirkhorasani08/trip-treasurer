@@ -7,14 +7,30 @@ data class Family(
     var children: Int,
     var allFull: Boolean,
     var childWeight: Double,
-    var phoneNumber: String = ""
+    var phoneNumber: String = "",
+    /** Optional per-child weights (index 0 = first child). Missing entries fall back to [childWeight]. */
+    var childWeights: MutableList<Double> = mutableListOf()
 ) {
     val peopleCount: Int
         get() = adults + children
 
+    /** Weight of the zero-based child: its own weight if set, otherwise the family default. */
+    fun childWeightAt(index: Int): Double = childWeights.getOrNull(index) ?: childWeight
+
+    /** Effective weight of every child (length = children count). */
+    fun effectiveChildWeights(): List<Double> {
+        if (children <= 0) return emptyList()
+        return (0 until children).map { childWeightAt(it) }
+    }
+
     /** Effective share units for this family. */
     val shares: Double
-        get() = if (allFull) (adults + children).toDouble() else adults * 1.0 + children * childWeight
+        get() {
+            if (allFull) return (adults + children).toDouble()
+            var total = adults * 1.0
+            for (i in 0 until children) total += childWeightAt(i)
+            return total
+        }
 }
 
 data class Expense(

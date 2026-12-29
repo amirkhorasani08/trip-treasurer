@@ -69,9 +69,12 @@ object Num {
 
 /** Locale-aware display formatting (Persian digits for Persian, Latin digits otherwise). */
 object Fmt {
+    fun languageCode(ctx: Context): String {
+        return ctx.resources.configuration.locales[0].language
+    }
+
     fun isPersian(ctx: Context): Boolean {
-        val loc = ctx.resources.configuration.locales[0]
-        return loc.language == "fa"
+        return languageCode(ctx) == "fa"
     }
 
     fun digits(ctx: Context, s: String): String = if (isPersian(ctx)) Num.toPersianDigits(s) else s

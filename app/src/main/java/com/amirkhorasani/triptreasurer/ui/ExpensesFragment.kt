@@ -1,5 +1,6 @@
 package com.amirkhorasani.triptreasurer.ui
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,9 +16,14 @@ import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Expense
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
+import com.amirkhorasani.triptreasurer.databinding.DialogDatePickerBinding
 import com.amirkhorasani.triptreasurer.databinding.DialogExpenseBinding
 import com.amirkhorasani.triptreasurer.databinding.FragmentExpensesBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemExpenseBinding
+import com.amirkhorasani.triptreasurer.util.CalDate
+import com.amirkhorasani.triptreasurer.util.CalendarPrefs
+import com.amirkhorasani.triptreasurer.util.CalendarType
+import com.amirkhorasani.triptreasurer.util.DateCalc
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
@@ -150,6 +156,24 @@ class ExpensesFragment : Fragment() {
             db.etExpenseNote.setText(existing.note)
         }
 
+        // ---- Expense date field (using the active effective calendar) ----
+        val effectiveCal = CalendarPrefs.effective(ctx)
+        var selectedDateMillis = existing?.createdAt?.takeIf { it > 0L } ?: System.currentTimeMillis()
+        fun renderDateField() {
+            db.etExpenseDate.setText(DateCalc.format(ctx, selectedDateMillis, effectiveCal))
+            db.tilExpenseDate.helperText = ctx.getString(R.string.calendar_active_fmt, DateCalc.shortLabel(ctx, effectiveCal))
+        }
+        renderDateField()
+        val openDatePicker = View.OnClickListener {
+            showDatePickerDialog(ctx, selectedDateMillis, effectiveCal) { picked ->
+                selectedDateMillis = picked
+                renderDateField()
+            }
+        }
+        db.etExpenseDate.setOnClickListener(openDatePicker)
+        db.tilExpenseDate.setOnClickListener(openDatePicker)
+        db.tilExpenseDate.setStartIconOnClickListener { openDatePicker.onClick(null) }
+
         val dialog = MaterialAlertDialogBuilder(ctx)
             .setTitle(if (existing == null) R.string.dialog_add_expense_title else R.string.dialog_edit_expense_title)
             .setView(db.root)
@@ -218,7 +242,7 @@ class ExpensesFragment : Fragment() {
                             payerFamilyId = finalPayer,
                             participantIds = participants,
                             note = note,
-                            createdAt = System.currentTimeMillis()
+                            createdAt = selectedDateMillis
                         )
                     )
                 } else {
@@ -227,6 +251,7 @@ class ExpensesFragment : Fragment() {
                     existing.payerFamilyId = finalPayer
                     existing.participantIds = participants
                     existing.note = note
+                    existing.createdAt = selectedDateMillis
                     TripRepository.updateExpense()
                 }
                 dialog.dismiss()
@@ -248,6 +273,91 @@ class ExpensesFragment : Fragment() {
             }
             .show()
     }
+}
+
+private fun showDatePickerDialog(
+    ctx: Context,
+    initialMillis: Long,
+    type: CalendarType,
+    onPicked: (Long) -> Unit
+) {
+    val db = DialogDatePickerBinding.inflate(LayoutInflater.from(ctx))
+    val initial = DateCalc.fromMillis(initialMillis, type)
+    val monthNames = DateCalc.monthNames(ctx, type)
+    val baseYear = initial.year - 100
+    val yearCount = 151
+
+    db.tvDatePickerCalendar.text = ctx.getString(R.string.calendar_active_fmt, DateCalc.shortLabel(ctx, type))
+
+    db.npMonth.minValue = 0
+    db.npMonth.maxValue = 11
+    db.npMonth.displayedValues = monthNames
+    db.npMonth.wrapSelectorWheel = false
+
+    db.npYear.minValue = baseYear
+    db.npYear.maxValue = baseYear + yearCount - 1
+    db.npYear.displayedValues = Array(yearCount) { Fmt.digits(ctx, (baseYear + it).toString()) }
+    db.npYear.wrapSelectorWheel = false
+
+    db.npDay.wrapSelectorWheel = false
+
+    var selYear = initial.year.coerceIn(db.npYear.minValue, db.npYear.maxValue)
+    var selMonth = initial.month.coerceIn(1, 12)
+    var selDay = initial.day.coerceIn(1, DateCalc.monthLength(type, selYear, selMonth))
+    var updating = false
+
+    fun applyDayRange() {
+        val maxDay = DateCalc.monthLength(type, selYear, selMonth)
+        if (selDay > maxDay) selDay = maxDay
+        if (selDay < 1) selDay = 1
+        db.npDay.minValue = 1
+        db.npDay.maxValue = maxDay
+        db.npDay.displayedValues = Array(maxDay) { Fmt.digits(ctx, (it + 1).toString()) }
+        db.npDay.value = selDay
+    }
+
+    fun updatePreview() {
+        val monthName = monthNames.getOrElse(selMonth - 1) { "" }
+        db.tvDatePickerPreview.text = DateCalc.formatParts(ctx, selYear, selDay, monthName)
+    }
+
+    updating = true
+    db.npMonth.value = selMonth - 1
+    db.npYear.value = selYear
+    applyDayRange()
+    updating = false
+    updatePreview()
+
+    db.npMonth.setOnValueChangedListener { _, _, newVal ->
+        if (updating) return@setOnValueChangedListener
+        selMonth = newVal + 1
+        updating = true
+        applyDayRange()
+        updating = false
+        updatePreview()
+    }
+    db.npYear.setOnValueChangedListener { _, _, newVal ->
+        if (updating) return@setOnValueChangedListener
+        selYear = newVal
+        updating = true
+        applyDayRange()
+        updating = false
+        updatePreview()
+    }
+    db.npDay.setOnValueChangedListener { _, _, newVal ->
+        if (updating) return@setOnValueChangedListener
+        selDay = newVal
+        updatePreview()
+    }
+
+    MaterialAlertDialogBuilder(ctx)
+        .setTitle(R.string.dialog_date_picker_title)
+        .setView(db.root)
+        .setNegativeButton(R.string.cancel, null)
+        .setPositiveButton(R.string.ok) { _, _ ->
+            onPicked(DateCalc.toMillis(CalDate(selYear, selMonth, selDay), type))
+        }
+        .show()
 }
 
 private class ExpenseAdapter(

@@ -189,4 +189,85 @@
     <string name="report_settlement_line">• %1$s باید %2$s به %3$s بپردازد</string>
     <string name="report_all_settled">همه حساب‌ها تسویه است.</string>
     <string name="report_footer">ساخته‌شده با trip treasurer</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">نوع تقویم</string>
+    <string name="section_calendar_desc">تقویم نمایش و انتخاب تاریخ خریدها</string>
+    <string name="calendar_auto">خودکار (بر اساس زبان)</string>
+    <string name="calendar_jalali">شمسی (هجری خورشیدی)</string>
+    <string name="calendar_hijri">قمری (هجری قمری)</string>
+    <string name="calendar_gregorian">میلادی</string>
+    <string name="calendar_short_jalali">شمسی (جلالی)</string>
+    <string name="calendar_short_hijri">قمری (هجری)</string>
+    <string name="calendar_short_gregorian">میلادی</string>
+    <string name="calendar_active_fmt">تقویم: %1$s</string>
+    <string name="date_full_fmt">%1$s %2$s %3$s</string>
+    <string name="date_year">سال</string>
+    <string name="date_month">ماه</string>
+    <string name="date_day">روز</string>
+    <string name="expense_date_hint">تاریخ</string>
+    <string name="dialog_date_picker_title">انتخاب تاریخ</string>
+    <string-array name="months_jalali">
+        <item>فروردین</item>
+        <item>اردیبهشت</item>
+        <item>خرداد</item>
+        <item>تیر</item>
+        <item>مرداد</item>
+        <item>شهریور</item>
+        <item>مهر</item>
+        <item>آبان</item>
+        <item>آذر</item>
+        <item>دی</item>
+        <item>بهمن</item>
+        <item>اسفند</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربیع‌الاول</item>
+        <item>ربیع‌الثانی</item>
+        <item>جمادی‌الاول</item>
+        <item>جمادی‌الثانی</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذی‌القعده</item>
+        <item>ذی‌الحجه</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>ژانویه</item>
+        <item>فوریه</item>
+        <item>مارس</item>
+        <item>آوریل</item>
+        <item>مه</item>
+        <item>ژوئن</item>
+        <item>ژوئیه</item>
+        <item>اوت</item>
+        <item>سپتامبر</item>
+        <item>اکتبر</item>
+        <item>نوامبر</item>
+        <item>دسامبر</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">ضریب سهم هر کودک</string>
+    <string name="child_weight_short_hint">ضریب</string>
+    <string name="child_ordinal_1">کودک اول</string>
+    <string name="child_ordinal_2">کودک دوم</string>
+    <string name="child_ordinal_3">کودک سوم</string>
+    <string name="child_ordinal_4">کودک چهارم</string>
+    <string name="child_ordinal_5">کودک پنجم</string>
+    <string name="child_ordinal_n_fmt">کودک %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">اشتراک‌گذاری تسویه حساب</string>
+    <string name="share_choice_hint">انتخاب کنید چه چیزی از تب تسویه حساب ارسال شود</string>
+    <string name="share_option_text">متن گزارش</string>
+    <string name="share_option_text_desc">کل گزارش سفر به‌صورت متن ساده</string>
+    <string name="share_option_image">عکس (اسکرین‌شات)</string>
+    <string name="share_option_image_desc">تصویر خلاصه تسویه حساب و پرداخت‌ها</string>
+    <string name="share_image_chooser_title">اشتراک‌گذاری تصویر تسویه</string>
+    <string name="share_image_subject">تسویه حساب — trip treasurer</string>
+    <string name="share_image_error">ساخت تصویر تسویه حساب ممکن نشد.</string>
 </resources>

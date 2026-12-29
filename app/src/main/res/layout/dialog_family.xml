@@ -94,6 +94,23 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
+            android:id="@+id/tvChildWeightsLabel"
+            style="@style/TextCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/child_weights_label"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/containerChildWeights"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tvFamilyPreview"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

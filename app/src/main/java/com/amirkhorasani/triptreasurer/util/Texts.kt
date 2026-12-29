@@ -5,9 +5,6 @@ import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Family
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 import kotlin.math.roundToLong
 
 object Texts {
@@ -17,22 +14,27 @@ object Texts {
             parts.add(ctx.getString(R.string.family_detail_adults, Fmt.count(ctx, f.adults)))
         }
         if (f.children > 0) {
-            val w = if (f.allFull) 1.0 else f.childWeight
-            parts.add(ctx.getString(R.string.family_detail_children, Fmt.count(ctx, f.children), Fmt.share(ctx, w)))
+            parts.add(ctx.getString(R.string.family_detail_children, Fmt.count(ctx, f.children), childWeightsText(ctx, f)))
         }
         if (parts.isEmpty()) return ctx.getString(R.string.family_detail_empty)
         return ctx.getString(R.string.family_detail_total, parts.joinToString(" + "), Fmt.share(ctx, f.shares))
     }
 
-    fun formatDate(ctx: Context, millis: Long): String {
-        val cal = Calendar.getInstance()
-        cal.timeInMillis = millis
-        if (Fmt.isPersian(ctx)) {
-            val j = toJalali(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH))
-            return Num.toPersianDigits(String.format(Locale.US, "%04d/%02d/%02d", j.first, j.second, j.third))
-        }
-        return SimpleDateFormat("yyyy/MM/dd", Locale.US).format(cal.time)
+    /**
+     * Human-readable child weights: one value when all children share the same weight,
+     * otherwise the individual list (e.g. "0.5, 0.25").
+     */
+    fun childWeightsText(ctx: Context, f: Family): String {
+        if (f.children <= 0) return ""
+        if (f.allFull) return Fmt.share(ctx, 1.0)
+        val weights = f.effectiveChildWeights()
+        val distinct = weights.distinct()
+        if (distinct.size <= 1) return Fmt.share(ctx, weights.firstOrNull() ?: f.childWeight)
+        val sep = ctx.getString(R.string.list_separator)
+        return weights.joinToString(sep) { Fmt.share(ctx, it) }
     }
+
+    fun formatDate(ctx: Context, millis: Long): String = DateCalc.format(ctx, millis)
 
     /** Gregorian to Jalali (Solar Hijri) date conversion. */
     fun toJalali(gy0: Int, gm: Int, gd: Int): Triple<Int, Int, Int> {

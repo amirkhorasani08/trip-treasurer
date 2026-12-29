@@ -121,6 +121,14 @@ object TripRepository {
         val list = mutableListOf<Family>()
         for (j in 0 until arr.length()) {
             val fo = arr.getJSONObject(j)
+            val weights = mutableListOf<Double>()
+            val weightsArr = fo.optJSONArray("childWeights")
+            if (weightsArr != null) {
+                for (k in 0 until weightsArr.length()) {
+                    val w = weightsArr.optDouble(k, Double.NaN)
+                    if (!w.isNaN() && w.isFinite() && w > 0.0 && w <= 1.0) weights.add(w)
+                }
+            }
             list.add(
                 Family(
                     id = fo.optString("id", UUID.randomUUID().toString()),
@@ -129,7 +137,8 @@ object TripRepository {
                     children = fo.optInt("children", 0).coerceAtLeast(0),
                     allFull = fo.optBoolean("allFull", false),
                     childWeight = fo.optDouble("childWeight", 0.5).let { if (it.isNaN() || it <= 0.0 || it > 1.0) 0.5 else it },
-                    phoneNumber = fo.optString("phoneNumber", "")
+                    phoneNumber = fo.optString("phoneNumber", ""),
+                    childWeights = weights
                 )
             )
         }
@@ -186,6 +195,7 @@ object TripRepository {
             fo.put("allFull", f.allFull)
             fo.put("childWeight", f.childWeight)
             fo.put("phoneNumber", f.phoneNumber)
+            fo.put("childWeights", JSONArray(f.childWeights))
             famArr.put(fo)
         }
         o.put("families", famArr)
@@ -337,6 +347,8 @@ object TripRepository {
         for (f in trip.families) {
             f.allFull = false
             f.childWeight = weight
+            // Applying a global weight resets individual child weights uniformly.
+            f.childWeights.clear()
         }
         save()
         notifyChanged()

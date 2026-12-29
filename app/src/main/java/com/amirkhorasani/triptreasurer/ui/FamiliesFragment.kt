@@ -23,6 +23,7 @@ import com.amirkhorasani.triptreasurer.data.Family
 import com.amirkhorasani.triptreasurer.data.TripRepository
 import com.amirkhorasani.triptreasurer.databinding.DialogFamilyBinding
 import com.amirkhorasani.triptreasurer.databinding.FragmentFamiliesBinding
+import com.amirkhorasani.triptreasurer.databinding.ItemChildWeightBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemFamilyBinding
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
@@ -209,23 +210,6 @@ class FamiliesFragment : Fragment() {
         val db = DialogFamilyBinding.inflate(layoutInflater)
         activeFamilyDialog = db
 
-        fun updatePreview() {
-            val adults = Num.parseInt(db.etAdults.text?.toString()) ?: 0
-            val children = Num.parseInt(db.etChildren.text?.toString()) ?: 0
-            val allFull = db.switchFamilyAllFull.isChecked
-            val parsed = Num.parseDouble(db.etFamilyChildWeight.text?.toString())
-            val w = if (allFull) 1.0 else if (parsed != null && parsed > 0.0 && parsed <= 1.0) parsed else trip.childWeight
-            val temp = Family(
-                id = "",
-                name = "",
-                adults = adults.coerceAtLeast(0),
-                children = children.coerceAtLeast(0),
-                allFull = allFull,
-                childWeight = w
-            )
-            db.tvFamilyPreview.text = Texts.familyDetail(ctx, temp)
-        }
-
         if (existing != null) {
             db.etFamilyName.setText(existing.name)
             db.etAdults.setText(Fmt.count(ctx, existing.adults))
@@ -242,6 +226,71 @@ class FamiliesFragment : Fragment() {
             db.switchFamilyAllFull.isChecked = trip.allFull
         }
 
+        fun typedDefaultWeight(): Double {
+            val parsed = Num.parseDouble(db.etFamilyChildWeight.text?.toString())
+            return if (parsed != null && parsed > 0.0 && parsed <= 1.0) parsed else trip.childWeight
+        }
+
+        // Keeps typed per-child weights when the children count changes while editing.
+        val weightMemory = mutableListOf<Double>()
+        if (existing != null) {
+            for (w in existing.childWeights) if (w.isFinite() && w > 0.0 && w <= 1.0) weightMemory.add(w)
+            while (weightMemory.size < existing.children) weightMemory.add(existing.childWeight)
+        }
+        var lastDefaultWeight = typedDefaultWeight()
+        val childRows = mutableListOf<ItemChildWeightBinding>()
+        var renderingRows = false
+
+        fun updatePreview() {
+            val adults = (Num.parseInt(db.etAdults.text?.toString()) ?: 0).coerceAtLeast(0)
+            val children = (Num.parseInt(db.etChildren.text?.toString()) ?: 0).coerceAtLeast(0)
+            val allFull = db.switchFamilyAllFull.isChecked
+            val defW = typedDefaultWeight()
+            val weights = MutableList(children) { idx ->
+                val w = weightMemory.getOrNull(idx)
+                if (w != null && w.isFinite() && w > 0.0 && w <= 1.0) w else defW
+            }
+            val temp = Family(
+                id = "",
+                name = "",
+                adults = adults,
+                children = children,
+                allFull = allFull,
+                childWeight = defW,
+                childWeights = weights
+            )
+            db.tvFamilyPreview.text = Texts.familyDetail(ctx, temp)
+        }
+
+        fun renderChildRows() {
+            renderingRows = true
+            db.containerChildWeights.removeAllViews()
+            childRows.clear()
+            val count = (Num.parseInt(db.etChildren.text?.toString()) ?: 0).coerceIn(0, 99)
+            val allFull = db.switchFamilyAllFull.isChecked
+            while (weightMemory.size < count) weightMemory.add(typedDefaultWeight())
+            val show = !allFull && count >= 1
+            db.tvChildWeightsLabel.isVisible = show
+            db.containerChildWeights.isVisible = show
+            if (show) {
+                for (i in 0 until count) {
+                    val row = ItemChildWeightBinding.inflate(layoutInflater, db.containerChildWeights, false)
+                    row.tvChildWeightLabel.text = childOrdinalLabel(ctx, i + 1)
+                    row.etChildWeight.setText(Fmt.share(ctx, weightMemory[i]))
+                    row.etChildWeight.doAfterTextChanged { text ->
+                        if (renderingRows) return@doAfterTextChanged
+                        val w = Num.parseDouble(text?.toString())
+                        if (w != null && w.isFinite()) weightMemory[i] = w
+                        row.tilChildWeight.error = null
+                        updatePreview()
+                    }
+                    db.containerChildWeights.addView(row.root)
+                    childRows.add(row)
+                }
+            }
+            renderingRows = false
+        }
+
         fun syncWeightField() {
             val enabled = !db.switchFamilyAllFull.isChecked
             db.tilFamilyChildWeight.isEnabled = enabled
@@ -252,11 +301,34 @@ class FamiliesFragment : Fragment() {
 
         db.switchFamilyAllFull.setOnCheckedChangeListener { _, _ ->
             syncWeightField()
+            renderChildRows()
             updatePreview()
         }
         db.etAdults.doAfterTextChanged { updatePreview() }
-        db.etChildren.doAfterTextChanged { updatePreview() }
-        db.etFamilyChildWeight.doAfterTextChanged { updatePreview() }
+        db.etChildren.doAfterTextChanged {
+            renderChildRows()
+            updatePreview()
+        }
+        db.etFamilyChildWeight.doAfterTextChanged {
+            val parsed = Num.parseDouble(db.etFamilyChildWeight.text?.toString())
+            if (parsed != null && parsed > 0.0 && parsed <= 1.0 && parsed != lastDefaultWeight) {
+                // Children still using the old shared default follow the new default weight.
+                for (idx in weightMemory.indices) {
+                    if (weightMemory[idx] == lastDefaultWeight) weightMemory[idx] = parsed
+                }
+                for ((idx, row) in childRows.withIndex()) {
+                    if (idx < weightMemory.size) {
+                        val formatted = Fmt.share(ctx, weightMemory[idx])
+                        if (row.etChildWeight.text?.toString() != formatted) {
+                            row.etChildWeight.setText(formatted)
+                        }
+                    }
+                }
+                lastDefaultWeight = parsed
+            }
+            updatePreview()
+        }
+        renderChildRows()
         updatePreview()
 
         val dialog = MaterialAlertDialogBuilder(ctx)
@@ -280,6 +352,7 @@ class FamiliesFragment : Fragment() {
                 db.tilAdults.error = null
                 db.tilChildren.error = null
                 db.tilFamilyChildWeight.error = null
+                for (row in childRows) row.tilChildWeight.error = null
 
                 var ok = true
                 val name = db.etFamilyName.text?.toString()?.trim().orEmpty()
@@ -309,14 +382,31 @@ class FamiliesFragment : Fragment() {
                     db.tilFamilyChildWeight.error = ctx.getString(R.string.error_weight_range)
                     ok = false
                 }
-                if (!ok) return@setOnClickListener
 
+                val finalAdults = adults ?: 0
+                val finalChildren = children ?: 0
                 val storedWeight = if (parsedWeight != null && parsedWeight > 0.0 && parsedWeight <= 1.0) {
                     parsedWeight
                 } else if (allFull) 1.0 else trip.childWeight
+
+                val finalWeights = mutableListOf<Double>()
+                if (finalChildren > 0) {
+                    for (i in 0 until finalChildren) {
+                        val row = childRows.getOrNull(i)
+                        val parsedChild = if (row != null) Num.parseDouble(row.etChildWeight.text?.toString()) else null
+                        val w = parsedChild ?: weightMemory.getOrNull(i) ?: trip.childWeight
+                        val valid = w.isFinite() && w > 0.0 && w <= 1.0
+                        if (!valid && !allFull) {
+                            if (row != null) row.tilChildWeight.error = ctx.getString(R.string.error_weight_range)
+                            ok = false
+                        } else {
+                            finalWeights.add(if (valid) w else trip.childWeight)
+                        }
+                    }
+                }
+                if (!ok) return@setOnClickListener
+
                 val phone = db.etFamilyPhone.text?.toString()?.trim().orEmpty()
-                val finalAdults = adults ?: 0
-                val finalChildren = children ?: 0
 
                 if (existing == null) {
                     TripRepository.addFamily(
@@ -328,7 +418,8 @@ class FamiliesFragment : Fragment() {
                             children = finalChildren,
                             allFull = allFull,
                             childWeight = storedWeight,
-                            phoneNumber = phone
+                            phoneNumber = phone,
+                            childWeights = finalWeights
                         )
                     )
                 } else {
@@ -338,6 +429,7 @@ class FamiliesFragment : Fragment() {
                     existing.allFull = allFull
                     existing.childWeight = storedWeight
                     existing.phoneNumber = phone
+                    existing.childWeights = finalWeights
                     TripRepository.updateFamily()
                 }
                 dialog.dismiss()
@@ -384,6 +476,15 @@ class FamiliesFragment : Fragment() {
             }
             .show()
     }
+}
+
+private fun childOrdinalLabel(ctx: Context, number: Int): String = when (number) {
+    1 -> ctx.getString(R.string.child_ordinal_1)
+    2 -> ctx.getString(R.string.child_ordinal_2)
+    3 -> ctx.getString(R.string.child_ordinal_3)
+    4 -> ctx.getString(R.string.child_ordinal_4)
+    5 -> ctx.getString(R.string.child_ordinal_5)
+    else -> ctx.getString(R.string.child_ordinal_n_fmt, Fmt.count(ctx, number))
 }
 
 private fun dialPhone(ctx: Context, phone: String) {

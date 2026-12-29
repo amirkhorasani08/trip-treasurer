@@ -121,7 +121,7 @@ class ExpensesFragment : Fragment() {
             selectedPayerId = ids[position]
         }
 
-        val preselected: Set<String>? = existing?.participantIds?.takeIf { it.isNotEmpty() }
+        val preselected: Set<String>? = existing?.participantIds?.takeIf { it.isNotEmpty() }?.toSet()
         val checks = LinkedHashMap<String, MaterialCheckBox>()
         for (fam in families) {
             val cb = MaterialCheckBox(ctx)

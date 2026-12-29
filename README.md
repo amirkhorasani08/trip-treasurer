@@ -1,55 +1,280 @@
+<a id="top"></a>
+
+<div align="center">
+
+<a href="https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest"><img src="https://img.shields.io/badge/tt-trip%20treasurer-0F766E?style=for-the-badge&amp;labelColor=115E59" alt="tt · trip treasurer" height="40"></a>
+
 # trip treasurer
 
-اپلیکیشن اندروید «حسابدار سفر» برای مدیریت خرج‌های سفر بین چند خانواده — کاملاً آفلاین و با رابط Material 3.
+**Split trip costs fairly for families and groups — fully offline, no account, no internet.**
 
-**Android trip expense splitter — completely offline.**
+[English](#english) · [فارسی](#persian) · [العربية](#arabic)
 
-## دانلود و نصب | Download
+[**⬇ Download TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
 
-آخرین نسخه APK را از صفحه Releases دانلود کنید:
+<sub>Android 7.0+ (API 24+) · ~5.58 MB · no permissions requested</sub>
 
-**https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest**
+</div>
 
-فایل: `TripTreasurer.apk` (نسخه debug، مناسب نصب شخصی روی گوشی اندروید ۷ به بالا).
+---
 
-## امکانات | Features
+<a id="english"></a>
 
-- 🌐 **سه‌زبانه: فارسی، انگلیسی و عربی** — زبان پیش‌فرض همان زبان سیستم است و جهت رابط (RTL/LTR) خودکار تغییر می‌کند. زبان را می‌توانید از تنظیمات عوض کنید.
-  - Trilingual UI: Persian, English, Arabic — defaults to the phone's system language, with automatic RTL/LTR direction. Change it any time in Settings.
-- 🎨 **تنظیمات رنگ تم** — ۶ پالت رنگی (سبزابی، آبی اقیانوسی، بنفش، نارنجی مرجانی، صورتی سرخابی، خاکستری ذغالی) که فوراً روی کل برنامه اعمال می‌شود.
-  - 6 selectable theme color palettes in Settings (Teal, Ocean, Violet, Coral, Rose, Slate).
-- 🧳 **مدیریت چند سفر هم‌زمان + تاریخچه سفرها** — ساخت سفر جدید، جابه‌جایی بین سفرها، پایان و بایگانی سفر (تاریخچه)، بازگردانی، تغییر نام و حذف سفر. سفرهای بایگانی‌شده هم قابل مشاهده و اشتراک‌گذاری هستند.
-  - Multi-trip management with active trips, archive / trip history, reopen, rename and delete.
-- 👨‍👩‍👧 **خانواده‌ها** — نام خانواده، تعداد بزرگسال و کودک، ضریب کودک (مثلاً ۰٫۵ یا «همه کامل»)، تنظیم ضریب برای همه یا هر خانواده به‌تنهایی، و نمایش سهم مؤثر هر خانواده.
-  - Families with adults/children counts and per-child share weights (global or per family).
-- 📇 **افزودن از دفترچه تلفن** — «افزودن از مخاطبین» در تب خانواده‌ها یا داخل فرم خانواده: مخاطب را انتخاب کنید تا نام و شماره تماسش مستقیم وارد سفر شود. بدون نیاز به هیچ مجوزی (بدون READ_CONTACTS).
-  - Import people straight from the phone's contacts picker (name + phone) — no contact permission needed. Tap a phone number on a family card to call.
-- 🧾 **خریدها** — شرح خرید، مبلغ به تومان، پرداخت‌کننده، انتخاب همه خانواده‌ها یا خانواده‌های مشخص برای هر خرید، یادداشت و تاریخ شمسی.
-  - Expense table: item, amount, payer, per-expense participants, note, date.
-- ⚖️ **تسویه حساب** — سهم واقعی هر خانواده (بر اساس وزن سهم و مشارکت در هر خرید)، مانده حساب (طلبکار/بدهکار)، سهم هر بزرگسال/کودک، و «بده‌بستان نهایی» با کمترین انتقال‌ها.
-  - Fair-share calculation, balances (creditor/debtor), and a minimal greedy settlement plan.
-- 📤 **اشتراک‌گذاری گزارش** — متن خلاصه کامل سفر (خانواده‌ها، خریدها، مانده‌ها و بده‌بستان نهایی) را با هر برنامه‌ای ارسال کنید. روی کارت هر بدهی دکمه پیامک سریع هم هست.
-  - Share a full plain-text report; one-tap SMS to a debtor if a phone number is saved.
-- 📶 **۱۰۰٪ آفلاین** — همه داده‌ها روی خود گوشی (SharedPreferences/JSON) ذخیره می‌شود؛ بدون اینترنت و بدون هیچ مجوز خاصی.
-  - 100% offline, all data stored locally.
+## English
 
-## ساخت | Build
+**trip treasurer** is an offline Android app for splitting trip expenses between families and groups. Record what everyone buys, weight each family by its adults and children, and see exactly who owes whom when the trip ends — with no internet, no account and no runtime permission.
 
-هر push روی شاخه `main` با GitHub Actions (`.github/workflows/build-apk.yml`) APK را می‌سازد و در Release با برچسب `latest` منتشر می‌کند:
+### Highlights
 
-- Gradle 8.9 + Android Gradle Plugin 8.5.2 + Kotlin 1.9.24
-- `minSdk 24` / `targetSdk 34` / `compileSdk 34`
-- Kotlin + Material 3 XML Views (بدون Compose)
+- 📶 **Fully offline & private** — no internet, no sign-up, no ads, no analytics; the app declares no permissions at all.
+- 🧳 **Multiple trips & trip history** — keep several trips side by side, archive a finished trip with *Finish & archive*, browse archived reports read-only, and reopen, rename or delete any trip.
+- 👨‍👩‍👧 **Families with flexible share weights** — each family has a name, a number of adults and a number of children. A child counts as a configurable share weight (e.g. `0.5`, any value above 0 up to 1), set once for all families or per family, and each family can also switch on *count all members as full*. A live preview shows the resulting share units while you type.
+- 📇 **Contacts integration without the contact permission** — the system contact picker (`ACTION_PICK`) is used both from the **Pick from contacts** button inside the add/edit family dialog and from the direct **Import from contacts** button on the Families tab, filling in the name and phone number. No `READ_CONTACTS` permission is requested. The phone number is optional: tap it on a family card to open the dialer (`ACTION_DIAL`), and use the SMS button beside a settlement to open a pre-filled message for the debtor (`ACTION_SENDTO`).
+- 🧾 **Expenses / shopping table** — record every purchase with what was bought, the amount in Tomans, who paid, whether all families share it or only a selected subset, an optional note, and the date it was recorded (shown in the Jalali calendar with Persian digits when the app is in Persian).
+- ⚖️ **End-of-trip settlement** — total trip cost, total share units, cost per full share, and for every family: paid, fair share, balance and creditor / debtor / settled status, plus the per-adult and per-child cost. The final settlement is a greedy minimum-transfer plan (largest debtor pays largest creditor until everything is even, at most one payment fewer than the number of families involved). Balances are rounded to whole Tomans with the largest-remainder method so they still add up to exactly zero.
+- 📤 **Shareable report** — one tap turns the whole trip (families, expenses, balances and the final settlement) into a plain-text report you can send with any messaging app.
+- 🌐 **Trilingual UI with proper RTL** — English, فارسی and العربية. By default the app follows the phone's language and switches the layout direction (RTL/LTR) automatically; the language can be changed any time from the picker inside Settings.
+- 🎨 **Six Material 3 theme presets** — Teal, Ocean, Violet, Coral, Rose and Slate, applied instantly from Settings, plus a *delete all trips and data* reset that starts you with a fresh empty trip.
+
+### Download & install
+
+1. Download the latest APK: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (about 5.58 MB).
+2. Open it on a phone running **Android 7.0 (API 24) or newer**.
+3. If Android asks, allow installation from this source and confirm.
+
+The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). It is debug-signed, which is suitable for personal use and side-loading.
+
+### How the split is calculated
+
+1. **Share units per family** — every adult is worth 1 unit; every child is worth that family's child weight (default `0.5`). With *count all as full* on, every member counts as 1.
+2. **Fair share per expense** — each expense is split among the families that share it (all families by default, or only the selected ones) in proportion to their share units.
+3. **Balance per family** — `paid − fair share`, rounded to whole Tomans with the largest-remainder method so the balances still sum to exactly zero.
+4. **Final settlement** — the largest debtor always pays the largest creditor, repeated until every balance is zero. This greedy pairing settles the trip in as few transfers as possible.
+5. **Report** — the same numbers are exported as plain text: families, expenses, balances and the payment list.
+
+### Tech stack
+
+| Part | Details |
+| --- | --- |
+| Language & UI | Native Kotlin, Material 3 XML views with ViewBinding (no Compose) |
+| SDK | `minSdk 24` (Android 7.0) · `targetSdk 34` · `compileSdk 34` · Java 17 |
+| Build | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| Storage | `SharedPreferences` + `org.json` — one local JSON document, no database, no network |
+| Libraries | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
+| Localization | `res/values` (English, default) · `values-fa` (فارسی) · `values-ar` (العربية) |
+
+### Build & CI
+
+The GitHub Actions workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) runs on every push to `main` (and on manual dispatch):
+
+1. Sets up JDK 17 and Gradle 8.9
+2. Runs `gradle assembleDebug`
+3. Copies the APK to `dist/TripTreasurer.apk`
+4. Publishes it to the [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) GitHub Release
+
+To build locally:
 
 ```bash
+git clone https://github.com/amirkhorasani08/trip-treasurer.git
+cd trip-treasurer
 gradle assembleDebug
-# خروجی: app/build/outputs/apk/debug/app-debug.apk (در CI با نام TripTreasurer.apk کپی می‌شود)
+# output: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## ساختار | Structure
+### Privacy
 
-- `app/src/main/java/com/amirkhorasani/triptreasurer/`
-  - `data/` — مدل‌ها (`Trip`, `Family`, `Expense`) و `TripRepository` (ذخیره‌سازی JSON و محاسبات تسویه)
-  - `ui/` — `MainActivity` (نوار بالا، سفرها، تنظیمات) و سه تب `FamiliesFragment`، `ExpensesFragment`، `SettlementFragment`
-  - `util/` — قالب‌بندی اعداد و تاریخ، مدیریت تم، ساخت گزارش
-- `app/src/main/res/values/` (انگلیسی — پیش‌فرض)، `values-fa/` (فارسی)، `values-ar/` (عربی)
+All data stays strictly on the device. Trips, families, expenses, any phone numbers you enter and your settings are stored only in the app's private `SharedPreferences` file. Nothing is uploaded, the app declares no permissions and makes no network requests.
+
+### Project structure
+
+```text
+app/src/main/
+├── java/com/amirkhorasani/triptreasurer/
+│   ├── data/          Models (Trip, Family, Expense) and TripRepository (JSON storage + settlement maths)
+│   ├── ui/            MainActivity and the Families, Expenses and Settlement tabs
+│   └── util/          Fmt (number/date formats), Texts (Jalali dates, report builder), ThemeManager
+└── res/
+    ├── values/        English (default)
+    ├── values-fa/     فارسی
+    └── values-ar/     العربية
+```
+
+[↑ Back to top](#top)
+
+---
+
+<a id="persian"></a>
+
+<div dir="rtl">
+
+## فارسی
+
+**trip treasurer** یک اپلیکیشن اندرویدی کاملاً آفلاین برای تقسیم خرج‌های سفر بین چند خانواده یا گروه است. هر خرید را ثبت می‌کنید، سهم هر خانواده را بر اساس تعداد بزرگسال و کودکش حساب می‌کنید و در پایان سفر دقیقاً می‌بینید چه کسی به چه کسی چقدر بدهکار است — بدون اینترنت، بدون حساب کاربری و بدون نیاز به هیچ مجوزی.
+
+### امکانات
+
+- 📶 **کاملاً آفلاین و خصوصی** — بدون اینترنت، بدون ثبت‌نام، بدون تبلیغات و بدون تحلیل داده؛ برنامه هیچ مجوزی از اندروید درخواست نمی‌کند.
+- 🧳 **چند سفر هم‌زمان و تاریخچه سفرها** — چند سفر را کنار هم مدیریت کنید؛ سفر تمام‌شده را با «پایان و بایگانی» به تاریخچه بفرستید، گزارش سفرهای بایگانی‌شده را فقط‌خواندنی ببینید و هر سفر را بازگردانی، تغییر نام یا حذف کنید.
+- 👨‍👩‍👧 **خانواده‌ها با ضریب سهم انعطاف‌پذیر** — هر خانواده نام، تعداد بزرگسال و تعداد کودک دارد. هر کودک با ضریبی که خودتان تعیین می‌کنید حساب می‌شود (مثلاً ۰٫۵؛ هر عددی بزرگ‌تر از ۰ تا ۱)، هم به‌صورت یکجا برای همه خانواده‌ها و هم جداگانه برای هر خانواده؛ هر خانواده هم می‌تواند «همه اعضا کامل حساب شوند» را روشن کند. پیش‌نمایش زنده، تعداد سهم حاصل را همان‌طور که تایپ می‌کنید نشان می‌دهد.
+- 📇 **افزودن از مخاطبین، بدون مجوز مخاطبین** — انتخابگر مخاطبین خود اندروید (`ACTION_PICK`) هم از دکمه «انتخاب از مخاطبین» داخل فرم افزودن/ویرایش خانواده استفاده می‌شود و هم از دکمه مستقیم «افزودن از مخاطبین» در تب خانواده‌ها؛ نام و شماره تماس مستقیم در فرم پر می‌شوند و برنامه به مجوز `READ_CONTACTS` نیازی ندارد. شماره تماس اختیاری است: با لمس شماره روی کارت خانواده صفحه تماس باز می‌شود (`ACTION_DIAL`) و دکمه پیامک کنار هر تسویه، پیام ازپیش‌نوشته برای بدهکار آماده می‌کند (`ACTION_SENDTO`).
+- 🧾 **جدول خریدها** — برای هر خرید ثبت کنید: شرح کالا، مبلغ به تومان، پرداخت‌کننده، اینکه همه خانواده‌ها در آن شریک باشند یا فقط چند خانواده انتخاب‌شده، یادداشت اختیاری و تاریخ ثبت (در حالت فارسی به تقویم شمسی و با ارقام فارسی نمایش داده می‌شود).
+- ⚖️ **تسویه حساب پایان سفر** — مجموع هزینه سفر، مجموع سهم‌ها، هزینه هر سهم کامل و برای هر خانواده: پرداخت‌شده، سهم واقعی، مانده حساب و وضعیت طلبکار / بدهکار / تسویه‌شده، به‌همراه سهم هر بزرگسال و هر کودک. «بده‌بستان نهایی» با روش حریصانه و کمترین تعداد انتقال ساخته می‌شود (بزرگ‌ترین بدهکار به بزرگ‌ترین طلبکار می‌پردازد تا همه حساب‌ها صفر شود؛ حداکثر یک انتقال کمتر از تعداد خانواده‌های درگیر). مانده‌ها به روش بزرگ‌ترین باقیمانده به تومان صحیح گرد می‌شوند تا جمعشان دقیقاً صفر بماند.
+- 📤 **گزارش قابل اشتراک** — با یک لمس، خلاصه کامل سفر (خانواده‌ها، خریدها، مانده‌ها و بده‌بستان نهایی) به متن ساده تبدیل می‌شود و از طریق هر پیام‌رسان قابل ارسال است.
+- 🌐 **رابط سه‌زبانه با راست‌به‌چپ درست** — فارسی، انگلیسی و عربی. زبان پیش‌فرض از زبان گوشی پیروی می‌کند و جهت چیدمان (RTL/LTR) خودکار عوض می‌شود؛ زبان را هر زمان می‌توانید از انتخابگر زبان در تنظیمات عوض کنید.
+- 🎨 **شش رنگ‌بندی Material 3** — سبزابی، آبی اقیانوسی، بنفش، نارنجی مرجانی، صورتی سرخابی و خاکستری ذغالی که بلافاصله از تنظیمات اعمال می‌شوند، به‌همراه گزینه «حذف همه سفرها و داده‌ها» برای شروع دوباره با یک سفر خالی.
+
+### دانلود و نصب
+
+1. آخرین نسخه را دانلود کنید: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (حدود ۵٫۵۸ مگابایت).
+2. فایل را روی گوشی‌ای با **اندروید ۷٫۰ (API 24) یا جدیدتر** باز کنید.
+3. اگر اندروید اجازه خواست، نصب از این منبع را تأیید کنید.
+
+این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخه با امضای debug ساخته شده و برای نصب شخصی روی گوشی مناسب است.
+
+### سهم‌ها چگونه حساب می‌شود؟
+
+1. **واحد سهم هر خانواده** — هر بزرگسال ۱ واحد است و هر کودک به‌اندازه ضریب کودک همان خانواده (پیش‌فرض ۰٫۵). با روشن بودن «همه اعضا کامل حساب شوند»، هر نفر ۱ واحد کامل دارد.
+2. **سهم هر خرید** — هر خرید بین خانواده‌هایی که در آن شریک‌اند (همه خانواده‌ها یا فقط خانواده‌های انتخاب‌شده) به نسبت واحد سهمشان تقسیم می‌شود.
+3. **مانده هر خانواده** — «پرداخت‌شده − سهم واقعی»، که به روش بزرگ‌ترین باقیمانده به تومان صحیح گرد می‌شود تا جمع مانده‌ها دقیقاً صفر بماند.
+4. **بده‌بستان نهایی** — بزرگ‌ترین بدهکار همیشه به بزرگ‌ترین طلبکار می‌پردازد و این کار تا صفر شدن همه مانده‌ها ادامه پیدا می‌کند؛ نتیجه، تسویه با کمترین تعداد انتقال است.
+5. **گزارش** — همین اعداد به‌صورت متن ساده برای اشتراک‌گذاری آماده می‌شوند: خانواده‌ها، خریدها، مانده‌ها و فهرست پرداخت‌ها.
+
+### مشخصات فنی
+
+| بخش | جزئیات |
+| --- | --- |
+| زبان و رابط کاربری | Kotlin بومی، ویوهای Material 3 با ViewBinding (بدون Compose) |
+| SDK | `minSdk 24` (اندروید ۷٫۰) · `targetSdk 34` · `compileSdk 34` · Java 17 |
+| ساخت | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| ذخیره‌سازی | `SharedPreferences` + `org.json` — یک سند JSON محلی، بدون پایگاه داده و بدون شبکه |
+| کتابخانه‌ها | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
+| چندزبانه | `res/values` (انگلیسی، پیش‌فرض) · `values-fa` (فارسی) · `values-ar` (عربی) |
+
+### ساخت و CI
+
+ورک‌فلوی GitHub Actions در [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) با هر push روی شاخه `main` (و با اجرای دستی) اجرا می‌شود:
+
+1. JDK 17 و Gradle 8.9 را نصب می‌کند
+2. `gradle assembleDebug` را اجرا می‌کند
+3. فایل APK را به `dist/TripTreasurer.apk` کپی می‌کند
+4. آن را در انتشار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) گیت‌هاب قرار می‌دهد
+
+برای ساخت روی سیستم خودتان:
+
+```bash
+git clone https://github.com/amirkhorasani08/trip-treasurer.git
+cd trip-treasurer
+gradle assembleDebug
+# خروجی: app/build/outputs/apk/debug/app-debug.apk
+```
+
+### حریم خصوصی
+
+همه داده‌ها فقط روی خود گوشی می‌مانند. سفرها، خانواده‌ها، خریدها، شماره‌هایی که وارد می‌کنید و تنظیمات، تنها در فایل خصوصی `SharedPreferences` برنامه ذخیره می‌شوند؛ هیچ داده‌ای جایی ارسال نمی‌شود و برنامه هیچ مجوزی اعلام نکرده و هیچ درخواست شبکه‌ای ندارد.
+
+### ساختار پروژه
+
+```text
+app/src/main/
+├── java/com/amirkhorasani/triptreasurer/
+│   ├── data/          مدل‌ها (Trip، Family، Expense) و TripRepository (ذخیره‌سازی JSON و محاسبات تسویه)
+│   ├── ui/            MainActivity و سه تب خانواده‌ها، خریدها و تسویه حساب
+│   └── util/          Fmt (قالب اعداد و تاریخ)، Texts (تاریخ شمسی و ساخت گزارش)، ThemeManager
+└── res/
+    ├── values/        انگلیسی (پیش‌فرض)
+    ├── values-fa/     فارسی
+    └── values-ar/     عربی
+```
+
+[↑ بازگشت به بالا](#top)
+
+</div>
+
+---
+
+<a id="arabic"></a>
+
+<div dir="rtl">
+
+## العربية
+
+**trip treasurer** تطبيق أندرويد يعمل دون إنترنت بالكامل لتقسيم مصاريف الرحلات بين العائلات والمجموعات. سجّل كل ما يُشترى، واحسب حصة كل عائلة بحسب عدد البالغين والأطفال فيها، وفي نهاية الرحلة ترى بالضبط من يدين لمن وبكم — بلا إنترنت، وبلا حساب مستخدم، وبلا أي إذن تشغيل.
+
+### أبرز الميزات
+
+- 📶 **يعمل دون إنترنت ويحمي خصوصيتك** — لا إنترنت، ولا تسجيل، ولا إعلانات ولا تتبّع؛ والتطبيق لا يعلن أي أذونات على الإطلاق.
+- 🧳 **عدة رحلات وسجل للرحلات** — أدِر عدة رحلات في الوقت نفسه، وأنهِ الرحلة المنتهية بخيار «إنهاء وأرشفة» لتنقلها إلى سجل الرحلات، واطّلع على تقارير الرحلات المؤرشفة للقراءة فقط، وأعِد تنشيط أي رحلة أو أعد تسميتها أو احذفها.
+- 👨‍👩‍👧 **العائلات بأوزان حصص مرنة** — لكل عائلة اسم وعدد البالغين وعدد الأطفال. يُحسب كل طفل بوزن تحدده أنت (مثل ٠٫٥؛ أي قيمة أكبر من ٠ وحتى ١)، سواء مرة واحدة لجميع العائلات أو لكل عائلة على حدة، ويمكن لكل عائلة تشغيل «احسب جميع الأعضاء كاملين». وتعرض المعاينة الفورية وحدات الحصص الناتجة أثناء الكتابة.
+- 📇 **إضافة من جهات الاتصال دون إذن جهات الاتصال** — يُستخدم منتقي جهات الاتصال الخاص بالنظام (`ACTION_PICK`) من زر «اختيار من جهات الاتصال» داخل نموذج إضافة/تعديل العائلة ومن زر «إضافة من جهات الاتصال» المباشر في تبويب العائلات، فيُملأ الاسم ورقم الهاتف مباشرة، دون طلب إذن `READ_CONTACTS`. رقم الهاتف اختياري: المسّه على بطاقة العائلة لفتح شاشة الاتصال (`ACTION_DIAL`)، واستخدم زر الرسالة النصية بجانب كل تسوية لفتح رسالة جاهزة للمدين (`ACTION_SENDTO`).
+- 🧾 **جدول المشتريات** — سجّل كل عملية شراء مع الوصف والمبلغ بالتومان والدافع، وسواء اشتركت فيها جميع العائلات أم مجموعة مختارة فقط، وملاحظة اختيارية وتاريخ التسجيل (يُعرض بالتقويم الهجري الشمسي وبأرقام فارسية عندما تكون لغة التطبيق الفارسية).
+- ⚖️ **تسوية نهاية الرحلة** — إجمالي تكلفة الرحلة، ومجموع وحدات الحصص، وتكلفة كل حصة كاملة، ولكل عائلة: المدفوع والحصة العادلة والرصيد والحالة (دائن / مدين / مسوّى)، إضافةً إلى تكلفة كل بالغ وكل طفل. وتُبنى «التسوية النهائية» بطريقة جشعة بأقل عدد من التحويلات (أكبر مدين يدفع لأكبر دائن حتى تتساوى جميع الأرصدة؛ بعدد تحويلات يقل بواحد على الأكثر عن عدد العائلات المشتركة). وتُقرَّب الأرصدة إلى تومان صحيح بطريقة أكبر باقٍ بحيث يبقى مجموعها صفرًا تمامًا.
+- 📤 **تقرير قابل للمشاركة** — بلمسة واحدة يتحول ملخص الرحلة كاملًا (العائلات، المشتريات، الأرصدة والتسوية النهائية) إلى نص عادي يمكن إرساله عبر أي تطبيق مراسلة.
+- 🌐 **واجهة بثلاث لغات ودعم صحيح للاتجاه** — العربية والإنجليزية والفارسية. تتبع اللغة الافتراضية لغة الهاتف ويتغيّر اتجاه الواجهة (RTL/LTR) تلقائيًا، ويمكن تغيير اللغة في أي وقت من منتقي اللغة داخل الإعدادات.
+- 🎨 **ستة ألوان Material 3 جاهزة** — أخضر مزرق، وأزرق محيطي، وبنفسجي، وبرتقالي مرجاني، ووردي داكن، ورمادي فحمي، تُطبَّق فورًا من الإعدادات، مع خيار «حذف جميع الرحلات والبيانات» للبدء برحلة فارغة جديدة.
+
+### التنزيل والتثبيت
+
+1. نزّل أحدث نسخة: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (نحو ٥٫٥٨ ميغابايت).
+2. افتح الملف على هاتف يعمل بـ **أندرويد 7.0 (API 24) أو أحدث**.
+3. إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فاقبل وأكمل التثبيت.
+
+يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الملف موقّع بمفتاح debug، وهو مناسب للاستخدام الشخصي والتثبيت المباشر.
+
+### كيف تُحسب الحصص؟
+
+1. **وحدات الحصة لكل عائلة** — كل بالغ يساوي وحدة واحدة، وكل طفل يساوي وزن حصة عائلته (الافتراضي ٠٫٥). وعند تشغيل «احسب جميع الأعضاء كاملين» يُحسب كل فرد بوحدة كاملة.
+2. **الحصة العادلة لكل مصروف** — يُقسَّم كل مصروف بين العائلات المشاركة فيه (جميع العائلات افتراضيًا، أو المختارة فقط) بنسبة وحدات حصصها.
+3. **رصيد كل عائلة** — «المدفوع − الحصة العادلة»، ويُقرَّب إلى تومان صحيح بطريقة أكبر باقٍ بحيث يبقى مجموع الأرصدة صفرًا تمامًا.
+4. **التسوية النهائية** — أكبر مدين يدفع دائمًا لأكبر دائن، ويتكرر ذلك حتى تصبح جميع الأرصدة صفرًا؛ فتُسوَّى الرحلة بأقل عدد ممكن من التحويلات.
+5. **التقرير** — تُصدَّر الأرقام نفسها نصًا عاديًا: العائلات، والمشتريات، والأرصدة، وقائمة المدفوعات.
+
+### المواصفات التقنية
+
+| الجزء | التفاصيل |
+| --- | --- |
+| اللغة والواجهة | Kotlin أصلية، وواجهات Material 3 بملفات XML مع ViewBinding (بلا Compose) |
+| SDK | `minSdk 24` (أندرويد 7.0) · `targetSdk 34` · `compileSdk 34` · Java 17 |
+| البناء | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| التخزين | `SharedPreferences` + `org.json` — مستند JSON محلي واحد، بلا قاعدة بيانات وبلا شبكة |
+| المكتبات | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
+| تعدد اللغات | `res/values` (الإنجليزية، الافتراضية) · `values-fa` (الفارسية) · `values-ar` (العربية) |
+
+### البناء والتكامل المستمر (CI)
+
+يعمل سير عمل GitHub Actions في [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) مع كل push إلى الفرع `main` (وعند التشغيل اليدوي):
+
+1. يهيّئ JDK 17 وGradle 8.9
+2. يشغّل `gradle assembleDebug`
+3. ينسخ ملف APK إلى `dist/TripTreasurer.apk`
+4. ينشره في إصدار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) على GitHub
+
+وللبناء على جهازك:
+
+```bash
+git clone https://github.com/amirkhorasani08/trip-treasurer.git
+cd trip-treasurer
+gradle assembleDebug
+# الملف الناتج: app/build/outputs/apk/debug/app-debug.apk
+```
+
+### الخصوصية
+
+تبقى جميع البيانات على الهاتف حصرًا. الرحلات والعائلات والمشتريات وأي أرقام هواتف تدخلها والإعدادات تُحفظ فقط في ملف `SharedPreferences` الخاص بالتطبيق؛ لا يُرسل أي شيء، والتطبيق لا يعلن أي أذونات ولا يجري أي اتصال بالشبكة.
+
+### بنية المشروع
+
+```text
+app/src/main/
+├── java/com/amirkhorasani/triptreasurer/
+│   ├── data/          النماذج (Trip، Family، Expense) وTripRepository (تخزين JSON وحسابات التسوية)
+│   ├── ui/            MainActivity وتبويبات العائلات والمشتريات والتسوية
+│   └── util/          Fmt (تنسيق الأرقام والتواريخ)، Texts (التاريخ الهجري الشمسي وبناء التقرير)، ThemeManager
+└── res/
+    ├── values/        الإنجليزية (الافتراضية)
+    ├── values-fa/     الفارسية
+    └── values-ar/     العربية
+```
+
+[↑ العودة إلى الأعلى](#top)
+
+</div>

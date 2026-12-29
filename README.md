@@ -10,7 +10,7 @@
 
 [English](#english) · [فارسی](#persian) · [العربية](#arabic)
 
-[**⬇ Download TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
+[**⬇ Download TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
 
 <sub>Android 7.0+ (API 24+) · ~5.9 MB · no permissions requested</sub>
 
@@ -39,7 +39,7 @@
 
 ### Download & install
 
-1. Download the latest APK: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (about 5.9 MB).
+1. Download the latest APK: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (about 5.9 MB).
 2. Open it on a phone running **Android 7.0 (API 24) or newer**.
 3. If Android asks, allow installation from this source and confirm.
 
@@ -130,7 +130,7 @@ app/src/main/
 
 ### دانلود و نصب
 
-1. آخرین نسخه را دانلود کنید: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (حدود ۵٫۹ مگابایت).
+1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (حدود ۵٫۹ مگابایت).
 2. فایل را روی گوشی‌ای با **اندروید ۷٫۰ (API 24) یا جدیدتر** باز کنید.
 3. اگر اندروید اجازه خواست، نصب از این منبع را تأیید کنید.
 
@@ -223,7 +223,7 @@ app/src/main/
 
 ### التنزيل والتثبيت
 
-1. نزّل أحدث نسخة: [**TripTreasurer.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer.apk) (نحو ٥٫٩ ميغابايت).
+1. نزّل أحدث نسخة: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (نحو ٥٫٩ ميغابايت).
 2. افتح الملف على هاتف يعمل بـ **أندرويد 7.0 (API 24) أو أحدث**.
 3. إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فاقبل وأكمل التثبيت.
 

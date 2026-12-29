@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">رحلتي</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">العائلات</string>
+    <string name="nav_expenses">المشتريات</string>
+    <string name="nav_settlement">التسوية</string>
+
+    <!-- Common -->
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="ok">حسنًا</string>
+    <string name="apply">تطبيق</string>
+    <string name="close">إغلاق</string>
+    <string name="amount_toman_fmt">%1$s تومان</string>
+    <string name="share_count_fmt">%1$s حصة</string>
+    <string name="family_count_fmt">%1$s عائلة</string>
+    <string name="people_count_fmt">%1$s شخص</string>
+    <string name="share_units_fmt">%1$s حصة</string>
+    <string name="child_weight_chip_fmt">الطفل: %1$s</string>
+    <string name="list_separator">"، "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">الرحلات</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">نشطة</string>
+    <string name="trip_status_archived">مؤرشفة</string>
+    <string name="trip_status_selected">قيد العرض</string>
+    <string name="trips_title">الرحلات</string>
+    <string name="trips_desc">التبديل بين الرحلات أو إنشاؤها أو أرشفتها أو حذفها</string>
+    <string name="new_trip">رحلة جديدة</string>
+    <string name="section_active_trips">الرحلات النشطة</string>
+    <string name="section_archived_trips">سجل الرحلات</string>
+    <string name="no_active_trips">لا توجد رحلات نشطة.</string>
+    <string name="no_archived_trips">لم تُؤرشف أي رحلة بعد.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s مشتريات</string>
+    <string name="trip_action_archive">إنهاء وأرشفة</string>
+    <string name="trip_action_reopen">إعادة التنشيط</string>
+    <string name="trip_action_rename">إعادة تسمية</string>
+    <string name="trip_action_delete">حذف</string>
+    <string name="archive_trip_title">إنهاء الرحلة وأرشفتها؟</string>
+    <string name="archive_trip_msg">ستنتقل «%1$s» إلى سجل الرحلات. يمكنك مشاهدتها لاحقًا وإعادة تنشيطها.</string>
+    <string name="archive_trip_confirm">إنهاء وأرشفة</string>
+    <string name="delete_trip_title">حذف الرحلة</string>
+    <string name="delete_trip_msg">ستُحذف «%1$s» وجميع عائلاتها ومشترياتها نهائيًا.</string>
+    <string name="trip_edit_add_title">رحلة جديدة</string>
+    <string name="trip_edit_rename_title">إعادة تسمية الرحلة</string>
+    <string name="trip_name_hint">اسم الرحلة (مثل رحلة الصيف)</string>
+    <string name="trip_meta_hint">التاريخ أو ملاحظة (اختياري)</string>
+    <string name="trip_meta_helper">اختياري — مثال: صيف ٢٠٢٦، رحلة الشمال</string>
+    <string name="error_trip_name_required">أدخل اسم الرحلة.</string>
+    <string name="trip_archived_banner">هذه الرحلة مؤرشفة — أعد تنشيطها لإجراء التعديلات.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">مجموع الحصص</string>
+    <string name="global_weight_title">وزن حصة الأطفال</string>
+    <string name="global_weight_desc">يُطبق على جميع العائلات. لتغيير عائلة واحدة، حرر تلك العائلة.</string>
+    <string name="global_all_full">احتساب جميع الأفراد كاملين (الوزن ١)</string>
+    <string name="child_weight_hint">وزن كل طفل (مثل ٠٫٥)</string>
+    <string name="weight_applied">تم تطبيق وزن الأطفال على جميع العائلات.</string>
+    <string name="families_section">عائلات الرحلة</string>
+    <string name="add_family">إضافة عائلة</string>
+    <string name="import_from_contacts">إضافة من جهات الاتصال</string>
+    <string name="empty_families_title">لا توجد عائلات بعد</string>
+    <string name="empty_families_desc">أضف اسم العائلة مع عدد البالغين والأطفال أو استورد جهة اتصال.</string>
+    <string name="family_detail_adults">%1$s بالغ</string>
+    <string name="family_detail_children">%1$s طفل (%2$s)</string>
+    <string name="family_detail_total">%1$s = %2$s حصة</string>
+    <string name="family_detail_empty">بلا أفراد = ٠ حصة</string>
+    <string name="dialog_add_family_title">إضافة عائلة</string>
+    <string name="dialog_edit_family_title">تعديل العائلة</string>
+    <string name="family_name_hint">اسم العائلة (مثل العائلي)</string>
+    <string name="adults_hint">عدد البالغين</string>
+    <string name="children_hint">عدد الأطفال</string>
+    <string name="family_all_full">احتساب جميع أفراد هذه العائلة كاملين</string>
+    <string name="family_child_weight_hint">وزن كل طفل (مثل ٠٫٥)</string>
+    <string name="family_phone_hint">رقم الهاتف (اختياري)</string>
+    <string name="pick_contact">اختيار من جهات الاتصال</string>
+    <string name="contact_load_error">تعذرت قراءة جهة الاتصال المختارة.</string>
+    <string name="no_contacts_app">لا يوجد تطبيق جهات اتصال على هذا الجهاز.</string>
+    <string name="error_name_required">أدخل اسم العائلة.</string>
+    <string name="error_people_count">أدخل عددًا صحيحًا بين ٠ و ٩٩.</string>
+    <string name="error_at_least_one_person">أضف فردًا واحدًا على الأقل (بالغ أو طفل).</string>
+    <string name="error_weight_range">يجب أن يكون الوزن أكبر من ٠ وحتى ١ (مثل ٠٫٥).</string>
+    <string name="delete_family_title">حذف العائلة</string>
+    <string name="delete_family_msg">هل تريد حذف «%1$s»؟</string>
+    <string name="cannot_delete_title">تعذر الحذف</string>
+    <string name="cannot_delete_payer_msg">هذه العائلة دفعت ثمن %1$s مشترى. عدّل تلك المشتريات أو احذفها أولًا.</string>
+    <string name="cannot_delete_participant_msg">هذه العائلة مشاركة تحديدًا في مشترى أو أكثر. عدّل تلك المشتريات أولًا.</string>
+    <string name="family_call_desc">اتصال</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">إجمالي تكاليف الرحلة</string>
+    <string name="expense_count_fmt">%1$s مشترى مسجل</string>
+    <string name="expenses_section">مشتريات الرحلة</string>
+    <string name="add_expense">إضافة مشترى</string>
+    <string name="empty_expenses_title">لا توجد مشتريات بعد</string>
+    <string name="empty_expenses_desc">سجّل كل عملية شراء مع المبلغ والدافع والمشاركين.</string>
+    <string name="dialog_add_expense_title">إضافة مشترى</string>
+    <string name="dialog_edit_expense_title">تعديل المشترى</string>
+    <string name="expense_title_hint">وصف الشراء (مثل خبز وفطور)</string>
+    <string name="expense_amount_hint">المبلغ (تومان)</string>
+    <string name="expense_payer_hint">الدافع</string>
+    <string name="expense_all_participants">تشترك جميع العائلات في هذا المصروف</string>
+    <string name="expense_participants_label">العائلات المشاركة في هذا المصروف:</string>
+    <string name="expense_participants_error">اختر عائلة واحدة على الأقل.</string>
+    <string name="expense_note_hint">ملاحظة (اختياري)</string>
+    <string name="error_title_required">أدخل وصف الشراء.</string>
+    <string name="error_amount_required">أدخل المبلغ بالتومان.</string>
+    <string name="error_amount_positive">يجب أن يكون المبلغ أكبر من صفر.</string>
+    <string name="error_payer_required">اختر الدافع من القائمة.</string>
+    <string name="no_families_title">أضف عائلة أولًا</string>
+    <string name="no_families_msg">لتسجيل مشترى، أضف عائلة واحدة على الأقل في تبويب العائلات.</string>
+    <string name="expense_payer_fmt">الدافع: %1$s</string>
+    <string name="expense_split_all">الجميع</string>
+    <string name="expense_split_count">%1$s عائلات</string>
+    <string name="expense_split_one">عائلة واحدة</string>
+    <string name="expense_participants_fmt">المشاركون: %1$s</string>
+    <string name="expense_note_fmt">ملاحظة: %1$s</string>
+    <string name="delete_expense_title">حذف المشترى</string>
+    <string name="delete_expense_msg">هل تريد حذف «%1$s» بمبلغ %2$s؟</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">أرصدة العائلات</string>
+    <string name="settlement_transfers_section">التسوية النهائية</string>
+    <string name="settlement_transfers_hint">المدين ← المبلغ ← الدائن</string>
+    <string name="settlement_creditor_fmt">دائن: %1$s</string>
+    <string name="settlement_debtor_fmt">مدين: %1$s</string>
+    <string name="settlement_settled">مسوّى</string>
+    <string name="settlement_paid">المدفوع</string>
+    <string name="settlement_fair_share">الحصة العادلة</string>
+    <string name="settlement_balance">الرصيد</string>
+    <string name="settlement_per_adult_child_fmt">لكل بالغ: %1$s • لكل طفل: %2$s</string>
+    <string name="settlement_per_person_fmt">لكل فرد: %1$s</string>
+    <string name="settlement_per_child_fmt">لكل طفل: %1$s</string>
+    <string name="settlement_all_settled">جميع الحسابات مسواة؛ لا أحد مدين بشيء.</string>
+    <string name="settlement_empty_title">لا شيء للتسوية بعد</string>
+    <string name="settlement_empty_desc">أضف العائلات والمشتريات أولًا ثم تظهر التسوية هنا.</string>
+    <string name="settlement_chip_shares_fmt">الحصص: %1$s</string>
+    <string name="settlement_chip_unit_fmt">لكل وحدة كاملة: %1$s</string>
+    <string name="share_report">مشاركة التقرير</string>
+    <string name="share_chooser_title">مشاركة التقرير</string>
+    <string name="share_subject">تقرير الرحلة — trip treasurer</string>
+    <string name="share_no_app">لا يوجد تطبيق لمشاركة التقرير.</string>
+    <string name="transfer_sms_fmt">مرحبًا، حصتك في رحلة «%1$s» هي %2$s. يرجى الدفع إلى %3$s.</string>
+    <string name="no_sms_app">لا يوجد تطبيق رسائل.</string>
+    <string name="transfer_sms_desc">إرسال رسالة</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme_desc">اختر لون التطبيق الرئيسي</string>
+    <string name="section_language">اللغة</string>
+    <string name="section_language_desc">الافتراضي للنظام يتبع لغة هاتفك</string>
+    <string name="lang_system">افتراضي النظام</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="color_teal">أخضر مزرق</string>
+    <string name="color_ocean">أزرق محيطي</string>
+    <string name="color_violet">بنفسجي</string>
+    <string name="color_coral">برتقالي مرجاني</string>
+    <string name="color_rose">وردي داكن</string>
+    <string name="color_slate">رمادي فحمي</string>
+    <string name="section_data">البيانات</string>
+    <string name="section_data_desc">ابدأ من جديد بحذف جميع الرحلات وسجلها.</string>
+    <string name="reset_all_button">حذف جميع الرحلات والبيانات</string>
+    <string name="reset_all_confirm_title">حذف جميع البيانات؟</string>
+    <string name="reset_all_confirm_msg">ستُحذف جميع الرحلات والعائلات والمشتريات والسجل نهائيًا وسيتم إنشاء رحلة فارغة جديدة.</string>
+    <string name="reset_all_done">تم حذف جميع البيانات.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — تقرير الرحلة</string>
+    <string name="report_trip_fmt">الرحلة: %1$s</string>
+    <string name="report_date_fmt">التاريخ: %1$s</string>
+    <string name="report_families_header">— العائلات —</string>
+    <string name="report_expenses_header">— المشتريات —</string>
+    <string name="report_balances_header">— الأرصدة —</string>
+    <string name="report_settlements_header">— التسوية النهائية —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — دفعه %3$s</string>
+    <string name="report_expenses_summary">العدد: %1$s • الإجمالي: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (%2$s حصة): دفع %3$s | حصة %4$s | دائن %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (%2$s حصة): دفع %3$s | حصة %4$s | مدين %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (%2$s حصة): دفع %3$s | حصة %4$s | مسوّى</string>
+    <string name="report_settlement_line">• %1$s يدفع %2$s إلى %3$s</string>
+    <string name="report_all_settled">جميع الحسابات مسواة.</string>
+    <string name="report_footer">صُنع بواسطة trip treasurer</string>
+</resources>

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">My trip</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">Families</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_settlement">Settlement</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="ok">OK</string>
+    <string name="apply">Apply</string>
+    <string name="close">Close</string>
+    <string name="amount_toman_fmt">%1$s Tomans</string>
+    <string name="share_count_fmt">%1$s shares</string>
+    <string name="family_count_fmt">%1$s families</string>
+    <string name="people_count_fmt">%1$s people</string>
+    <string name="share_units_fmt">%1$s shares</string>
+    <string name="child_weight_chip_fmt">Child: %1$s</string>
+    <string name="list_separator">", "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">Trips</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">Active</string>
+    <string name="trip_status_archived">Archived</string>
+    <string name="trip_status_selected">Viewing</string>
+    <string name="trips_title">Trips</string>
+    <string name="trips_desc">Switch, create, archive or delete trips</string>
+    <string name="new_trip">New trip</string>
+    <string name="section_active_trips">Active trips</string>
+    <string name="section_archived_trips">Trip history</string>
+    <string name="no_active_trips">No active trips.</string>
+    <string name="no_archived_trips">No archived trips yet.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s expenses</string>
+    <string name="trip_action_archive">Finish &amp; archive</string>
+    <string name="trip_action_reopen">Reopen</string>
+    <string name="trip_action_rename">Rename</string>
+    <string name="trip_action_delete">Delete</string>
+    <string name="archive_trip_title">Finish and archive trip?</string>
+    <string name="archive_trip_msg">\"%1$s\" will move to trip history. You can still view it later and reopen it.</string>
+    <string name="archive_trip_confirm">Finish &amp; archive</string>
+    <string name="delete_trip_title">Delete trip</string>
+    <string name="delete_trip_msg">\"%1$s\" and all its families and expenses will be deleted permanently.</string>
+    <string name="trip_edit_add_title">New trip</string>
+    <string name="trip_edit_rename_title">Rename trip</string>
+    <string name="trip_name_hint">Trip name (e.g. Summer trip)</string>
+    <string name="trip_meta_hint">Date / note (optional)</string>
+    <string name="trip_meta_helper">Optional — for example: Summer 2026, North trip</string>
+    <string name="error_trip_name_required">Enter a trip name.</string>
+    <string name="trip_archived_banner">This trip is archived — reopen it to make changes.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">Total share units</string>
+    <string name="global_weight_title">Children share weight</string>
+    <string name="global_weight_desc">Applies to all families. To change just one family, edit that family.</string>
+    <string name="global_all_full">Count all members as full (weight 1)</string>
+    <string name="child_weight_hint">Weight per child (e.g. 0.5)</string>
+    <string name="weight_applied">Child weight applied to all families.</string>
+    <string name="families_section">Families in this trip</string>
+    <string name="add_family">Add family</string>
+    <string name="import_from_contacts">Import from contacts</string>
+    <string name="empty_families_title">No families yet</string>
+    <string name="empty_families_desc">Add a family name with its adults and children, or import a contact.</string>
+    <string name="family_detail_adults">%1$s adults</string>
+    <string name="family_detail_children">%1$s children (%2$s)</string>
+    <string name="family_detail_total">%1$s = %2$s shares</string>
+    <string name="family_detail_empty">No members = 0 shares</string>
+    <string name="dialog_add_family_title">Add family</string>
+    <string name="dialog_edit_family_title">Edit family</string>
+    <string name="family_name_hint">Family name (e.g. Rezaei)</string>
+    <string name="adults_hint">Adults</string>
+    <string name="children_hint">Children</string>
+    <string name="family_all_full">Count all members of this family as full</string>
+    <string name="family_child_weight_hint">Weight per child (e.g. 0.5)</string>
+    <string name="family_phone_hint">Phone number (optional)</string>
+    <string name="pick_contact">Pick from contacts</string>
+    <string name="contact_load_error">Could not read the picked contact.</string>
+    <string name="no_contacts_app">No contacts app found on this device.</string>
+    <string name="error_name_required">Enter a family name.</string>
+    <string name="error_people_count">Enter a whole number between 0 and 99.</string>
+    <string name="error_at_least_one_person">Add at least one person (adult or child).</string>
+    <string name="error_weight_range">Weight must be greater than 0 and at most 1 (e.g. 0.5).</string>
+    <string name="delete_family_title">Delete family</string>
+    <string name="delete_family_msg">Delete \"%1$s\"?</string>
+    <string name="cannot_delete_title">Cannot delete</string>
+    <string name="cannot_delete_payer_msg">This family paid for %1$s expense(s). Edit or delete those expenses first.</string>
+    <string name="cannot_delete_participant_msg">This family is specifically included in one or more expenses. Edit those expenses first.</string>
+    <string name="family_call_desc">Call</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">Total trip cost</string>
+    <string name="expense_count_fmt">%1$s expenses recorded</string>
+    <string name="expenses_section">Trip expenses</string>
+    <string name="add_expense">Add expense</string>
+    <string name="empty_expenses_title">No expenses yet</string>
+    <string name="empty_expenses_desc">Add each purchase with its amount, payer and participants.</string>
+    <string name="dialog_add_expense_title">Add expense</string>
+    <string name="dialog_edit_expense_title">Edit expense</string>
+    <string name="expense_title_hint">What was bought (e.g. Bread and breakfast)</string>
+    <string name="expense_amount_hint">Amount (Tomans)</string>
+    <string name="expense_payer_hint">Paid by</string>
+    <string name="expense_all_participants">All families share this expense</string>
+    <string name="expense_participants_label">Families sharing this expense:</string>
+    <string name="expense_participants_error">Select at least one family.</string>
+    <string name="expense_note_hint">Note (optional)</string>
+    <string name="error_title_required">Enter what was bought.</string>
+    <string name="error_amount_required">Enter the amount in Tomans.</string>
+    <string name="error_amount_positive">Amount must be greater than zero.</string>
+    <string name="error_payer_required">Choose the payer from the list.</string>
+    <string name="no_families_title">Add a family first</string>
+    <string name="no_families_msg">To record an expense, first add at least one family in the Families tab.</string>
+    <string name="expense_payer_fmt">Paid by: %1$s</string>
+    <string name="expense_split_all">All</string>
+    <string name="expense_split_count">%1$s families</string>
+    <string name="expense_split_one">One family</string>
+    <string name="expense_participants_fmt">Shared by: %1$s</string>
+    <string name="expense_note_fmt">Note: %1$s</string>
+    <string name="delete_expense_title">Delete expense</string>
+    <string name="delete_expense_msg">Delete \"%1$s\" (%2$s)?</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">Family balances</string>
+    <string name="settlement_transfers_section">Final settlement</string>
+    <string name="settlement_transfers_hint">Debtor → Amount → Creditor</string>
+    <string name="settlement_creditor_fmt">Creditor: %1$s</string>
+    <string name="settlement_debtor_fmt">Debtor: %1$s</string>
+    <string name="settlement_settled">Settled</string>
+    <string name="settlement_paid">Paid</string>
+    <string name="settlement_fair_share">Fair share</string>
+    <string name="settlement_balance">Balance</string>
+    <string name="settlement_per_adult_child_fmt">Per adult: %1$s • Per child: %2$s</string>
+    <string name="settlement_per_person_fmt">Per person: %1$s</string>
+    <string name="settlement_per_child_fmt">Per child: %1$s</string>
+    <string name="settlement_all_settled">All accounts are settled; nobody owes anything.</string>
+    <string name="settlement_empty_title">Nothing to settle yet</string>
+    <string name="settlement_empty_desc">Add families and expenses first, then the settlement appears here.</string>
+    <string name="settlement_chip_shares_fmt">Shares: %1$s</string>
+    <string name="settlement_chip_unit_fmt">Per full unit: %1$s</string>
+    <string name="share_report">Share report</string>
+    <string name="share_chooser_title">Share report</string>
+    <string name="share_subject">Trip report — trip treasurer</string>
+    <string name="share_no_app">No app found to share the report.</string>
+    <string name="transfer_sms_fmt">Hi, your share for the trip \"%1$s\" is %2$s. Please pay %3$s.</string>
+    <string name="no_sms_app">No messaging app found.</string>
+    <string name="transfer_sms_desc">Send SMS</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme_desc">Choose the app accent color</string>
+    <string name="section_language">Language</string>
+    <string name="section_language_desc">System default follows your phone language</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_ocean">Ocean</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_rose">Rose</string>
+    <string name="color_slate">Slate</string>
+    <string name="section_data">Data</string>
+    <string name="section_data_desc">Start fresh by deleting all trips and their history.</string>
+    <string name="reset_all_button">Delete all trips and data</string>
+    <string name="reset_all_confirm_title">Delete all data?</string>
+    <string name="reset_all_confirm_msg">All trips, families, expenses and history will be permanently deleted and a new empty trip will be created.</string>
+    <string name="reset_all_done">All data deleted.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — Trip report</string>
+    <string name="report_trip_fmt">Trip: %1$s</string>
+    <string name="report_date_fmt">Date: %1$s</string>
+    <string name="report_families_header">— Families —</string>
+    <string name="report_expenses_header">— Expenses —</string>
+    <string name="report_balances_header">— Balances —</string>
+    <string name="report_settlements_header">— Final settlement —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — paid by %3$s</string>
+    <string name="report_expenses_summary">Count: %1$s • Total: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (%2$s shares): paid %3$s | share %4$s | creditor %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (%2$s shares): paid %3$s | share %4$s | debtor %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (%2$s shares): paid %3$s | share %4$s | settled</string>
+    <string name="report_settlement_line">• %1$s pays %2$s to %3$s</string>
+    <string name="report_all_settled">All accounts are settled.</string>
+    <string name="report_footer">Made with trip treasurer</string>
+</resources>

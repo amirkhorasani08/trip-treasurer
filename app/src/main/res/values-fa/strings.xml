@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">سفر من</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">خانواده‌ها</string>
+    <string name="nav_expenses">خریدها</string>
+    <string name="nav_settlement">تسویه حساب</string>
+
+    <!-- Common -->
+    <string name="save">ذخیره</string>
+    <string name="cancel">انصراف</string>
+    <string name="delete">حذف</string>
+    <string name="ok">متوجه شدم</string>
+    <string name="apply">اعمال</string>
+    <string name="close">بستن</string>
+    <string name="amount_toman_fmt">%1$s تومان</string>
+    <string name="share_count_fmt">%1$s سهم</string>
+    <string name="family_count_fmt">%1$s خانواده</string>
+    <string name="people_count_fmt">%1$s نفر</string>
+    <string name="share_units_fmt">%1$s سهم</string>
+    <string name="child_weight_chip_fmt">کودک: %1$s</string>
+    <string name="list_separator">"، "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">سفرها</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">فعال</string>
+    <string name="trip_status_archived">بایگانی‌شده</string>
+    <string name="trip_status_selected">در حال مشاهده</string>
+    <string name="trips_title">سفرها</string>
+    <string name="trips_desc">جابه‌جایی، ساخت، بایگانی یا حذف سفرها</string>
+    <string name="new_trip">سفر جدید</string>
+    <string name="section_active_trips">سفرهای فعال</string>
+    <string name="section_archived_trips">تاریخچه سفرها</string>
+    <string name="no_active_trips">سفر فعالی وجود ندارد.</string>
+    <string name="no_archived_trips">هنوز سفری بایگانی نشده است.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s خرید</string>
+    <string name="trip_action_archive">پایان و بایگانی</string>
+    <string name="trip_action_reopen">بازگردانی به فعال</string>
+    <string name="trip_action_rename">تغییر نام</string>
+    <string name="trip_action_delete">حذف</string>
+    <string name="archive_trip_title">پایان سفر و بایگانی؟</string>
+    <string name="archive_trip_msg">«%1$s» به تاریخچه سفرها منتقل می‌شود. بعداً هم می‌توانید آن را ببینید و دوباره فعال کنید.</string>
+    <string name="archive_trip_confirm">پایان و بایگانی</string>
+    <string name="delete_trip_title">حذف سفر</string>
+    <string name="delete_trip_msg">«%1$s» و همه خانواده‌ها و خریدهای آن برای همیشه حذف می‌شود.</string>
+    <string name="trip_edit_add_title">سفر جدید</string>
+    <string name="trip_edit_rename_title">تغییر نام سفر</string>
+    <string name="trip_name_hint">نام سفر (مثلاً سفر شمال)</string>
+    <string name="trip_meta_hint">تاریخ یا یادداشت (اختیاری)</string>
+    <string name="trip_meta_helper">اختیاری — مثلاً «تابستان ۱۴۰۵، سفر شمال»</string>
+    <string name="error_trip_name_required">نام سفر را وارد کنید.</string>
+    <string name="trip_archived_banner">این سفر بایگانی‌شده است — برای ویرایش، آن را دوباره فعال کنید.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">مجموع سهم‌های سفر</string>
+    <string name="global_weight_title">ضریب حساب کردن کودکان</string>
+    <string name="global_weight_desc">برای همه خانواده‌ها اعمال می‌شود. برای تغییر یک خانواده، همان خانواده را ویرایش کنید.</string>
+    <string name="global_all_full">همه افراد کامل حساب شوند (ضریب ۱)</string>
+    <string name="child_weight_hint">ضریب هر کودک (مثلاً ۰٫۵)</string>
+    <string name="weight_applied">ضریب کودکان برای همه خانواده‌ها اعمال شد.</string>
+    <string name="families_section">خانواده‌های سفر</string>
+    <string name="add_family">افزودن خانواده</string>
+    <string name="import_from_contacts">افزودن از مخاطبین</string>
+    <string name="empty_families_title">هنوز خانواده‌ای ثبت نشده است</string>
+    <string name="empty_families_desc">نام خانواده و تعداد بزرگسال و کودک را اضافه کنید یا از مخاطبین بیاورید.</string>
+    <string name="family_detail_adults">%1$s بزرگسال</string>
+    <string name="family_detail_children">%1$s کودک (%2$s)</string>
+    <string name="family_detail_total">%1$s = %2$s سهم</string>
+    <string name="family_detail_empty">بدون عضو = ۰ سهم</string>
+    <string name="dialog_add_family_title">افزودن خانواده</string>
+    <string name="dialog_edit_family_title">ویرایش خانواده</string>
+    <string name="family_name_hint">نام خانواده (مثلاً رضایی)</string>
+    <string name="adults_hint">تعداد بزرگسال</string>
+    <string name="children_hint">تعداد کودک</string>
+    <string name="family_all_full">همه اعضای این خانواده کامل حساب شوند</string>
+    <string name="family_child_weight_hint">ضریب هر کودک (مثلاً ۰٫۵)</string>
+    <string name="family_phone_hint">شماره تماس (اختیاری)</string>
+    <string name="pick_contact">انتخاب از مخاطبین</string>
+    <string name="contact_load_error">خواندن مخاطب انتخاب‌شده ممکن نشد.</string>
+    <string name="no_contacts_app">برنامه مخاطبین در این دستگاه پیدا نشد.</string>
+    <string name="error_name_required">نام خانواده را وارد کنید.</string>
+    <string name="error_people_count">یک عدد صحیح بین ۰ تا ۹۹ وارد کنید.</string>
+    <string name="error_at_least_one_person">حداقل یک نفر (بزرگسال یا کودک) وارد کنید.</string>
+    <string name="error_weight_range">ضریب باید بزرگ‌تر از ۰ و حداکثر ۱ باشد (مثلاً ۰٫۵).</string>
+    <string name="delete_family_title">حذف خانواده</string>
+    <string name="delete_family_msg">آیا «%1$s» حذف شود؟</string>
+    <string name="cannot_delete_title">امکان حذف نیست</string>
+    <string name="cannot_delete_payer_msg">این خانواده در %1$s خرید پرداخت‌کننده است. ابتدا آن خریدها را ویرایش یا حذف کنید.</string>
+    <string name="cannot_delete_participant_msg">این خانواده در یک یا چند خرید به‌صورت اختصاصی شریک است. ابتدا آن خریدها را ویرایش کنید.</string>
+    <string name="family_call_desc">تماس</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">کل هزینه سفر</string>
+    <string name="expense_count_fmt">%1$s خرید ثبت‌شده</string>
+    <string name="expenses_section">خریدهای سفر</string>
+    <string name="add_expense">افزودن خرید</string>
+    <string name="empty_expenses_title">هنوز خریدی ثبت نشده است</string>
+    <string name="empty_expenses_desc">هر خرید، مبلغ، پرداخت‌کننده و شریک‌هایش را با دکمه افزودن خرید ثبت کنید.</string>
+    <string name="dialog_add_expense_title">افزودن خرید</string>
+    <string name="dialog_edit_expense_title">ویرایش خرید</string>
+    <string name="expense_title_hint">شرح خرید (مثلاً نان و صبحانه)</string>
+    <string name="expense_amount_hint">مبلغ (تومان)</string>
+    <string name="expense_payer_hint">پرداخت‌کننده</string>
+    <string name="expense_all_participants">همه خانواده‌ها در این هزینه شریک باشند</string>
+    <string name="expense_participants_label">خانواده‌های شریک در این هزینه:</string>
+    <string name="expense_participants_error">حداقل یک خانواده را انتخاب کنید.</string>
+    <string name="expense_note_hint">یادداشت (اختیاری)</string>
+    <string name="error_title_required">شرح خرید را وارد کنید.</string>
+    <string name="error_amount_required">مبلغ را به تومان وارد کنید.</string>
+    <string name="error_amount_positive">مبلغ باید بزرگ‌تر از صفر باشد.</string>
+    <string name="error_payer_required">پرداخت‌کننده را از فهرست انتخاب کنید.</string>
+    <string name="no_families_title">ابتدا خانواده اضافه کنید</string>
+    <string name="no_families_msg">برای ثبت خرید، اول در بخش «خانواده‌ها» حداقل یک خانواده اضافه کنید.</string>
+    <string name="expense_payer_fmt">پرداخت‌کننده: %1$s</string>
+    <string name="expense_split_all">همه</string>
+    <string name="expense_split_count">%1$s خانواده</string>
+    <string name="expense_split_one">یک خانواده</string>
+    <string name="expense_participants_fmt">شریک‌ها: %1$s</string>
+    <string name="expense_note_fmt">یادداشت: %1$s</string>
+    <string name="delete_expense_title">حذف خرید</string>
+    <string name="delete_expense_msg">آیا «%1$s» به مبلغ %2$s حذف شود؟</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">وضعیت حساب خانواده‌ها</string>
+    <string name="settlement_transfers_section">بده‌بستان نهایی</string>
+    <string name="settlement_transfers_hint">بدهکار ← مبلغ ← طلبکار</string>
+    <string name="settlement_creditor_fmt">طلبکار: %1$s</string>
+    <string name="settlement_debtor_fmt">بدهکار: %1$s</string>
+    <string name="settlement_settled">تسویه شده</string>
+    <string name="settlement_paid">پرداخت‌شده</string>
+    <string name="settlement_fair_share">سهم واقعی</string>
+    <string name="settlement_balance">مانده حساب</string>
+    <string name="settlement_per_adult_child_fmt">سهم هر بزرگسال: %1$s • سهم هر کودک: %2$s</string>
+    <string name="settlement_per_person_fmt">سهم هر نفر: %1$s</string>
+    <string name="settlement_per_child_fmt">سهم هر کودک: %1$s</string>
+    <string name="settlement_all_settled">همه حساب‌ها تسویه است؛ کسی بدهکار نیست.</string>
+    <string name="settlement_empty_title">هنوز داده‌ای برای تسویه نیست</string>
+    <string name="settlement_empty_desc">ابتدا خانواده‌ها و خریدها را وارد کنید تا تسویه حساب اینجا نمایش داده شود.</string>
+    <string name="settlement_chip_shares_fmt">سهم‌ها: %1$s</string>
+    <string name="settlement_chip_unit_fmt">هر واحد کامل: %1$s</string>
+    <string name="share_report">اشتراک‌گذاری گزارش</string>
+    <string name="share_chooser_title">اشتراک‌گذاری گزارش</string>
+    <string name="share_subject">گزارش سفر — trip treasurer</string>
+    <string name="share_no_app">برنامه‌ای برای اشتراک‌گذاری پیدا نشد.</string>
+    <string name="transfer_sms_fmt">سلام، سهم شما در سفر «%1$s» %2$s است. لطفاً به %3$s بپردازید.</string>
+    <string name="no_sms_app">برنامه پیام‌رسان پیدا نشد.</string>
+    <string name="transfer_sms_desc">ارسال پیامک</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_theme_desc">رنگ اصلی برنامه را انتخاب کنید</string>
+    <string name="section_language">زبان</string>
+    <string name="section_language_desc">پیش‌فرض سیستم از زبان گوشی شما پیروی می‌کند</string>
+    <string name="lang_system">پیش‌فرض سیستم</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="color_teal">سبزابی</string>
+    <string name="color_ocean">آبی اقیانوسی</string>
+    <string name="color_violet">بنفش</string>
+    <string name="color_coral">نارنجی مرجانی</string>
+    <string name="color_rose">صورتی سرخابی</string>
+    <string name="color_slate">خاکستری ذغالی</string>
+    <string name="section_data">داده‌ها</string>
+    <string name="section_data_desc">با حذف همه سفرها و تاریخچه، از نو شروع کنید.</string>
+    <string name="reset_all_button">حذف همه سفرها و داده‌ها</string>
+    <string name="reset_all_confirm_title">همه داده‌ها حذف شود؟</string>
+    <string name="reset_all_confirm_msg">همه سفرها، خانواده‌ها، خریدها و تاریخچه برای همیشه حذف می‌شوند و یک سفر خالی جدید ساخته می‌شود.</string>
+    <string name="reset_all_done">همه داده‌ها حذف شد.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — گزارش سفر</string>
+    <string name="report_trip_fmt">سفر: %1$s</string>
+    <string name="report_date_fmt">تاریخ: %1$s</string>
+    <string name="report_families_header">— خانواده‌ها —</string>
+    <string name="report_expenses_header">— خریدها —</string>
+    <string name="report_balances_header">— وضعیت حساب‌ها —</string>
+    <string name="report_settlements_header">— بده‌بستان نهایی —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — پرداخت‌کننده: %3$s</string>
+    <string name="report_expenses_summary">تعداد: %1$s • مجموع: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (%2$s سهم): پرداخت %3$s | سهم %4$s | طلبکار %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (%2$s سهم): پرداخت %3$s | سهم %4$s | بدهکار %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (%2$s سهم): پرداخت %3$s | سهم %4$s | تسویه</string>
+    <string name="report_settlement_line">• %1$s باید %2$s به %3$s بپردازد</string>
+    <string name="report_all_settled">همه حساب‌ها تسویه است.</string>
+    <string name="report_footer">ساخته‌شده با trip treasurer</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="white_80">#E6FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Neutrals -->
+    <color name="bg">#F2F6F5</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="border">#E2EAE8</color>
+    <color name="border_strong">#CBD5E1</color>
+    <color name="surface_variant">#E8F1EF</color>
+
+    <!-- Semantic -->
+    <color name="green_credit">#15803D</color>
+    <color name="red_debit">#B91C1C</color>
+
+    <!-- Teal (default) -->
+    <color name="teal_700">#0F766E</color>
+    <color name="teal_500">#14B8A6</color>
+    <color name="teal_dark">#115E59</color>
+    <color name="teal_soft">#CCFBF1</color>
+
+    <!-- Ocean -->
+    <color name="ocean_700">#1D4ED8</color>
+    <color name="ocean_500">#3B82F6</color>
+    <color name="ocean_dark">#1E40AF</color>
+    <color name="ocean_soft">#DBEAFE</color>
+
+    <!-- Violet -->
+    <color name="violet_700">#6D28D9</color>
+    <color name="violet_500">#8B5CF6</color>
+    <color name="violet_dark">#5B21B6</color>
+    <color name="violet_soft">#EDE9FE</color>
+
+    <!-- Coral -->
+    <color name="coral_700">#C2410C</color>
+    <color name="coral_500">#F97316</color>
+    <color name="coral_dark">#9A3412</color>
+    <color name="coral_soft">#FFEDD5</color>
+
+    <!-- Rose -->
+    <color name="rose_700">#BE123C</color>
+    <color name="rose_500">#F43F5E</color>
+    <color name="rose_dark">#9F1239</color>
+    <color name="rose_soft">#FFE4E6</color>
+
+    <!-- Slate -->
+    <color name="slate_700">#334155</color>
+    <color name="slate_500">#64748B</color>
+    <color name="slate_dark">#1E293B</color>
+    <color name="slate_soft">#E2E8F0</color>
+</resources>

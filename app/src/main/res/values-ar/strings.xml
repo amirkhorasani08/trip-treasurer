@@ -110,7 +110,7 @@
     <string name="expense_participants_error">اختر عائلة واحدة على الأقل.</string>
     <string name="expense_note_hint">ملاحظة (اختياري)</string>
     <string name="error_title_required">أدخل وصف الشراء.</string>
-    <string name="error_amount_required">أدخل المبلغ بالتومان.</string>
+    <string name="error_amount_required">أدخل المبلغ.</string>
     <string name="error_amount_positive">يجب أن يكون المبلغ أكبر من صفر.</string>
     <string name="error_payer_required">اختر الدافع من القائمة.</string>
     <string name="no_families_title">أضف عائلة أولًا</string>
@@ -270,4 +270,57 @@
     <string name="share_image_chooser_title">مشاركة صورة التسوية</string>
     <string name="share_image_subject">التسوية — trip treasurer</string>
     <string name="share_image_error">تعذر إنشاء صورة التسوية.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">ريال</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">العملة: %1$s</string>
+    <string name="currency_count_fmt">%1$s عملات</string>
+    <string name="trip_currencies_hint">العملات (مفصولة بفاصلة)</string>
+    <string name="trip_currencies_helper">افصل بينها بفواصل — مثال: دولار، ليرة تركية، فرنك سويسري</string>
+    <string name="expense_currency_hint">العملة</string>
+    <string name="expense_amount_hint_fmt">المبلغ (%1$s)</string>
+    <string name="error_currency_required">اختر العملة من القائمة.</string>
+    <string name="mode_per_currency">لكل عملة منفردة</string>
+    <string name="mode_unified">موحّد بالعملة الأساسية</string>
+    <string name="base_currency_hint">العملة الأساسية</string>
+    <string name="unified_rates_hint">سعر صرف كل عملة بالعملة الأساسية (وحدة واحدة = كم من العملة الأساسية)</string>
+    <string name="rate_row_prefix_fmt">١ %1$s =</string>
+    <string name="rate_line_fmt">١ %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">أسعار الصرف: %1$s</string>
+    <string name="unified_total_fmt">الإجمالي بـ %1$s: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">الإجمالي: %1$s</string>
+    <string name="unified_section_title_fmt">التسوية الموحّدة — العملة الأساسية: %1$s</string>
+    <string name="calc_table_button">جدول الحسابات</string>
+    <string name="calc_table_title">جدول الحسابات</string>
+    <string name="calc_table_subtitle_fmt">%1$s • %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / المشترى</string>
+    <string name="calc_col_impact_expense"># / المشترى — الأثر</string>
+    <string name="calc_cell_payer_amount_fmt">الدافع: %1$s • %2$s</string>
+    <string name="calc_row_total_paid">المدفوع</string>
+    <string name="calc_row_fair_share">الحصة العادلة</string>
+    <string name="calc_row_net_balance">صافي الرصيد</string>
+    <string name="calc_no_expenses">لا توجد مشتريات بهذه العملة.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — الدافع: %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">أثر كل مشترى (المدفوع − الحصة)</string>
+    <string name="calc_export_button">تصدير / مشاركة</string>
+    <string name="calc_export_title">تصدير جدول الحسابات</string>
+    <string name="calc_export_hint">اختر صيغة واحدة أو كلتيهما</string>
+    <string name="calc_export_image">صورة (PNG)</string>
+    <string name="calc_export_image_desc">صورة جدول الحسابات</string>
+    <string name="calc_export_excel">ملف إكسل (.xlsx)</string>
+    <string name="calc_export_excel_desc">ورقة عمل لكل عملة بخلايا رقمية</string>
+    <string name="calc_export_confirm">مشاركة</string>
+    <string name="calc_export_select_one">اختر صيغة واحدة على الأقل.</string>
+    <string name="calc_export_error">تعذر إنشاء ملفات جدول الحسابات.</string>
+    <string name="calc_export_chooser_title">مشاركة جدول الحسابات</string>
+    <string name="calc_export_subject">جدول الحسابات — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— الأرصدة (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— التسوية النهائية (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— الأرصدة (موحّدة بـ %1$s) —</string>
+    <string name="report_unified_settlements_header_fmt">— التسوية النهائية (موحّدة بـ %1$s) —</string>
 </resources>

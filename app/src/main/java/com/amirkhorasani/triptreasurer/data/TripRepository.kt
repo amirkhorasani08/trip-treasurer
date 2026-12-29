@@ -68,19 +68,22 @@ object TripRepository {
             val arr = JSONArray(prefs.getString(KEY_TRIPS, "[]"))
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
-                trips.add(
-                    Trip(
-                        id = o.optString("id", UUID.randomUUID().toString()),
-                        name = o.optString("name", ""),
-                        note = o.optString("note", ""),
-                        createdAt = o.optLong("createdAt", System.currentTimeMillis()),
-                        archived = o.optBoolean("archived", false),
-                        allFull = o.optBoolean("allFull", false),
-                        childWeight = o.optDouble("childWeight", 0.5).let { if (it.isNaN() || it <= 0.0 || it > 1.0) 0.5 else it },
-                        families = parseFamilies(o.optJSONArray("families") ?: JSONArray()),
-                        expenses = parseExpenses(o.optJSONArray("expenses") ?: JSONArray())
-                    )
+                val trip = Trip(
+                    id = o.optString("id", UUID.randomUUID().toString()),
+                    name = o.optString("name", ""),
+                    note = o.optString("note", ""),
+                    createdAt = o.optLong("createdAt", System.currentTimeMillis()),
+                    archived = o.optBoolean("archived", false),
+                    allFull = o.optBoolean("allFull", false),
+                    childWeight = o.optDouble("childWeight", 0.5).let { if (it.isNaN() || it <= 0.0 || it > 1.0) 0.5 else it },
+                    families = parseFamilies(o.optJSONArray("families") ?: JSONArray()),
+                    expenses = parseExpenses(o.optJSONArray("expenses") ?: JSONArray()),
+                    currencies = parseCurrenciesArray(o.optJSONArray("currencies")),
+                    baseCurrency = o.optString("baseCurrency", ""),
+                    exchangeRates = parseRates(o.optJSONObject("exchangeRates"))
                 )
+                normalizeTripCurrency(trip)
+                trips.add(trip)
             }
         } catch (e: Exception) {
             trips.clear()
@@ -105,6 +108,7 @@ object TripRepository {
                         families = families,
                         expenses = expenses
                     )
+                    normalizeTripCurrency(trip)
                     trips.add(trip)
                     activeTripId = trip.id
                     prefs.edit().remove(LEGACY_KEY_FAMILIES).remove(LEGACY_KEY_EXPENSES).apply()
@@ -115,6 +119,30 @@ object TripRepository {
             }
         }
         ensureValidActive()
+    }
+
+    private fun parseCurrenciesArray(arr: JSONArray?): MutableList<String> {
+        val list = LinkedHashSet<String>()
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                val c = arr.optString(i, "").trim()
+                if (c.isNotEmpty()) list.add(c)
+            }
+        }
+        return list.toMutableList()
+    }
+
+    private fun parseRates(obj: JSONObject?): MutableMap<String, Double> {
+        val map = LinkedHashMap<String, Double>()
+        if (obj != null) {
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val v = obj.optDouble(k, Double.NaN)
+                if (k.isNotBlank() && v.isFinite() && v > 0.0) map[k] = v
+            }
+        }
+        return map
     }
 
     private fun parseFamilies(arr: JSONArray): MutableList<Family> {
@@ -160,7 +188,8 @@ object TripRepository {
                     payerFamilyId = eo.optString("payerFamilyId", ""),
                     participantIds = pIds,
                     note = eo.optString("note", ""),
-                    createdAt = eo.optLong("createdAt", 0L)
+                    createdAt = eo.optLong("createdAt", 0L),
+                    currency = eo.optString("currency", "").trim()
                 )
             )
         }
@@ -185,6 +214,11 @@ object TripRepository {
         o.put("archived", t.archived)
         o.put("allFull", t.allFull)
         o.put("childWeight", t.childWeight)
+        o.put("currencies", JSONArray(t.currencies))
+        o.put("baseCurrency", t.baseCurrency)
+        val rates = JSONObject()
+        for ((k, v) in t.exchangeRates) rates.put(k, v)
+        o.put("exchangeRates", rates)
         val famArr = JSONArray()
         for (f in t.families) {
             val fo = JSONObject()
@@ -209,6 +243,7 @@ object TripRepository {
             eo.put("participantIds", JSONArray(e.participantIds))
             eo.put("note", e.note)
             eo.put("createdAt", e.createdAt)
+            eo.put("currency", e.currency)
             expArr.put(eo)
         }
         o.put("expenses", expArr)
@@ -222,13 +257,104 @@ object TripRepository {
         }
     }
 
+    // ---------------------------------------------------------------- currencies
+
+    /** Localized default currency label for a brand-new trip (fa → تومان, ar → ريال, other → USD). */
+    fun defaultCurrency(ctx: Context): String = ctx.getString(R.string.default_currency_label)
+
+    /** Splits a comma separated currency list (English `,` or Persian/Arabic `،`), trims and dedupes. */
+    fun parseCurrencies(raw: String, fallback: String): List<String> {
+        val parts = raw.split(',', '،').map { it.trim() }.filter { it.isNotEmpty() }
+        val distinct = LinkedHashSet<String>()
+        for (p in parts) distinct.add(p)
+        if (distinct.isEmpty()) distinct.add(fallback)
+        return distinct.toList()
+    }
+
+    /** Makes sure every loaded/new trip has at least one currency, a valid base and no orphan expense currency. */
+    fun normalizeTripCurrency(trip: Trip) {
+        val cleaned = LinkedHashSet<String>()
+        for (c in trip.currencies) {
+            val t = c.trim()
+            if (t.isNotEmpty()) cleaned.add(t)
+        }
+        for (e in trip.expenses) {
+            val c = e.currency.trim()
+            if (c.isNotEmpty()) {
+                cleaned.add(c)
+                e.currency = c
+            }
+        }
+        if (cleaned.isEmpty()) cleaned.add(defaultCurrency(appContext))
+        trip.currencies.clear()
+        trip.currencies.addAll(cleaned)
+        for (e in trip.expenses) {
+            if (e.currency.isBlank()) e.currency = trip.currencies.first()
+        }
+        if (trip.baseCurrency.isBlank() || !trip.currencies.contains(trip.baseCurrency)) {
+            trip.baseCurrency = trip.currencies.first()
+        }
+        val keys = trip.exchangeRates.keys.toList()
+        for (k in keys) {
+            if (k == trip.baseCurrency) trip.exchangeRates.remove(k)
+        }
+    }
+
+    /** Effective currency of an expense (blank legacy value → the trip's first currency). */
+    fun expenseCurrency(trip: Trip, e: Expense): String =
+        e.currency.takeIf { it.isNotBlank() } ?: trip.currencies.firstOrNull() ?: ""
+
+    /** Valid base currency for the trip (falls back to the first currency). */
+    fun baseCurrencyOf(trip: Trip): String {
+        val b = trip.baseCurrency
+        return if (b.isNotBlank() && trip.currencies.contains(b)) b else (trip.currencies.firstOrNull() ?: "")
+    }
+
+    /** Rate of [currency] in the base currency (1 for the base itself, 1 if unset/invalid). */
+    fun rateFor(trip: Trip, currency: String): Double {
+        val base = baseCurrencyOf(trip)
+        if (currency == base) return 1.0
+        val r = trip.exchangeRates[currency]
+        return if (r != null && r.isFinite() && r > 0.0) r else 1.0
+    }
+
+    fun hasRate(trip: Trip, currency: String): Boolean {
+        val base = baseCurrencyOf(trip)
+        if (currency == base) return true
+        val r = trip.exchangeRates[currency]
+        return r != null && r.isFinite() && r > 0.0
+    }
+
+    /** Saves a single exchange rate without notifying listeners (safe to call while typing). */
+    fun setExchangeRate(trip: Trip, currency: String, rate: Double?) {
+        if (rate != null && rate.isFinite() && rate > 0.0) {
+            trip.exchangeRates[currency] = rate
+        } else {
+            trip.exchangeRates.remove(currency)
+        }
+        save()
+    }
+
+    /** Changes the base currency; existing rates are cleared because they were relative to the old base. */
+    fun setBaseCurrency(trip: Trip, currency: String) {
+        if (!trip.currencies.contains(currency)) return
+        if (trip.baseCurrency == currency) return
+        trip.baseCurrency = currency
+        trip.exchangeRates.clear()
+        save()
+        notifyChanged()
+    }
+
     // ---------------------------------------------------------------- trips
 
     private fun createDefaultTrip(notify: Boolean = true): Trip {
+        val def = defaultCurrency(appContext)
         val trip = Trip(
             id = UUID.randomUUID().toString(),
             name = appContext.getString(R.string.default_trip_name),
-            createdAt = System.currentTimeMillis()
+            createdAt = System.currentTimeMillis(),
+            currencies = mutableListOf(def),
+            baseCurrency = def
         )
         trips.add(trip)
         activeTripId = trip.id
@@ -237,12 +363,21 @@ object TripRepository {
         return trip
     }
 
-    fun addTrip(name: String, note: String): Trip {
+    fun addTrip(name: String, note: String, currencies: List<String> = emptyList()): Trip {
+        val list = LinkedHashSet<String>()
+        for (c in currencies) {
+            val t = c.trim()
+            if (t.isNotEmpty()) list.add(t)
+        }
+        if (list.isEmpty()) list.add(defaultCurrency(appContext))
+        val first = list.first()
         val trip = Trip(
             id = UUID.randomUUID().toString(),
             name = name,
             note = note,
-            createdAt = System.currentTimeMillis()
+            createdAt = System.currentTimeMillis(),
+            currencies = list.toMutableList(),
+            baseCurrency = first
         )
         trips.add(trip)
         activeTripId = trip.id
@@ -251,11 +386,37 @@ object TripRepository {
         return trip
     }
 
-    fun updateTripInfo(trip: Trip, name: String, note: String) {
+    fun updateTripInfo(trip: Trip, name: String, note: String, currencies: List<String> = emptyList()) {
         trip.name = name
         trip.note = note
+        if (currencies.isNotEmpty()) {
+            val merged = LinkedHashSet<String>()
+            for (c in currencies) {
+                val t = c.trim()
+                if (t.isNotEmpty()) merged.add(t)
+            }
+            // Never hide a currency that existing expenses are still recorded in.
+            for (e in trip.expenses) {
+                val c = expenseCurrency(trip, e)
+                if (c.isNotBlank()) merged.add(c)
+            }
+            if (merged.isNotEmpty()) {
+                trip.currencies.clear()
+                trip.currencies.addAll(merged)
+            }
+            if (!trip.currencies.contains(trip.baseCurrency)) {
+                trip.baseCurrency = trip.currencies.first()
+                trip.exchangeRates.clear()
+            }
+        }
+        normalizeTripCurrency(trip)
         save()
         notifyChanged()
+    }
+
+    /** Updates only the currency list (keeps name and note). */
+    fun updateTripCurrencies(trip: Trip, currencies: List<String>) {
+        updateTripInfo(trip, trip.name, trip.note, currencies)
     }
 
     fun selectTrip(id: String) {
@@ -318,6 +479,7 @@ object TripRepository {
     }
 
     fun addExpense(trip: Trip, e: Expense) {
+        if (e.currency.isBlank()) e.currency = trip.currencies.firstOrNull() ?: ""
         trip.expenses.add(e)
         save()
         notifyChanged()
@@ -363,8 +525,7 @@ object TripRepository {
         return if (valid.isEmpty()) trip.families.map { it.id } else valid
     }
 
-    /** Fair share (in Tomans) of each participating family for one expense, weighted by family share units. */
-    fun expenseShares(trip: Trip, e: Expense): Map<String, Double> {
+    private fun sharesForAmount(trip: Trip, e: Expense, amount: Double): Map<String, Double> {
         val ids = validParticipantIds(trip, e)
         val weights = LinkedHashMap<String, Double>()
         var total = 0.0
@@ -377,32 +538,108 @@ object TripRepository {
             }
         }
         if (total <= 0.0) return emptyMap()
-        return weights.mapValues { (_, w) -> e.amount.toDouble() * w / total }
+        return weights.mapValues { (_, w) -> amount * w / total }
     }
 
-    fun summaries(trip: Trip): List<FamilySummary> {
-        val paid = HashMap<String, Long>()
+    /** Fair share of each participating family for one expense, in the expense's own currency. */
+    fun expenseShares(trip: Trip, e: Expense): Map<String, Double> = sharesForAmount(trip, e, e.amount.toDouble())
+
+    private fun buildCalcGroup(
+        trip: Trip,
+        currency: String,
+        title: String,
+        wholeUnits: Boolean,
+        rows: List<CalcRow>
+    ): CalcGroup {
+        val paid = HashMap<String, Double>()
         val share = HashMap<String, Double>()
         for (f in trip.families) {
-            paid[f.id] = 0L
+            paid[f.id] = 0.0
             share[f.id] = 0.0
         }
-        for (e in trip.expenses) {
-            val p = paid[e.payerFamilyId]
-            if (p != null) paid[e.payerFamilyId] = p + e.amount
-            for ((id, s) in expenseShares(trip, e)) {
+        for (r in rows) {
+            val currentPaid = paid[r.payerFamilyId]
+            if (currentPaid != null) paid[r.payerFamilyId] = currentPaid + r.amount
+            for ((id, s) in r.shares) {
                 val cur = share[id]
                 if (cur != null) share[id] = cur + s
             }
         }
-        return trip.families.map { f ->
-            val p = paid[f.id] ?: 0L
+        val summaries = trip.families.map { f ->
+            val p = paid[f.id] ?: 0.0
             val s = share[f.id] ?: 0.0
             FamilySummary(f, f.shares, p, s, p - s)
         }
+        val balances = roundedBalances(summaries)
+        val transfers = transfersForBalances(trip, balances)
+        return CalcGroup(
+            currency = currency,
+            title = title,
+            wholeUnits = wholeUnits,
+            rows = rows,
+            summaries = summaries,
+            balances = balances,
+            transfers = transfers
+        )
     }
 
-    /** Round balances to whole Tomans while keeping the total at exactly zero. */
+    /** Calculation for a single currency, using only the expenses paid in that currency. */
+    fun calcPerCurrency(trip: Trip, currency: String): CalcGroup {
+        val rows = trip.expenses
+            .filter { expenseCurrency(trip, it) == currency }
+            .map { e ->
+                val amt = e.amount.toDouble()
+                CalcRow(e, e.payerFamilyId, amt, sharesForAmount(trip, e, amt))
+            }
+        return buildCalcGroup(trip, currency, currency, wholeUnits = true, rows = rows)
+    }
+
+    /** Calculation with every expense converted into the trip's base currency. */
+    fun calcUnified(trip: Trip): CalcGroup {
+        val base = baseCurrencyOf(trip)
+        val rows = trip.expenses.map { e ->
+            val cur = expenseCurrency(trip, e)
+            val amt = e.amount.toDouble() * rateFor(trip, cur)
+            CalcRow(e, e.payerFamilyId, amt, sharesForAmount(trip, e, amt))
+        }
+        return buildCalcGroup(trip, base, base, wholeUnits = false, rows = rows)
+    }
+
+    /** One group per trip currency, or a single unified group in the base currency when [mode] is UNIFIED. */
+    fun calcGroups(trip: Trip, mode: SettlementMode): List<CalcGroup> {
+        val list = trip.currencies.ifEmpty { listOf("") }
+        if (list.size <= 1) return listOf(calcPerCurrency(trip, list.first()))
+        return if (mode == SettlementMode.UNIFIED) {
+            listOf(calcUnified(trip))
+        } else {
+            list.map { calcPerCurrency(trip, it) }
+        }
+    }
+
+    /** Raw totals per currency (each in its own currency). */
+    fun rawTotalsByCurrency(trip: Trip): Map<String, Long> {
+        val out = LinkedHashMap<String, Long>()
+        for (c in trip.currencies) out[c] = 0L
+        for (e in trip.expenses) {
+            val c = expenseCurrency(trip, e)
+            out[c] = (out[c] ?: 0L) + e.amount
+        }
+        return out
+    }
+
+    /** Kept for compatibility: summaries in the first currency. */
+    fun summaries(trip: Trip): List<FamilySummary> =
+        buildCalcGroup(
+            trip,
+            trip.currencies.firstOrNull() ?: "",
+            trip.currencies.firstOrNull() ?: "",
+            wholeUnits = true,
+            rows = trip.expenses
+                .filter { expenseCurrency(trip, it) == (trip.currencies.firstOrNull() ?: "") }
+                .map { e -> CalcRow(e, e.payerFamilyId, e.amount.toDouble(), sharesForAmount(trip, e, e.amount.toDouble())) }
+        ).summaries
+
+    /** Round balances to whole units while keeping the total at exactly zero (largest remainder method). */
     fun roundedBalances(list: List<FamilySummary>): Map<String, Long> {
         if (list.isEmpty()) return emptyMap()
         class Item(val id: String, val floorValue: Long, val frac: Double)
@@ -434,10 +671,9 @@ object TripRepository {
         return result
     }
 
-    /** Greedy minimal set of transfers: largest debtor pays largest creditor until everything is settled. */
-    fun settlements(trip: Trip): List<Transfer> {
-        val sums = summaries(trip)
-        val bal = roundedBalances(sums).toMutableMap()
+    /** Greedy minimal transfer plan from a map of rounded balances. */
+    fun transfersForBalances(trip: Trip, balances: Map<String, Long>): List<Transfer> {
+        val bal = balances.toMutableMap()
         val byId = trip.families.associateBy { it.id }
         val out = mutableListOf<Transfer>()
         var guard = 0
@@ -463,5 +699,11 @@ object TripRepository {
             bal[debtor.key] = debtor.value + amount
         }
         return out
+    }
+
+    /** Kept for compatibility: settlements of the first currency. */
+    fun settlements(trip: Trip): List<Transfer> {
+        val first = trip.currencies.firstOrNull() ?: ""
+        return calcPerCurrency(trip, first).transfers
     }
 }

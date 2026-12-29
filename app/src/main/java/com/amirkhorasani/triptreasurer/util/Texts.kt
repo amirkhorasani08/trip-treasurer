@@ -3,9 +3,9 @@ package com.amirkhorasani.triptreasurer.util
 import android.content.Context
 import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Family
+import com.amirkhorasani.triptreasurer.data.SettlementMode
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
-import kotlin.math.roundToLong
 
 object Texts {
     fun familyDetail(ctx: Context, f: Family): String {
@@ -61,17 +61,64 @@ object Texts {
         return Triple(jy, jm, jd)
     }
 
-    fun buildReport(ctx: Context, trip: Trip): String {
+    /** Raw totals of the trip, one amount per currency joined with the list separator. */
+    fun tripTotalsText(ctx: Context, trip: Trip): String {
+        val currencies = trip.currencies.ifEmpty { listOf("") }
+        if (currencies.size <= 1) {
+            return Fmt.money(ctx, trip.expenses.sumOf { it.amount }, currencies.first())
+        }
+        val totals = TripRepository.rawTotalsByCurrency(trip)
+        val sep = ctx.getString(R.string.list_separator)
+        return currencies.joinToString(sep) { c -> Fmt.money(ctx, totals[c] ?: 0L, c) }
+    }
+
+    /** "1 USD = 50,000 تومان • 1 EUR = ..." for the unified mode. */
+    fun ratesNoteText(ctx: Context, trip: Trip): String {
+        val base = TripRepository.baseCurrencyOf(trip)
+        val parts = trip.currencies.filter { it != base }.map { c ->
+            ctx.getString(
+                R.string.rate_line_fmt,
+                c,
+                Fmt.amountNumber(ctx, TripRepository.rateFor(trip, c), wholeUnits = false),
+                base
+            )
+        }
+        if (parts.isEmpty()) return ""
+        return ctx.getString(R.string.unified_rates_note_fmt, parts.joinToString(" • "))
+    }
+
+    /** Per-currency raw total and its converted value in the base currency, joined with bullets. */
+    fun unifiedBreakdownText(ctx: Context, trip: Trip): String {
+        val base = TripRepository.baseCurrencyOf(trip)
+        val totals = TripRepository.rawTotalsByCurrency(trip)
+        val parts = trip.currencies.map { c ->
+            val raw = totals[c] ?: 0L
+            val converted = raw.toDouble() * TripRepository.rateFor(trip, c)
+            ctx.getString(
+                R.string.unified_breakdown_line_fmt,
+                Fmt.money(ctx, raw, c),
+                Fmt.moneyDecimal(ctx, converted, base)
+            )
+        }
+        return parts.joinToString(" • ")
+    }
+
+    /** Total trip amount converted into the base currency. */
+    fun unifiedTotalText(ctx: Context, trip: Trip): String {
+        val base = TripRepository.baseCurrencyOf(trip)
+        val totals = TripRepository.rawTotalsByCurrency(trip)
+        var sum = 0.0
+        for ((c, raw) in totals) sum += raw.toDouble() * TripRepository.rateFor(trip, c)
+        return ctx.getString(R.string.unified_total_fmt, base, Fmt.moneyDecimal(ctx, sum, base))
+    }
+
+    fun buildReport(ctx: Context, trip: Trip, mode: SettlementMode = SettlementMode.PER_CURRENCY): String {
         val sb = StringBuilder()
         sb.append(ctx.getString(R.string.report_title)).append('\n')
         sb.append(ctx.getString(R.string.report_trip_fmt, trip.name)).append('\n')
         sb.append(ctx.getString(R.string.report_date_fmt, formatDate(ctx, System.currentTimeMillis()))).append("\n\n")
 
         val families = trip.families
-        val sums = TripRepository.summaries(trip)
-        val balances = TripRepository.roundedBalances(sums)
-        val total = trip.expenses.sumOf { it.amount }
-
         sb.append(ctx.getString(R.string.report_families_header)).append('\n')
         if (families.isEmpty()) {
             sb.append("—\n")
@@ -86,35 +133,61 @@ object Texts {
             ctx.getString(
                 R.string.report_expenses_summary,
                 Fmt.count(ctx, trip.expenses.size),
-                Fmt.toman(ctx, total)
+                tripTotalsText(ctx, trip)
             )
         ).append('\n')
         for (e in trip.expenses) {
             val payer = families.firstOrNull { it.id == e.payerFamilyId }?.name ?: "—"
-            sb.append(ctx.getString(R.string.report_expense_line, e.title, Fmt.toman(ctx, e.amount), payer)).append('\n')
+            val currency = TripRepository.expenseCurrency(trip, e)
+            sb.append(
+                ctx.getString(R.string.report_expense_line, e.title, Fmt.money(ctx, e.amount, currency), payer)
+            ).append('\n')
         }
 
-        sb.append('\n').append(ctx.getString(R.string.report_balances_header)).append('\n')
-        for (s in sums) {
-            val b = balances[s.family.id] ?: 0L
-            val paid = Fmt.toman(ctx, s.paid)
-            val fair = Fmt.toman(ctx, s.fairShare.roundToLong())
-            val shares = Fmt.share(ctx, s.family.shares)
-            val line = when {
-                b > 0 -> ctx.getString(R.string.report_balance_line_creditor, s.family.name, shares, paid, fair, Fmt.toman(ctx, b))
-                b < 0 -> ctx.getString(R.string.report_balance_line_debtor, s.family.name, shares, paid, fair, Fmt.toman(ctx, -b))
-                else -> ctx.getString(R.string.report_balance_line_settled, s.family.name, shares, paid, fair)
+        val multi = trip.currencies.size >= 2
+        val unified = multi && mode == SettlementMode.UNIFIED
+        if (unified) {
+            sb.append('\n').append(unifiedTotalText(ctx, trip)).append('\n')
+            val breakdown = unifiedBreakdownText(ctx, trip)
+            if (breakdown.isNotBlank()) sb.append(breakdown).append('\n')
+            val rates = ratesNoteText(ctx, trip)
+            if (rates.isNotBlank()) sb.append(rates).append('\n')
+        }
+
+        for (g in TripRepository.calcGroups(trip, mode)) {
+            val balancesHeader = if (unified) {
+                ctx.getString(R.string.report_unified_balances_header_fmt, g.currency)
+            } else {
+                ctx.getString(R.string.report_currency_balances_header_fmt, g.currency)
             }
-            sb.append(line).append('\n')
-        }
+            sb.append('\n').append(balancesHeader).append('\n')
+            for (s in g.summaries) {
+                val b = g.balances[s.family.id] ?: 0L
+                val paid = Fmt.moneyAdaptive(ctx, s.paid, g.currency, g.wholeUnits)
+                val fair = Fmt.moneyAdaptive(ctx, s.fairShare, g.currency, g.wholeUnits)
+                val shares = Fmt.share(ctx, s.family.shares)
+                val line = when {
+                    b > 0 -> ctx.getString(R.string.report_balance_line_creditor, s.family.name, shares, paid, fair, Fmt.money(ctx, b, g.currency))
+                    b < 0 -> ctx.getString(R.string.report_balance_line_debtor, s.family.name, shares, paid, fair, Fmt.money(ctx, -b, g.currency))
+                    else -> ctx.getString(R.string.report_balance_line_settled, s.family.name, shares, paid, fair)
+                }
+                sb.append(line).append('\n')
+            }
 
-        sb.append('\n').append(ctx.getString(R.string.report_settlements_header)).append('\n')
-        val transfers = TripRepository.settlements(trip)
-        if (transfers.isEmpty()) {
-            sb.append(ctx.getString(R.string.report_all_settled)).append('\n')
-        } else {
-            for (t in transfers) {
-                sb.append(ctx.getString(R.string.report_settlement_line, t.fromName, Fmt.toman(ctx, t.amount), t.toName)).append('\n')
+            val settlementsHeader = if (unified) {
+                ctx.getString(R.string.report_unified_settlements_header_fmt, g.currency)
+            } else {
+                ctx.getString(R.string.report_currency_settlements_header_fmt, g.currency)
+            }
+            sb.append('\n').append(settlementsHeader).append('\n')
+            if (g.transfers.isEmpty()) {
+                sb.append(ctx.getString(R.string.report_all_settled)).append('\n')
+            } else {
+                for (t in g.transfers) {
+                    sb.append(
+                        ctx.getString(R.string.report_settlement_line, t.fromName, Fmt.money(ctx, t.amount, g.currency), t.toName)
+                    ).append('\n')
+                }
             }
         }
 

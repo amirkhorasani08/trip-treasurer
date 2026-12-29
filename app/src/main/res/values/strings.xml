@@ -110,7 +110,7 @@
     <string name="expense_participants_error">Select at least one family.</string>
     <string name="expense_note_hint">Note (optional)</string>
     <string name="error_title_required">Enter what was bought.</string>
-    <string name="error_amount_required">Enter the amount in Tomans.</string>
+    <string name="error_amount_required">Enter the amount.</string>
     <string name="error_amount_positive">Amount must be greater than zero.</string>
     <string name="error_payer_required">Choose the payer from the list.</string>
     <string name="no_families_title">Add a family first</string>
@@ -270,4 +270,57 @@
     <string name="share_image_chooser_title">Share settlement image</string>
     <string name="share_image_subject">Settlement — trip treasurer</string>
     <string name="share_image_error">Could not create the settlement image.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">Currency: %1$s</string>
+    <string name="currency_count_fmt">%1$s currencies</string>
+    <string name="trip_currencies_hint">Currencies (comma-separated)</string>
+    <string name="trip_currencies_helper">Separate with commas — for example: USD, EUR, CHF</string>
+    <string name="expense_currency_hint">Currency</string>
+    <string name="expense_amount_hint_fmt">Amount (%1$s)</string>
+    <string name="error_currency_required">Choose the currency from the list.</string>
+    <string name="mode_per_currency">Per currency</string>
+    <string name="mode_unified">Unified in base currency</string>
+    <string name="base_currency_hint">Base currency</string>
+    <string name="unified_rates_hint">Exchange rate of each currency in the base currency (1 unit = how many base units)</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">Rates: %1$s</string>
+    <string name="unified_total_fmt">Total in %1$s: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">Total: %1$s</string>
+    <string name="unified_section_title_fmt">Unified settlement — base: %1$s</string>
+    <string name="calc_table_button">Calculation table</string>
+    <string name="calc_table_title">Calculation table</string>
+    <string name="calc_table_subtitle_fmt">%1$s • %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / Expense</string>
+    <string name="calc_col_impact_expense"># / Expense — impact</string>
+    <string name="calc_cell_payer_amount_fmt">Paid by %1$s • %2$s</string>
+    <string name="calc_row_total_paid">Total paid</string>
+    <string name="calc_row_fair_share">Fair share</string>
+    <string name="calc_row_net_balance">Net balance</string>
+    <string name="calc_no_expenses">No expenses in this currency.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — paid by %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">Signed impact per expense (paid − share)</string>
+    <string name="calc_export_button">Export / Share</string>
+    <string name="calc_export_title">Export calculation table</string>
+    <string name="calc_export_hint">Choose one format or both</string>
+    <string name="calc_export_image">Image (PNG)</string>
+    <string name="calc_export_image_desc">Picture of the calculation table</string>
+    <string name="calc_export_excel">Excel file (.xlsx)</string>
+    <string name="calc_export_excel_desc">One worksheet per currency, numeric cells</string>
+    <string name="calc_export_confirm">Share</string>
+    <string name="calc_export_select_one">Select at least one format.</string>
+    <string name="calc_export_error">Could not create the calculation table files.</string>
+    <string name="calc_export_chooser_title">Share calculation table</string>
+    <string name="calc_export_subject">Calculation table — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— Balances (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— Final settlement (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— Balances (unified in %1$s) —</string>
+    <string name="report_unified_settlements_header_fmt">— Final settlement (unified in %1$s) —</string>
 </resources>

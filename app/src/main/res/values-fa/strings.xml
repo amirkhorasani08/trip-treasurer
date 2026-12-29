@@ -110,7 +110,7 @@
     <string name="expense_participants_error">حداقل یک خانواده را انتخاب کنید.</string>
     <string name="expense_note_hint">یادداشت (اختیاری)</string>
     <string name="error_title_required">شرح خرید را وارد کنید.</string>
-    <string name="error_amount_required">مبلغ را به تومان وارد کنید.</string>
+    <string name="error_amount_required">مبلغ را وارد کنید.</string>
     <string name="error_amount_positive">مبلغ باید بزرگ‌تر از صفر باشد.</string>
     <string name="error_payer_required">پرداخت‌کننده را از فهرست انتخاب کنید.</string>
     <string name="no_families_title">ابتدا خانواده اضافه کنید</string>
@@ -270,4 +270,57 @@
     <string name="share_image_chooser_title">اشتراک‌گذاری تصویر تسویه</string>
     <string name="share_image_subject">تسویه حساب — trip treasurer</string>
     <string name="share_image_error">ساخت تصویر تسویه حساب ممکن نشد.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">تومان</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">واحد: %1$s</string>
+    <string name="currency_count_fmt">%1$s ارز</string>
+    <string name="trip_currencies_hint">واحدهای پولی (با ویرگول جدا کنید)</string>
+    <string name="trip_currencies_helper">با ویرگول جدا کنید — مثلاً: لیر ترکیه، دلار امریکا، فرانک سویس</string>
+    <string name="expense_currency_hint">واحد پولی</string>
+    <string name="expense_amount_hint_fmt">مبلغ (%1$s)</string>
+    <string name="error_currency_required">واحد پولی را از فهرست انتخاب کنید.</string>
+    <string name="mode_per_currency">جداگانه برای هر ارز</string>
+    <string name="mode_unified">یکپارچه بر اساس ارز اصلی</string>
+    <string name="base_currency_hint">ارز اصلی</string>
+    <string name="unified_rates_hint">نرخ هر واحد پولی نسبت به ارز اصلی (۱ واحد ارز = چند واحد ارز اصلی)</string>
+    <string name="rate_row_prefix_fmt">۱ %1$s =</string>
+    <string name="rate_line_fmt">۱ %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">نرخ‌ها: %1$s</string>
+    <string name="unified_total_fmt">مبلغ کل برحسب %1$s: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">مجموع: %1$s</string>
+    <string name="unified_section_title_fmt">تسویه یکپارچه — ارز اصلی: %1$s</string>
+    <string name="calc_table_button">جدول محاسبات</string>
+    <string name="calc_table_title">جدول محاسبات</string>
+    <string name="calc_table_subtitle_fmt">%1$s • %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / شرح خرید</string>
+    <string name="calc_col_impact_expense"># / شرح خرید — اثر</string>
+    <string name="calc_cell_payer_amount_fmt">پرداخت‌کننده: %1$s • %2$s</string>
+    <string name="calc_row_total_paid">پرداختی</string>
+    <string name="calc_row_fair_share">سهم واقعی</string>
+    <string name="calc_row_net_balance">تراز</string>
+    <string name="calc_no_expenses">خریدی با این واحد پولی ثبت نشده است.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — پرداخت‌کننده: %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">اثر هر خرید (پرداختی − سهم)</string>
+    <string name="calc_export_button">اشتراک‌گذاری / خروجی</string>
+    <string name="calc_export_title">خروجی جدول محاسبات</string>
+    <string name="calc_export_hint">یک یا هر دو قالب را انتخاب کنید</string>
+    <string name="calc_export_image">عکس (PNG)</string>
+    <string name="calc_export_image_desc">تصویر جدول محاسبات</string>
+    <string name="calc_export_excel">فایل اکسل (.xlsx)</string>
+    <string name="calc_export_excel_desc">یک برگه برای هر واحد پولی، با خانه‌های عددی</string>
+    <string name="calc_export_confirm">اشتراک‌گذاری</string>
+    <string name="calc_export_select_one">حداقل یک قالب انتخاب کنید.</string>
+    <string name="calc_export_error">ساخت فایل جدول محاسبات ممکن نشد.</string>
+    <string name="calc_export_chooser_title">اشتراک‌گذاری جدول محاسبات</string>
+    <string name="calc_export_subject">جدول محاسبات — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— وضعیت حساب‌ها (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— بده‌بستان نهایی (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— وضعیت حساب‌ها (یکپارچه به %1$s) —</string>
+    <string name="report_unified_settlements_header_fmt">— بده‌بستان نهایی (یکپارچه به %1$s) —</string>
 </resources>

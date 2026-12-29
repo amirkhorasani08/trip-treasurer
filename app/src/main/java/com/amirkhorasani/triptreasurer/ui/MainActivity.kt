@@ -165,12 +165,17 @@ class MainActivity : AppCompatActivity() {
         cb.tvTripCardStatus.background = Ui.pillBackground(this, badgeBg)
         cb.tvTripCardStatus.setTextColor(badgeFg)
 
-        val total = trip.expenses.sumOf { it.amount }
+        val tripCurrencies = trip.currencies.ifEmpty { listOf(TripRepository.defaultCurrency(this)) }
+        val totalText = if (tripCurrencies.size <= 1) {
+            Fmt.money(this, trip.expenses.sumOf { it.amount }, tripCurrencies.first())
+        } else {
+            getString(R.string.currency_count_fmt, Fmt.count(this, tripCurrencies.size))
+        }
         cb.tvTripCardMeta.text = getString(
             R.string.trip_card_meta_fmt,
             getString(R.string.family_count_fmt, Fmt.count(this, trip.families.size)),
             getString(R.string.expense_count_short_fmt, Fmt.count(this, trip.expenses.size)),
-            Fmt.toman(this, total)
+            totalText
         )
         val dateStr = Texts.formatDate(this, trip.createdAt)
         cb.tvTripCardDate.text = if (trip.note.isBlank()) dateStr else "$dateStr • ${trip.note}"
@@ -215,9 +220,15 @@ class MainActivity : AppCompatActivity() {
 
     fun openTripEditorDialog(trip: Trip?, onSaved: (() -> Unit)? = null) {
         val db = DialogTripEditBinding.inflate(layoutInflater)
+        val defaultCurrency = TripRepository.defaultCurrency(this)
         if (trip != null) {
             db.etTripName.setText(trip.name)
             db.etTripMeta.setText(trip.note)
+            val sep = getString(R.string.list_separator)
+            val currencies = if (trip.currencies.isNotEmpty()) trip.currencies else listOf(defaultCurrency)
+            db.etTripCurrencies.setText(currencies.joinToString(sep))
+        } else {
+            db.etTripCurrencies.setText(defaultCurrency)
         }
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(if (trip == null) R.string.trip_edit_add_title else R.string.trip_edit_rename_title)
@@ -234,10 +245,14 @@ class MainActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
                 val note = db.etTripMeta.text?.toString()?.trim().orEmpty()
+                val currencies = TripRepository.parseCurrencies(
+                    db.etTripCurrencies.text?.toString().orEmpty(),
+                    defaultCurrency
+                )
                 if (trip == null) {
-                    TripRepository.addTrip(name, note)
+                    TripRepository.addTrip(name, note, currencies)
                 } else {
-                    TripRepository.updateTripInfo(trip, name, note)
+                    TripRepository.updateTripInfo(trip, name, note, currencies)
                 }
                 dialog.dismiss()
                 updateTripUi()

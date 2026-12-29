@@ -5,6 +5,7 @@ import com.amirkhorasani.triptreasurer.R
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
+import kotlin.math.roundToLong
 
 object Num {
     fun toPersianDigits(input: String): String {
@@ -86,4 +87,37 @@ object Fmt {
     fun count(ctx: Context, value: Int): String = digits(ctx, value.toString())
 
     fun toman(ctx: Context, value: Long): String = ctx.getString(R.string.amount_toman_fmt, money(ctx, value))
+
+    /** Plain grouped number (no currency label). Whole units are rounded when [wholeUnits] is true. */
+    fun amountNumber(ctx: Context, value: Double, wholeUnits: Boolean): String =
+        if (wholeUnits) digits(ctx, Num.grouped(value.roundToLong())) else digits(ctx, Num.decimal(value))
+
+    /** Number followed by the currency label, e.g. "1,000 USD" or "۱٬۰۰۰ تومان". */
+    fun money(ctx: Context, value: Long, currency: String): String =
+        ctx.getString(R.string.amount_currency_fmt, digits(ctx, Num.grouped(value)), currency)
+
+    fun moneyDecimal(ctx: Context, value: Double, currency: String): String =
+        ctx.getString(R.string.amount_currency_fmt, digits(ctx, Num.decimal(value)), currency)
+
+    fun moneyAdaptive(ctx: Context, value: Double, currency: String, wholeUnits: Boolean): String =
+        if (wholeUnits) money(ctx, value.roundToLong(), currency) else moneyDecimal(ctx, value, currency)
+
+    /** Signed number with an explicit + or - prefix, for table balances. */
+    fun signedNumber(ctx: Context, value: Double, wholeUnits: Boolean): String {
+        if (wholeUnits) {
+            val l = value.roundToLong()
+            val n = digits(ctx, Num.grouped(kotlin.math.abs(l)))
+            return when {
+                l > 0L -> "+$n"
+                l < 0L -> "-$n"
+                else -> n
+            }
+        }
+        val n = digits(ctx, Num.decimal(kotlin.math.abs(value)))
+        return when {
+            value > 0.0000001 -> "+$n"
+            value < -0.0000001 -> "-$n"
+            else -> n
+        }
+    }
 }

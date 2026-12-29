@@ -89,7 +89,7 @@ class ExpensesFragment : Fragment() {
         b.fabAddExpense.isVisible = editable
 
         b.heroCard.background = Ui.heroBackground(ctx)
-        b.tvHeroTotal.text = Fmt.toman(ctx, trip.expenses.sumOf { it.amount })
+        b.tvHeroTotal.text = Texts.tripTotalsText(ctx, trip)
         b.chipExpenseCount.text = ctx.getString(R.string.expense_count_fmt, Fmt.count(ctx, trip.expenses.size))
 
         b.emptyExpenses.isVisible = trip.expenses.isEmpty()
@@ -150,6 +150,32 @@ class ExpensesFragment : Fragment() {
             db.tvParticipantsError.isVisible = false
         }
 
+        // ---- Currency control (dropdown for 2+ currencies, read-only when the trip has a single currency) ----
+        val tripCurrencies = trip.currencies.ifEmpty { listOf(TripRepository.defaultCurrency(ctx)) }
+        var selectedCurrency = existing?.let { TripRepository.expenseCurrency(trip, it) } ?: tripCurrencies.first()
+        if (!tripCurrencies.contains(selectedCurrency)) selectedCurrency = tripCurrencies.first()
+        if (tripCurrencies.size >= 2) {
+            db.tilExpenseCurrency.isVisible = true
+            db.tilExpenseCurrencyReadonly.isVisible = false
+            val curAdapter = ArrayAdapter(ctx, android.R.layout.simple_list_item_1, tripCurrencies.toTypedArray())
+            db.etExpenseCurrency.setAdapter(curAdapter)
+            db.etExpenseCurrency.threshold = 0
+            db.etExpenseCurrency.setText(selectedCurrency, false)
+            db.etExpenseCurrency.setOnItemClickListener { _, _, position, _ ->
+                if (position in tripCurrencies.indices) {
+                    selectedCurrency = tripCurrencies[position]
+                    db.tilExpenseAmount.hint = ctx.getString(R.string.expense_amount_hint_fmt, selectedCurrency)
+                    db.tilExpenseCurrency.error = null
+                }
+            }
+        } else {
+            db.tilExpenseCurrency.isVisible = false
+            db.tilExpenseCurrencyReadonly.isVisible = true
+            selectedCurrency = tripCurrencies.first()
+            db.etExpenseCurrencyReadonly.setText(ctx.getString(R.string.currency_readonly_fmt, selectedCurrency))
+        }
+        db.tilExpenseAmount.hint = ctx.getString(R.string.expense_amount_hint_fmt, selectedCurrency)
+
         if (existing != null) {
             db.etExpenseTitle.setText(existing.title)
             db.etExpenseAmount.setText(Fmt.digits(ctx, existing.amount.toString()))
@@ -186,6 +212,7 @@ class ExpensesFragment : Fragment() {
                 db.tilExpenseTitle.error = null
                 db.tilExpenseAmount.error = null
                 db.tilPayer.error = null
+                db.tilExpenseCurrency.error = null
                 db.tvParticipantsError.isVisible = false
 
                 var ok = true
@@ -215,6 +242,19 @@ class ExpensesFragment : Fragment() {
                     ok = false
                 }
 
+                if (tripCurrencies.size >= 2) {
+                    val typedCurrency = db.etExpenseCurrency.text?.toString()?.trim().orEmpty()
+                    val matched = tripCurrencies.firstOrNull { it == typedCurrency }
+                    if (matched == null) {
+                        db.tilExpenseCurrency.error = ctx.getString(R.string.error_currency_required)
+                        ok = false
+                    } else {
+                        selectedCurrency = matched
+                    }
+                } else {
+                    selectedCurrency = tripCurrencies.first()
+                }
+
                 val participants: MutableList<String>
                 if (db.switchAllParticipants.isChecked) {
                     participants = mutableListOf()
@@ -242,7 +282,8 @@ class ExpensesFragment : Fragment() {
                             payerFamilyId = finalPayer,
                             participantIds = participants,
                             note = note,
-                            createdAt = selectedDateMillis
+                            createdAt = selectedDateMillis,
+                            currency = selectedCurrency
                         )
                     )
                 } else {
@@ -252,6 +293,7 @@ class ExpensesFragment : Fragment() {
                     existing.participantIds = participants
                     existing.note = note
                     existing.createdAt = selectedDateMillis
+                    existing.currency = selectedCurrency
                     TripRepository.updateExpense()
                 }
                 dialog.dismiss()
@@ -266,7 +308,7 @@ class ExpensesFragment : Fragment() {
         if (trip.archived) return
         MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.delete_expense_title)
-            .setMessage(ctx.getString(R.string.delete_expense_msg, e.title, Fmt.toman(ctx, e.amount)))
+            .setMessage(ctx.getString(R.string.delete_expense_msg, e.title, Fmt.money(ctx, e.amount, TripRepository.expenseCurrency(trip, e))))
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.delete) { _, _ ->
                 TripRepository.deleteExpense(trip, e.id)
@@ -389,7 +431,7 @@ private class ExpenseAdapter(
             val ctx = b.root.context
             val families = trip.families
             b.tvExpenseTitle.text = e.title
-            b.tvExpenseAmount.text = Fmt.toman(ctx, e.amount)
+            b.tvExpenseAmount.text = Fmt.money(ctx, e.amount, TripRepository.expenseCurrency(trip, e))
 
             val payerName = families.firstOrNull { it.id == e.payerFamilyId }?.name ?: "—"
             b.tvExpensePayer.text = ctx.getString(R.string.expense_payer_fmt, payerName)

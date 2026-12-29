@@ -26,6 +26,7 @@
             android:textStyle="bold" />
 
         <ImageView
+            android:id="@+id/ivTransferArrow1"
             android:layout_width="14dp"
             android:layout_height="14dp"
             android:layout_marginStart="4dp"
@@ -48,6 +49,7 @@
             android:textStyle="bold" />
 
         <ImageView
+            android:id="@+id/ivTransferArrow2"
             android:layout_width="14dp"
             android:layout_height="14dp"
             android:layout_marginStart="4dp"

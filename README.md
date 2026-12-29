@@ -18,8 +18,6 @@
 
 ---
 
-<a id="english"></a>
-
 ## English
 
 **trip treasurer** is an offline Android app for splitting trip expenses between families and groups. Record what everyone buys, weight each family by its adults and children, and see exactly who owes whom when the trip ends — with no internet, no account and no runtime permission.

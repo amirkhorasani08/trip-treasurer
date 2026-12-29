@@ -7,14 +7,17 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -231,6 +234,8 @@ private fun renderSettlementBitmap(ctx: Context, trip: Trip): Bitmap {
         eb.containerExportTransfers.addView(tb.root)
     }
 
+    if (Fmt.isPersian(ctx)) applyEstedadFont(ctx, eb.root)
+
     val widthPx = ctx.resources.displayMetrics.widthPixels.coerceAtLeast(320)
     eb.root.measure(
         View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY),
@@ -250,6 +255,21 @@ private fun renderSettlementBitmap(ctx: Context, trip: Trip): Bitmap {
     canvas.scale(outW.toFloat() / widthPx, outH.toFloat() / heightPx)
     eb.root.draw(canvas)
     return bmp
+}
+
+/** Ensures the exported settlement image uses the Estedad font when the app language is Persian. */
+private fun applyEstedadFont(ctx: Context, root: View) {
+    val family = ResourcesCompat.getFont(ctx, R.font.estedad) ?: return
+    fun apply(v: View) {
+        if (v is TextView) {
+            val style = v.typeface?.style ?: Typeface.NORMAL
+            v.typeface = Typeface.create(family, style)
+        }
+        if (v is ViewGroup) {
+            for (i in 0 until v.childCount) apply(v.getChildAt(i))
+        }
+    }
+    apply(root)
 }
 
 private fun bindSettlementRow(ctx: Context, b: ItemSettlementFamilyBinding, row: SettleRow) {

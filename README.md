@@ -63,6 +63,7 @@ The APK is built automatically on every push to `main` and published on the [`la
 | Storage | `SharedPreferences` + `org.json` — one local JSON document, no database, no network |
 | Libraries | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | Localization | `res/values` (English, default) · `values-fa` (فارسی) · `values-ar` (العربية) |
+| Persian font | [Estedad](https://github.com/aminabedi68/Estedad) (استعداد) by Amin Abedi — SIL Open Font License 1.1, bundled as static Regular/Medium/Bold weights and applied to the Persian theme |
 
 ### Build & CI
 
@@ -153,6 +154,7 @@ app/src/main/
 | ذخیره‌سازی | `SharedPreferences` + `org.json` — یک سند JSON محلی، بدون پایگاه داده و بدون شبکه |
 | کتابخانه‌ها | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | چندزبانه | `res/values` (انگلیسی، پیش‌فرض) · `values-fa` (فارسی) · `values-ar` (عربی) |
+| فونت فارسی | [استعداد (Estedad)](https://github.com/aminabedi68/Estedad) از امین عابدی — مجوز SIL OFL 1.1، همراه وزن‌های ثابت Regular/Medium/Bold و اعمال‌شده روی تم فارسی |
 
 ### ساخت و CI
 
@@ -245,6 +247,7 @@ app/src/main/
 | التخزين | `SharedPreferences` + `org.json` — مستند JSON محلي واحد، بلا قاعدة بيانات وبلا شبكة |
 | المكتبات | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | تعدد اللغات | `res/values` (الإنجليزية، الافتراضية) · `values-fa` (الفارسية) · `values-ar` (العربية) |
+| الخط الفارسي | خط [Estedad (استعداد)](https://github.com/aminabedi68/Estedad) لأمين عابدي — رخصة SIL OFL 1.1، مضمّن بأوزان ثابتة Regular/Medium/Bold ومطبَّق على سمة اللغة الفارسية |
 
 ### البناء والتكامل المستمر (CI)
 

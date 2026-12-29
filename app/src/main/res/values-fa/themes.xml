@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Persian typography: Estedad (SIL OFL 1.1) — https://github.com/aminabedi68/Estedad -->
+    <style name="Theme.TripTreasurer.Typography" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:fontFamily">@font/estedad</item>
+        <item name="fontFamily">@font/estedad</item>
+    </style>
+
+</resources>

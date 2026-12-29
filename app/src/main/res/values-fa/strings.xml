@@ -323,4 +323,34 @@
     <string name="report_currency_settlements_header_fmt">— بده‌بستان نهایی (%1$s) —</string>
     <string name="report_unified_balances_header_fmt">— وضعیت حساب‌ها (یکپارچه به %1$s) —</string>
     <string name="report_unified_settlements_header_fmt">— بده‌بستان نهایی (یکپارچه به %1$s) —</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">مادرخرج</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">مادرخرج این سفر</string>
+    <string name="family_treasurer_selected_hint">پول اولیهٔ سفر به این خانواده داده می‌شود. مبلغی را که هر خانوادهٔ دیگر در ابتدا داده در کارت همان خانواده ثبت کنید — هر کسی هنوز می‌تواند خرید کند.</string>
+    <string name="contribution_no_treasurer_hint">هنوز مادرخروجی انتخاب نشده است. ابتدا در یکی از خانواده‌ها گزینهٔ «مادرخرج این سفر» را روشن کنید تا بتوانید پول اولیهٔ هر خانواده را ثبت کنید.</string>
+    <string name="contribution_section_title_fmt">پول اولیهٔ داده‌شده به %1$s (مادرخرج)</string>
+    <string name="contribution_section_hint">این خانواده در ابتدای سفر چه مبلغی به مادرخرج داده است. اگر مبلغی نداده خالی یا ۰ بگذارید.</string>
+    <string name="contribution_amount_hint_fmt">پول اولیه (%1$s)</string>
+    <string name="error_contribution_amount">عدد صفر یا مثبت وارد کنید.</string>
+    <string name="contribution_dialog_title_fmt">پول اولیه — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">مبلغی که %1$s در ابتدای سفر به مادرخرج (%2$s) داده است. اگر مبلغی نداده خالی یا ۰ بگذارید.</string>
+    <string name="clear_all">پاک کردن همه</string>
+    <string name="contribution_summary_fmt">پول اولیه: %1$s</string>
+    <string name="contribution_none">ثبت نشده</string>
+    <string name="delete_treasurer_warning">این خانواده مادرخرج سفر است. با حذف آن نقش مادرخرج هم برداشته می‌شود و همهٔ پول‌های اولیهٔ ثبت‌شده پاک می‌شوند.</string>
+    <string name="edit_contribution_desc">ویرایش پول اولیه</string>
+    <string name="settlement_fund_row_fmt">پول اولیهٔ داده‌شده: %1$s • پرداختی مؤثر: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">صندوق دریافتی: %1$s • پرداختی مؤثر: %2$s</string>
+    <string name="settlement_pool_title_fmt">مادرخرج: %1$s</string>
+    <string name="settlement_pool_received_fmt">صندوق دریافتی از خانواده‌ها: %1$s</string>
+    <string name="settlement_pool_edit_hint">برای ثبت یا ویرایش پول اولیهٔ هر خانواده روی آن بزنید</string>
+    <string name="export_pool_summary_fmt">مادرخرج: %1$s • صندوق دریافتی از خانواده‌ها: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">مادرخرج: %1$s • صندوق دریافتی از خانواده‌ها: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (%2$s سهم): پرداخت %3$s | پول اولیه %4$s | سهم %5$s | طلبکار %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (%2$s سهم): پرداخت %3$s | پول اولیه %4$s | سهم %5$s | بدهکار %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (%2$s سهم): پرداخت %3$s | پول اولیه %4$s | سهم %5$s | تسویه</string>
+    <string name="calc_row_initial_fund">پول اولیه</string>
 </resources>

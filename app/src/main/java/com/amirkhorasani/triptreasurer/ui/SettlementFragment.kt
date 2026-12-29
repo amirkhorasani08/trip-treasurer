@@ -26,6 +26,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.amirkhorasani.triptreasurer.R
+import com.amirkhorasani.triptreasurer.data.Family
 import com.amirkhorasani.triptreasurer.data.FamilySummary
 import com.amirkhorasani.triptreasurer.data.SettlementMode
 import com.amirkhorasani.triptreasurer.data.Transfer
@@ -243,7 +244,25 @@ class SettlementFragment : Fragment() {
                 R.string.section_total_fmt,
                 Fmt.moneyAdaptive(ctx, total, g.currency, g.wholeUnits)
             )
-            val summaryAdapter = SettlementAdapter(g.currency, g.wholeUnits)
+            val hasTreasurer = g.treasurerFamilyId != null
+            sb.cardTreasurerPool.isVisible = hasTreasurer
+            if (hasTreasurer) {
+                val treasurerName = g.summaries.firstOrNull { it.family.id == g.treasurerFamilyId }?.family?.name ?: "—"
+                sb.tvPoolTitle.text = ctx.getString(R.string.settlement_pool_title_fmt, treasurerName)
+                sb.tvPoolAmount.text = ctx.getString(
+                    R.string.settlement_pool_received_fmt,
+                    Fmt.moneyAdaptive(ctx, g.poolReceived, g.currency, g.wholeUnits)
+                )
+                sb.tvPoolHint.isVisible = !trip.archived
+                sb.tvPoolHint.text = ctx.getString(R.string.settlement_pool_edit_hint)
+            }
+            val summaryAdapter = SettlementAdapter(
+                g.currency,
+                g.wholeUnits,
+                g.treasurerFamilyId,
+                !trip.archived,
+                onEditContribution = { fam -> openEditContributionDialog(ctx, trip, fam) }
+            )
             sb.rvSectionSummary.layoutManager = LinearLayoutManager(ctx)
             sb.rvSectionSummary.adapter = summaryAdapter
             summaryAdapter.submit(g.summaries.map { SettleRow(it, g.balances[it.family.id] ?: 0L) })
@@ -475,10 +494,21 @@ private fun renderSettlementBitmap(ctx: Context, trip: Trip, mode: SettlementMod
             )
         }
 
+        val hasTreasurer = g.treasurerFamilyId != null
+        sb.tvExportPoolSummary.isVisible = hasTreasurer
+        if (hasTreasurer) {
+            val treasurerName = g.summaries.firstOrNull { it.family.id == g.treasurerFamilyId }?.family?.name ?: "—"
+            sb.tvExportPoolSummary.text = ctx.getString(
+                R.string.export_pool_summary_fmt,
+                treasurerName,
+                Fmt.moneyAdaptive(ctx, g.poolReceived, g.currency, g.wholeUnits)
+            )
+        }
+
         for (s in g.summaries) {
             val row = SettleRow(s, g.balances[s.family.id] ?: 0L)
             val ib = ItemSettlementFamilyBinding.inflate(inflater, sb.containerExportFamilies, false)
-            bindSettlementRow(ctx, ib, row, g.currency, g.wholeUnits)
+            bindSettlementRow(ctx, ib, row, g.currency, g.wholeUnits, g.treasurerFamilyId)
             sb.containerExportFamilies.addView(ib.root)
         }
 
@@ -524,15 +554,50 @@ private fun bindSettlementRow(
     b: ItemSettlementFamilyBinding,
     row: SettleRow,
     currency: String,
-    wholeUnits: Boolean
+    wholeUnits: Boolean,
+    treasurerId: String? = null,
+    editable: Boolean = false,
+    onEditContribution: ((Family) -> Unit)? = null
 ) {
     val s = row.summary
     val f = s.family
     b.tvSettleFamilyName.text = f.name
+    b.tvSettleTreasurerBadge.isVisible = treasurerId != null && f.id == treasurerId
     b.tvSettleFamilyShares.text = ctx.getString(R.string.share_count_fmt, Fmt.share(ctx, f.shares))
     b.tvSettlePaid.text = Fmt.moneyAdaptive(ctx, s.paid, currency, wholeUnits)
     b.tvSettleShare.text = Fmt.moneyAdaptive(ctx, s.fairShare, currency, wholeUnits)
     b.tvSettleBalance.text = Fmt.money(ctx, abs(row.balance), currency)
+
+    // Initial fund transparency row (only when the trip has a treasurer).
+    b.fundRow.isVisible = treasurerId != null
+    if (treasurerId != null) {
+        if (f.id == treasurerId) {
+            b.tvSettleFund.text = ctx.getString(
+                R.string.settlement_treasurer_fund_row_fmt,
+                Fmt.moneyAdaptive(ctx, s.poolReceived, currency, wholeUnits),
+                Texts.signedMoneyAdaptive(ctx, s.effectivePaid, currency, wholeUnits)
+            )
+            b.btnSettleEditFund.isVisible = false
+            b.fundRow.isClickable = false
+            b.fundRow.isFocusable = false
+            b.fundRow.setOnClickListener(null)
+        } else {
+            b.tvSettleFund.text = ctx.getString(
+                R.string.settlement_fund_row_fmt,
+                Fmt.moneyAdaptive(ctx, s.deposit, currency, wholeUnits),
+                Texts.signedMoneyAdaptive(ctx, s.effectivePaid, currency, wholeUnits)
+            )
+            b.btnSettleEditFund.isVisible = editable
+            b.fundRow.isClickable = editable && onEditContribution != null
+            b.fundRow.isFocusable = editable && onEditContribution != null
+            b.fundRow.setOnClickListener {
+                if (editable && onEditContribution != null) onEditContribution(f)
+            }
+            b.btnSettleEditFund.setOnClickListener {
+                if (editable && onEditContribution != null) onEditContribution(f)
+            }
+        }
+    }
 
     when {
         row.balance > 0 -> {
@@ -602,7 +667,10 @@ private fun bindTransferRow(
 
 private class SettlementAdapter(
     private val currency: String,
-    private val wholeUnits: Boolean
+    private val wholeUnits: Boolean,
+    private val treasurerId: String?,
+    private val editable: Boolean,
+    private val onEditContribution: ((Family) -> Unit)? = null
 ) : RecyclerView.Adapter<SettlementAdapter.VH>() {
 
     private var items: List<SettleRow> = emptyList()
@@ -624,7 +692,16 @@ private class SettlementAdapter(
 
     inner class VH(private val b: ItemSettlementFamilyBinding) : RecyclerView.ViewHolder(b.root) {
         fun bind(row: SettleRow) {
-            bindSettlementRow(b.root.context, b, row, currency, wholeUnits)
+            bindSettlementRow(
+                b.root.context,
+                b,
+                row,
+                currency,
+                wholeUnits,
+                treasurerId,
+                editable,
+                onEditContribution
+            )
         }
     }
 }

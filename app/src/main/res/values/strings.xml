@@ -323,4 +323,34 @@
     <string name="report_currency_settlements_header_fmt">— Final settlement (%1$s) —</string>
     <string name="report_unified_balances_header_fmt">— Balances (unified in %1$s) —</string>
     <string name="report_unified_settlements_header_fmt">— Final settlement (unified in %1$s) —</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">Treasurer</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">This family is the trip treasurer</string>
+    <string name="family_treasurer_selected_hint">The initial trip fund is handed to this family. Record how much each other family gave at the start on their cards — anyone can still pay for expenses.</string>
+    <string name="contribution_no_treasurer_hint">No treasurer chosen yet. Turn on “This family is the trip treasurer” for one family first, then you can record each family\'s initial fund.</string>
+    <string name="contribution_section_title_fmt">Initial fund given to %1$s (treasurer)</string>
+    <string name="contribution_section_hint">How much this family gave to the treasurer at the start of the trip. Leave empty or 0 if they gave nothing.</string>
+    <string name="contribution_amount_hint_fmt">Initial fund (%1$s)</string>
+    <string name="error_contribution_amount">Enter zero or a positive number.</string>
+    <string name="contribution_dialog_title_fmt">Initial fund — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">How much %1$s gave to the treasurer (%2$s) at the start of the trip. Leave empty or 0 if nothing.</string>
+    <string name="clear_all">Clear all</string>
+    <string name="contribution_summary_fmt">Initial fund: %1$s</string>
+    <string name="contribution_none">not set</string>
+    <string name="delete_treasurer_warning">This family is the trip treasurer. Deleting it also removes the treasurer role and clears every recorded initial fund contribution.</string>
+    <string name="edit_contribution_desc">Edit initial fund</string>
+    <string name="settlement_fund_row_fmt">Initial fund given: %1$s • Effective paid: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">Fund received: %1$s • Effective paid: %2$s</string>
+    <string name="settlement_pool_title_fmt">Treasurer: %1$s</string>
+    <string name="settlement_pool_received_fmt">Pool received from families: %1$s</string>
+    <string name="settlement_pool_edit_hint">Tap a family\'s initial fund to add or edit it</string>
+    <string name="export_pool_summary_fmt">Treasurer: %1$s • Pool received from families: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">Treasurer: %1$s • Pool received from families: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (%2$s shares): paid %3$s | fund %4$s | share %5$s | creditor %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (%2$s shares): paid %3$s | fund %4$s | share %5$s | debtor %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (%2$s shares): paid %3$s | fund %4$s | share %5$s | settled</string>
+    <string name="calc_row_initial_fund">Initial fund</string>
 </resources>

@@ -80,7 +80,8 @@ object TripRepository {
                     expenses = parseExpenses(o.optJSONArray("expenses") ?: JSONArray()),
                     currencies = parseCurrenciesArray(o.optJSONArray("currencies")),
                     baseCurrency = o.optString("baseCurrency", ""),
-                    exchangeRates = parseRates(o.optJSONObject("exchangeRates"))
+                    exchangeRates = parseRates(o.optJSONObject("exchangeRates")),
+                    treasurerFamilyId = o.optString("treasurerFamilyId", "").trim().takeIf { it.isNotEmpty() }
                 )
                 normalizeTripCurrency(trip)
                 trips.add(trip)
@@ -145,6 +146,20 @@ object TripRepository {
         return map
     }
 
+    /** Reads per-currency initial fund contributions; ignores blank keys, non-finite and non-positive values. */
+    private fun parseContributions(obj: JSONObject?): MutableMap<String, Double> {
+        val map = LinkedHashMap<String, Double>()
+        if (obj != null) {
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val v = obj.optDouble(k, Double.NaN)
+                if (k.isNotBlank() && v.isFinite() && v > 0.0) map[k.trim()] = v
+            }
+        }
+        return map
+    }
+
     private fun parseFamilies(arr: JSONArray): MutableList<Family> {
         val list = mutableListOf<Family>()
         for (j in 0 until arr.length()) {
@@ -166,7 +181,8 @@ object TripRepository {
                     allFull = fo.optBoolean("allFull", false),
                     childWeight = fo.optDouble("childWeight", 0.5).let { if (it.isNaN() || it <= 0.0 || it > 1.0) 0.5 else it },
                     phoneNumber = fo.optString("phoneNumber", ""),
-                    childWeights = weights
+                    childWeights = weights,
+                    initialContributions = parseContributions(fo.optJSONObject("initialContributions"))
                 )
             )
         }
@@ -216,6 +232,7 @@ object TripRepository {
         o.put("childWeight", t.childWeight)
         o.put("currencies", JSONArray(t.currencies))
         o.put("baseCurrency", t.baseCurrency)
+        if (!t.treasurerFamilyId.isNullOrBlank()) o.put("treasurerFamilyId", t.treasurerFamilyId)
         val rates = JSONObject()
         for ((k, v) in t.exchangeRates) rates.put(k, v)
         o.put("exchangeRates", rates)
@@ -230,6 +247,11 @@ object TripRepository {
             fo.put("childWeight", f.childWeight)
             fo.put("phoneNumber", f.phoneNumber)
             fo.put("childWeights", JSONArray(f.childWeights))
+            val contrib = JSONObject()
+            for ((k, v) in f.initialContributions) {
+                if (k.isNotBlank() && v.isFinite() && v > 0.0) contrib.put(k, v)
+            }
+            fo.put("initialContributions", contrib)
             famArr.put(fo)
         }
         o.put("families", famArr)
@@ -297,6 +319,10 @@ object TripRepository {
         val keys = trip.exchangeRates.keys.toList()
         for (k in keys) {
             if (k == trip.baseCurrency) trip.exchangeRates.remove(k)
+        }
+        val treasurerId = trip.treasurerFamilyId
+        if (treasurerId != null && trip.families.none { it.id == treasurerId }) {
+            trip.treasurerFamilyId = null
         }
     }
 
@@ -472,8 +498,74 @@ object TripRepository {
     }
 
     fun deleteFamily(trip: Trip, id: String) {
+        val wasTreasurer = trip.treasurerFamilyId == id
         trip.families.removeAll { it.id == id }
         for (e in trip.expenses) e.participantIds.removeAll { it == id }
+        if (wasTreasurer) {
+            // The fund belonged to the deleted treasurer: clear the role and everyone's recorded contributions.
+            trip.treasurerFamilyId = null
+            for (f in trip.families) f.initialContributions.clear()
+        }
+        save()
+        notifyChanged()
+    }
+
+    // ---------------------------------------------------------------- treasurer & initial fund
+
+    /** The designated treasurer family of [trip], or null when none is selected (or it no longer exists). */
+    fun treasurerFamily(trip: Trip): Family? {
+        val id = trip.treasurerFamilyId ?: return null
+        return trip.families.firstOrNull { it.id == id }
+    }
+
+    /**
+     * Initial fund [f] handed to the treasurer in [currency]. Always 0 for the treasurer itself
+     * or when the trip has no treasurer.
+     */
+    fun depositOf(trip: Trip, f: Family, currency: String): Double {
+        val treasurer = treasurerFamily(trip) ?: return 0.0
+        if (f.id == treasurer.id) return 0.0
+        return f.contributionFor(currency)
+    }
+
+    /** Total pool the treasurer received from the other families in one currency (per-currency mode). */
+    fun poolReceivedInCurrency(trip: Trip, currency: String): Double {
+        val treasurer = treasurerFamily(trip) ?: return 0.0
+        return trip.families.filter { it.id != treasurer.id }.sumOf { it.contributionFor(currency) }
+    }
+
+    /** Total pool the treasurer received, converted into the trip's base currency (unified mode). */
+    fun poolReceivedUnified(trip: Trip): Double {
+        val treasurer = treasurerFamily(trip) ?: return 0.0
+        var sum = 0.0
+        for (f in trip.families) {
+            if (f.id == treasurer.id) continue
+            for (c in trip.currencies) {
+                val v = f.contributionFor(c)
+                if (v > 0.0) sum += v * rateFor(trip, c)
+            }
+        }
+        return sum
+    }
+
+    /** Marks [familyId] as the trip treasurer; any previous treasurer is replaced (null clears the role). */
+    fun setTreasurer(trip: Trip, familyId: String?) {
+        val valid = familyId?.takeIf { id -> trip.families.any { it.id == id } }
+        if (trip.treasurerFamilyId == valid) return
+        trip.treasurerFamilyId = valid
+        save()
+        notifyChanged()
+    }
+
+    /** Saves one family's initial fund for one currency (null/zero/negative removes it). */
+    fun setContribution(family: Family, currency: String, amount: Double?) {
+        val c = currency.trim()
+        if (c.isEmpty()) return
+        if (amount != null && amount.isFinite() && amount > 0.0) {
+            family.initialContributions[c] = amount
+        } else {
+            family.initialContributions.remove(c)
+        }
         save()
         notifyChanged()
     }
@@ -549,7 +641,8 @@ object TripRepository {
         currency: String,
         title: String,
         wholeUnits: Boolean,
-        rows: List<CalcRow>
+        rows: List<CalcRow>,
+        deposits: Map<String, Double> = emptyMap()
     ): CalcGroup {
         val paid = HashMap<String, Double>()
         val share = HashMap<String, Double>()
@@ -565,10 +658,29 @@ object TripRepository {
                 if (cur != null) share[id] = cur + s
             }
         }
+        val treasurer = treasurerFamily(trip)
+        val treasurerId = treasurer?.id
+        var pool = 0.0
+        if (treasurerId != null) {
+            for (f in trip.families) {
+                if (f.id != treasurerId) {
+                    val dep = deposits[f.id] ?: 0.0
+                    if (dep.isFinite() && dep > 0.0) pool += dep
+                }
+            }
+        }
         val summaries = trip.families.map { f ->
             val p = paid[f.id] ?: 0.0
             val s = share[f.id] ?: 0.0
-            FamilySummary(f, f.shares, p, s, p - s)
+            val dep = if (treasurerId != null && f.id != treasurerId) {
+                val raw = deposits[f.id] ?: 0.0
+                if (raw.isFinite() && raw > 0.0) raw else 0.0
+            } else {
+                0.0
+            }
+            val poolReceived = if (treasurerId != null && f.id == treasurerId) pool else 0.0
+            val effectivePaid = p + dep - poolReceived
+            FamilySummary(f, f.shares, p, s, effectivePaid - s, dep, poolReceived, effectivePaid)
         }
         val balances = roundedBalances(summaries)
         val transfers = transfersForBalances(trip, balances)
@@ -579,7 +691,9 @@ object TripRepository {
             rows = rows,
             summaries = summaries,
             balances = balances,
-            transfers = transfers
+            transfers = transfers,
+            treasurerFamilyId = treasurerId,
+            poolReceived = pool
         )
     }
 
@@ -591,7 +705,9 @@ object TripRepository {
                 val amt = e.amount.toDouble()
                 CalcRow(e, e.payerFamilyId, amt, sharesForAmount(trip, e, amt))
             }
-        return buildCalcGroup(trip, currency, currency, wholeUnits = true, rows = rows)
+        val deposits = LinkedHashMap<String, Double>()
+        for (f in trip.families) deposits[f.id] = depositOf(trip, f, currency)
+        return buildCalcGroup(trip, currency, currency, wholeUnits = true, rows = rows, deposits = deposits)
     }
 
     /** Calculation with every expense converted into the trip's base currency. */
@@ -602,7 +718,16 @@ object TripRepository {
             val amt = e.amount.toDouble() * rateFor(trip, cur)
             CalcRow(e, e.payerFamilyId, amt, sharesForAmount(trip, e, amt))
         }
-        return buildCalcGroup(trip, base, base, wholeUnits = false, rows = rows)
+        val deposits = LinkedHashMap<String, Double>()
+        for (f in trip.families) {
+            var sum = 0.0
+            for (c in trip.currencies) {
+                val v = depositOf(trip, f, c)
+                if (v > 0.0) sum += v * rateFor(trip, c)
+            }
+            deposits[f.id] = sum
+        }
+        return buildCalcGroup(trip, base, base, wholeUnits = false, rows = rows, deposits = deposits)
     }
 
     /** One group per trip currency, or a single unified group in the base currency when [mode] is UNIFIED. */
@@ -628,16 +753,7 @@ object TripRepository {
     }
 
     /** Kept for compatibility: summaries in the first currency. */
-    fun summaries(trip: Trip): List<FamilySummary> =
-        buildCalcGroup(
-            trip,
-            trip.currencies.firstOrNull() ?: "",
-            trip.currencies.firstOrNull() ?: "",
-            wholeUnits = true,
-            rows = trip.expenses
-                .filter { expenseCurrency(trip, it) == (trip.currencies.firstOrNull() ?: "") }
-                .map { e -> CalcRow(e, e.payerFamilyId, e.amount.toDouble(), sharesForAmount(trip, e, e.amount.toDouble())) }
-        ).summaries
+    fun summaries(trip: Trip): List<FamilySummary> = calcPerCurrency(trip, trip.currencies.firstOrNull() ?: "").summaries
 
     /** Round balances to whole units while keeping the total at exactly zero (largest remainder method). */
     fun roundedBalances(list: List<FamilySummary>): Map<String, Long> {

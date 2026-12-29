@@ -59,6 +59,18 @@
         android:layout_marginTop="12dp"
         android:layout_marginBottom="8dp" />
 
+    <TextView
+        android:id="@+id/tvExportPoolSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_pill_soft"
+        android:padding="10dp"
+        android:textColor="?attr/colorOnPrimaryContainer"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/containerExportFamilies"
         android:layout_width="match_parent"

@@ -6,8 +6,41 @@ import com.amirkhorasani.triptreasurer.data.Family
 import com.amirkhorasani.triptreasurer.data.SettlementMode
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
+import kotlin.math.abs
+import kotlin.math.roundToLong
 
 object Texts {
+    fun isTreasurer(trip: Trip, f: Family): Boolean = TripRepository.treasurerFamily(trip)?.id == f.id
+
+    /** All non-zero initial fund contributions of [f] across the trip currencies, e.g. "٥٠٠٬٠٠٠ تومان, 20 USD". */
+    fun contributionSummaryText(ctx: Context, trip: Trip, f: Family): String {
+        val sep = ctx.getString(R.string.list_separator)
+        val parts = trip.currencies.mapNotNull { c ->
+            val v = f.contributionFor(c)
+            if (v > 0.0) Fmt.moneyDecimal(ctx, v, c) else null
+        }
+        if (parts.isEmpty()) return ctx.getString(R.string.contribution_none)
+        return parts.joinToString(sep)
+    }
+
+    /** Signed amount with explicit + or - prefix, e.g. "+60 USD" / "-60 USD" / "0 USD". */
+    fun signedMoneyAdaptive(ctx: Context, value: Double, currency: String, wholeUnits: Boolean): String {
+        if (wholeUnits) {
+            val l = value.roundToLong()
+            val body = Fmt.money(ctx, abs(l), currency)
+            return when {
+                l > 0L -> "+$body"
+                l < 0L -> "-$body"
+                else -> body
+            }
+        }
+        val body = Fmt.moneyDecimal(ctx, abs(value), currency)
+        return when {
+            value > 0.0000001 -> "+$body"
+            value < -0.0000001 -> "-$body"
+            else -> body
+        }
+    }
     fun familyDetail(ctx: Context, f: Family): String {
         val parts = ArrayList<String>()
         if (f.adults > 0) {
@@ -119,12 +152,25 @@ object Texts {
         sb.append(ctx.getString(R.string.report_date_fmt, formatDate(ctx, System.currentTimeMillis()))).append("\n\n")
 
         val families = trip.families
+        val treasurer = TripRepository.treasurerFamily(trip)
         sb.append(ctx.getString(R.string.report_families_header)).append('\n')
         if (families.isEmpty()) {
             sb.append("—\n")
         } else {
             for (f in families) {
-                sb.append(ctx.getString(R.string.report_family_line, f.name, familyDetail(ctx, f))).append('\n')
+                val detail = familyDetail(ctx, f)
+                if (treasurer != null && f.id == treasurer.id) {
+                    sb.append(
+                        ctx.getString(
+                            R.string.report_family_line_treasurer,
+                            f.name,
+                            ctx.getString(R.string.treasurer_badge),
+                            detail
+                        )
+                    ).append('\n')
+                } else {
+                    sb.append(ctx.getString(R.string.report_family_line, f.name, detail)).append('\n')
+                }
             }
         }
 
@@ -161,15 +207,40 @@ object Texts {
                 ctx.getString(R.string.report_currency_balances_header_fmt, g.currency)
             }
             sb.append('\n').append(balancesHeader).append('\n')
+            val hasTreasurer = g.treasurerFamilyId != null
+            if (hasTreasurer) {
+                val treasurerName = g.summaries.firstOrNull { it.family.id == g.treasurerFamilyId }?.family?.name ?: "—"
+                sb.append(
+                    ctx.getString(
+                        R.string.report_pool_line_fmt,
+                        treasurerName,
+                        Fmt.moneyAdaptive(ctx, g.poolReceived, g.currency, g.wholeUnits)
+                    )
+                ).append('\n')
+            }
             for (s in g.summaries) {
                 val b = g.balances[s.family.id] ?: 0L
                 val paid = Fmt.moneyAdaptive(ctx, s.paid, g.currency, g.wholeUnits)
                 val fair = Fmt.moneyAdaptive(ctx, s.fairShare, g.currency, g.wholeUnits)
                 val shares = Fmt.share(ctx, s.family.shares)
-                val line = when {
-                    b > 0 -> ctx.getString(R.string.report_balance_line_creditor, s.family.name, shares, paid, fair, Fmt.money(ctx, b, g.currency))
-                    b < 0 -> ctx.getString(R.string.report_balance_line_debtor, s.family.name, shares, paid, fair, Fmt.money(ctx, -b, g.currency))
-                    else -> ctx.getString(R.string.report_balance_line_settled, s.family.name, shares, paid, fair)
+                val line = if (hasTreasurer) {
+                    val fund = signedMoneyAdaptive(ctx, s.fundAdjustment, g.currency, g.wholeUnits)
+                    val name = if (s.family.id == g.treasurerFamilyId) {
+                        ctx.getString(R.string.name_with_badge_fmt, s.family.name, ctx.getString(R.string.treasurer_badge))
+                    } else {
+                        s.family.name
+                    }
+                    when {
+                        b > 0 -> ctx.getString(R.string.report_balance_line_fund_creditor, name, shares, paid, fund, fair, Fmt.money(ctx, b, g.currency))
+                        b < 0 -> ctx.getString(R.string.report_balance_line_fund_debtor, name, shares, paid, fund, fair, Fmt.money(ctx, -b, g.currency))
+                        else -> ctx.getString(R.string.report_balance_line_fund_settled, name, shares, paid, fund, fair)
+                    }
+                } else {
+                    when {
+                        b > 0 -> ctx.getString(R.string.report_balance_line_creditor, s.family.name, shares, paid, fair, Fmt.money(ctx, b, g.currency))
+                        b < 0 -> ctx.getString(R.string.report_balance_line_debtor, s.family.name, shares, paid, fair, Fmt.money(ctx, -b, g.currency))
+                        else -> ctx.getString(R.string.report_balance_line_settled, s.family.name, shares, paid, fair)
+                    }
                 }
                 sb.append(line).append('\n')
             }

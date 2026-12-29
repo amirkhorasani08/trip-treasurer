@@ -254,11 +254,17 @@ object DateCalc {
     }
 
     fun formatParts(ctx: Context, year: Int, day: Int, monthName: String): String {
-        return ctx.getString(
+        // Day is never zero-padded (۹ di 1405, not ۰۹), which keeps the digit run short and clear.
+        val base = ctx.getString(
             R.string.date_full_fmt,
             Fmt.digits(ctx, day.toString()),
             monthName,
             Fmt.digits(ctx, year.toString())
         )
+        // Wrap Persian/Arabic dates in an explicit RTL embedding (RLE … PDF) so the day digits
+        // never merge with or reorder around a neighboring bullet/dash in a longer RTL line
+        // (which made "ترکیه • ۹ دی ۱۴۰۵" render with the bullet glued to the ۹ as "۹۰").
+        val rtlLang = Fmt.isPersian(ctx) || Fmt.languageCode(ctx) == "ar"
+        return if (rtlLang) "\u202B$base\u202C" else base
     }
 }

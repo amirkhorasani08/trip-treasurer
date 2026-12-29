@@ -14,6 +14,7 @@ import android.text.TextUtils
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -38,8 +39,15 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToLong
 
-private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.1.0-calculations.xlsx"
+private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.0-calculations.xlsx"
 private const val CALC_IMAGE_FILE_NAME = "calculation_table.png"
+
+/** Width of the first (# / expense) column and of each family column, in dp. */
+private const val TABLE_FIRST_COL_DP = 132f
+private const val TABLE_FAMILY_COL_DP = 96f
+
+/** Horizontal padding (each side) of the exported calculation table image, in dp. */
+private const val EXPORT_SIDE_PADDING_DP = 20f
 
 // ------------------------------------------------------------------ dialog
 
@@ -54,17 +62,20 @@ internal fun openCalculationTableDialog(ctx: Context, trip: Trip) {
     val groups = currencies.map { TripRepository.calcPerCurrency(trip, it) }
     val isRtl = isRtlLayout(ctx)
     db.containerTables.addView(buildCalculationTablesView(ctx, trip, groups, isRtl))
-    val screenH = ctx.resources.displayMetrics.heightPixels
-    db.scrollArea.layoutParams = db.scrollArea.layoutParams.also {
-        it.height = (screenH * 0.55f).toInt().coerceAtLeast(200)
-    }
     val dialog = MaterialAlertDialogBuilder(ctx)
-        .setTitle(R.string.calc_table_title)
         .setView(db.root)
-        .setNegativeButton(R.string.close, null)
         .create()
     db.btnExportTable.setOnClickListener {
         openCalculationExportChoice(ctx, trip)
+    }
+    db.btnCalcClose.setOnClickListener { dialog.dismiss() }
+    dialog.setOnShowListener {
+        // Near full-screen width so the table has room for several family columns at once.
+        val dm = ctx.resources.displayMetrics
+        val height = (dm.heightPixels * 0.90f).toInt().coerceAtLeast(1)
+        dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, height)
+        // In RTL the HorizontalScrollView must start at its start edge (the # / expense column).
+        db.scrollArea.post { db.scrollArea.scrollTo(0, 0) }
     }
     dialog.show()
 }
@@ -132,8 +143,8 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
     val table = LinearLayout(ctx)
     table.orientation = LinearLayout.VERTICAL
 
-    val firstW = Ui.dp(ctx, 158f).toInt()
-    val famW = Ui.dp(ctx, 108f).toInt()
+    val firstW = Ui.dp(ctx, TABLE_FIRST_COL_DP).toInt()
+    val famW = Ui.dp(ctx, TABLE_FAMILY_COL_DP).toInt()
     val border = ContextCompat.getColor(ctx, R.color.border)
     val pal = ThemeManager.selected(ctx)
     val headerFill = pal.soft
@@ -257,12 +268,12 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
         table.addView(row)
     }
 
-    // ---- Summary rows: total paid, fair share, net balance
-    val summaryLabels = listOf(
-        ctx.getString(R.string.calc_row_total_paid) to 0,
-        ctx.getString(R.string.calc_row_fair_share) to 1,
-        ctx.getString(R.string.calc_row_net_balance) to 2
-    )
+    // ---- Summary rows: total paid, initial fund (when a treasurer exists), fair share, net balance
+    val summaryLabels = ArrayList<Pair<String, Int>>()
+    summaryLabels.add(ctx.getString(R.string.calc_row_total_paid) to 0)
+    if (g.treasurerFamilyId != null) summaryLabels.add(ctx.getString(R.string.calc_row_initial_fund) to 3)
+    summaryLabels.add(ctx.getString(R.string.calc_row_fair_share) to 1)
+    summaryLabels.add(ctx.getString(R.string.calc_row_net_balance) to 2)
     for ((label, kind) in summaryLabels) {
         val fill = if (kind == 2) netFill else summaryFill
         val row = LinearLayout(ctx)
@@ -278,6 +289,15 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
             when (kind) {
                 0 -> c.addView(textView(Fmt.amountNumber(ctx, s.paid, g.wholeUnits), 12f, textPrimary, false, true))
                 1 -> c.addView(textView(Fmt.amountNumber(ctx, s.fairShare, g.wholeUnits), 12f, textPrimary, false, true))
+                3 -> c.addView(
+                    textView(
+                        Fmt.signedNumber(ctx, s.fundAdjustment, g.wholeUnits),
+                        12f,
+                        textPrimary,
+                        false,
+                        true
+                    )
+                )
                 else -> {
                     val bal = g.balances[s.family.id] ?: 0L
                     val col = when {
@@ -376,14 +396,19 @@ internal fun renderCalculationTableBitmap(ctx: Context, trip: Trip, groups: List
     applyExportDirection(eb.root, isRtl)
     if (Fmt.isPersian(ctx)) applyEstedadFont(ctx, eb.root)
 
-    // Measure at the natural table width (but never narrower than the screen).
+    // Measure with NO width constraint so the exported PNG includes every column and every row
+    // unclipped (never constrained to the screen or dialog width).
     eb.root.measure(
         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
     )
-    val screenW = ctx.resources.displayMetrics.widthPixels.coerceAtLeast(320)
     val naturalW = eb.root.measuredWidth.coerceAtLeast(1)
-    val widthPx = maxOf(screenW, naturalW)
+    // Guarantee the full table width even if a wrapping measure ever comes back short.
+    val tableMinW = Ui.dp(ctx, EXPORT_SIDE_PADDING_DP * 2f).toInt() +
+        Ui.dp(ctx, TABLE_FIRST_COL_DP).toInt() +
+        Ui.dp(ctx, TABLE_FAMILY_COL_DP).toInt() * maxOf(1, trip.families.size)
+    val comfortableMin = Ui.dp(ctx, 340f).toInt()
+    val widthPx = maxOf(naturalW, tableMinW, comfortableMin)
     eb.root.measure(
         View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY),
         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)

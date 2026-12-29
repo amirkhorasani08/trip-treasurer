@@ -238,6 +238,17 @@ object XlsxWriter {
         }
         sb.append("</row>")
 
+        // Initial fund adjustment row (only when the trip has a treasurer): +deposit for contributors,
+        // -pool for the treasurer — so every column adds up to the net balance.
+        if (g.treasurerFamilyId != null) {
+            val rFund = ++rowNum
+            sb.append("<row r=\"$rFund\">").append(cellStr("A$rFund", STYLE_SUMMARY_LABEL, ctx.getString(R.string.calc_row_initial_fund)))
+            for ((ci, s) in g.summaries.withIndex()) {
+                sb.append(cellNum("${columnName(ci + 2)}$rFund", STYLE_SUMMARY_AMOUNT, s.fundAdjustment))
+            }
+            sb.append("</row>")
+        }
+
         val rFair = ++rowNum
         sb.append("<row r=\"$rFair\">").append(cellStr("A$rFair", STYLE_SUMMARY_LABEL, ctx.getString(R.string.calc_row_fair_share)))
         for ((ci, s) in g.summaries.withIndex()) {

@@ -9,8 +9,22 @@ data class Family(
     var childWeight: Double,
     var phoneNumber: String = "",
     /** Optional per-child weights (index 0 = first child). Missing entries fall back to [childWeight]. */
-    var childWeights: MutableList<Double> = mutableListOf()
+    var childWeights: MutableList<Double> = mutableListOf(),
+    /**
+     * Amounts (keyed by currency) this family handed to the trip treasurer at the start
+     * of the trip. Empty by default; always 0 for the treasurer family itself.
+     */
+    var initialContributions: MutableMap<String, Double> = mutableMapOf()
 ) {
+    /** Non-negative initial fund this family recorded for [currency] (0 when unset/invalid). */
+    fun contributionFor(currency: String): Double {
+        val v = initialContributions[currency] ?: return 0.0
+        return if (v.isFinite() && v > 0.0) v else 0.0
+    }
+
+    /** True when this family has a positive initial contribution in at least one currency. */
+    fun hasAnyContribution(): Boolean = initialContributions.values.any { it.isFinite() && it > 0.0 }
+
     val peopleCount: Int
         get() = adults + children
 
@@ -60,16 +74,30 @@ data class Trip(
     /** Base currency used for the unified settlement. Always one of [currencies]. */
     var baseCurrency: String = "",
     /** 1 unit of a currency = rate units of [baseCurrency]. */
-    var exchangeRates: MutableMap<String, Double> = mutableMapOf()
+    var exchangeRates: MutableMap<String, Double> = mutableMapOf(),
+    /** ID of the designated treasurer (مادرخرج / أمين الصندوق) family. Null when none is selected. */
+    var treasurerFamilyId: String? = null
 )
 
 data class FamilySummary(
     val family: Family,
     val shares: Double,
+    /** Expenses this family paid directly from its own pocket. */
     val paid: Double,
     val fairShare: Double,
-    val balance: Double
-)
+    /** effectivePaid − fairShare (where effectivePaid = paid + deposit − poolReceived). */
+    val balance: Double,
+    /** Initial fund this family handed to the treasurer (always 0 for the treasurer itself). */
+    val deposit: Double = 0.0,
+    /** For the treasurer: total pool received from the other families (0 for everyone else). */
+    val poolReceived: Double = 0.0,
+    /** paid + deposit − poolReceived: what this family effectively covered before the fair share. */
+    val effectivePaid: Double = paid
+) {
+    /** Signed initial-fund adjustment added on top of [paid] to reach [effectivePaid]. */
+    val fundAdjustment: Double
+        get() = deposit - poolReceived
+}
 
 data class Transfer(
     val fromId: String,
@@ -97,7 +125,11 @@ data class CalcGroup(
     val rows: List<CalcRow>,
     val summaries: List<FamilySummary>,
     val balances: Map<String, Long>,
-    val transfers: List<Transfer>
+    val transfers: List<Transfer>,
+    /** Treasurer family ID when this trip has a treasurer (already validated against trip.families). */
+    val treasurerFamilyId: String? = null,
+    /** Total pool the treasurer received from the other families, in this group's currency. */
+    val poolReceived: Double = 0.0
 )
 
 enum class SettlementMode(val id: String) {

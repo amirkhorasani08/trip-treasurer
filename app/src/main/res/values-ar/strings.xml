@@ -323,4 +323,34 @@
     <string name="report_currency_settlements_header_fmt">— التسوية النهائية (%1$s) —</string>
     <string name="report_unified_balances_header_fmt">— الأرصدة (موحّدة بـ %1$s) —</string>
     <string name="report_unified_settlements_header_fmt">— التسوية النهائية (موحّدة بـ %1$s) —</string>
+
+    <!-- v1.2.0: Treasurer (أمين الصندوق) & initial trip fund -->
+    <string name="treasurer_badge">أمين الصندوق</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">هذه العائلة هي أمين صندوق الرحلة</string>
+    <string name="family_treasurer_selected_hint">يُسلَّم المبلغ الأولي للرحلة إلى هذه العائلة. سجّل ما دفعه كل فريق آخر في بداية الرحلة في بطاقته — وما زال بإمكان الجميع دفع المشتريات.</string>
+    <string name="contribution_no_treasurer_hint">لم يُحدَّد أمين صندوق بعد. شغّل خيار «هذه العائلة هي أمين صندوق الرحلة» لإحدى العائلات أولًا ثم يمكنك تسجيل المبلغ الأولي لكل عائلة.</string>
+    <string name="contribution_section_title_fmt">المبلغ الأولي المدفوع إلى %1$s (أمين الصندوق)</string>
+    <string name="contribution_section_hint">كم دفعت هذه العائلة لأمين الصندوق في بداية الرحلة. اتركه فارغًا أو صفرًا إن لم تدفع شيئًا.</string>
+    <string name="contribution_amount_hint_fmt">المبلغ الأولي (%1$s)</string>
+    <string name="error_contribution_amount">أدخل صفرًا أو عددًا موجبًا.</string>
+    <string name="contribution_dialog_title_fmt">المبلغ الأولي — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">كم دفع %1$s لأمين الصندوق (%2$s) في بداية الرحلة. اتركه فارغًا أو صفرًا إن لم يدفع شيئًا.</string>
+    <string name="clear_all">مسح الكل</string>
+    <string name="contribution_summary_fmt">المبلغ الأولي: %1$s</string>
+    <string name="contribution_none">غير مسجّل</string>
+    <string name="delete_treasurer_warning">هذه العائلة هي أمين صندوق الرحلة. حذفها يلغي دور أمين الصندوق ويمسح جميع المبالغ الأولية المسجّلة.</string>
+    <string name="edit_contribution_desc">تعديل المبلغ الأولي</string>
+    <string name="settlement_fund_row_fmt">المبلغ الأولي المدفوع: %1$s • المدفوع الفعلي: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">المبلغ المستلم: %1$s • المدفوع الفعلي: %2$s</string>
+    <string name="settlement_pool_title_fmt">أمين الصندوق: %1$s</string>
+    <string name="settlement_pool_received_fmt">إجمالي ما استلمه الصندوق من العائلات: %1$s</string>
+    <string name="settlement_pool_edit_hint">اضغط على المبلغ الأولي لأي عائلة لإضافته أو تعديله</string>
+    <string name="export_pool_summary_fmt">أمين الصندوق: %1$s • إجمالي ما استلمه الصندوق من العائلات: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">أمين الصندوق: %1$s • إجمالي ما استلمه الصندوق من العائلات: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (%2$s حصة): دفع %3$s | المبلغ الأولي %4$s | حصة %5$s | دائن %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (%2$s حصة): دفع %3$s | المبلغ الأولي %4$s | حصة %5$s | مدين %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (%2$s حصة): دفع %3$s | المبلغ الأولي %4$s | حصة %5$s | مسوّى</string>
+    <string name="calc_row_initial_fund">المبلغ الأولي</string>
 </resources>

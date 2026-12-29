@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -20,17 +21,22 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Family
+import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
+import com.amirkhorasani.triptreasurer.databinding.DialogEditContributionBinding
 import com.amirkhorasani.triptreasurer.databinding.DialogFamilyBinding
 import com.amirkhorasani.triptreasurer.databinding.FragmentFamiliesBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemChildWeightBinding
+import com.amirkhorasani.triptreasurer.databinding.ItemContributionFieldBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemFamilyBinding
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
 import com.amirkhorasani.triptreasurer.util.Ui
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.textfield.TextInputLayout
 import java.util.UUID
+import kotlin.math.floor
 
 class FamiliesFragment : Fragment() {
 
@@ -91,7 +97,10 @@ class FamiliesFragment : Fragment() {
         adapter = FamilyAdapter(
             onEdit = { openFamilyDialog(it) },
             onDelete = { confirmDelete(it) },
-            onCall = { phone -> dialPhone(requireContext(), phone) }
+            onCall = { phone -> dialPhone(requireContext(), phone) },
+            onEditContribution = { fam ->
+                openEditContributionDialog(requireContext(), TripRepository.activeTrip, fam)
+            }
         )
         binding.rvFamilies.layoutManager = LinearLayoutManager(requireContext())
         binding.rvFamilies.adapter = adapter
@@ -185,6 +194,8 @@ class FamiliesFragment : Fragment() {
         b.emptyFamilies.isVisible = trip.families.isEmpty()
         b.rvFamilies.isVisible = trip.families.isNotEmpty()
         adapter.editable = editable
+        adapter.trip = trip
+        adapter.treasurerId = TripRepository.treasurerFamily(trip)?.id
         adapter.submit(trip.families.toList())
     }
 
@@ -225,6 +236,47 @@ class FamiliesFragment : Fragment() {
             db.etFamilyChildWeight.setText(Fmt.share(ctx, trip.childWeight))
             db.switchFamilyAllFull.isChecked = trip.allFull
         }
+        db.switchFamilyTreasurer.isChecked = existing != null && trip.treasurerFamilyId == existing.id
+
+        val dialogCurrencies = trip.currencies.ifEmpty { listOf("") }
+        val contributionFields = addContributionFields(
+            ctx,
+            db.containerFamilyContributionFields,
+            dialogCurrencies,
+            existing?.initialContributions ?: emptyMap()
+        )
+
+        fun hasOtherTreasurer(): Boolean {
+            val id = trip.treasurerFamilyId ?: return false
+            if (existing != null && id == existing.id) return false
+            return trip.families.any { it.id == id }
+        }
+
+        fun syncTreasurerSection() {
+            val isTreas = db.switchFamilyTreasurer.isChecked
+            val other = if (hasOtherTreasurer()) trip.families.firstOrNull { it.id == trip.treasurerFamilyId } else null
+            when {
+                isTreas -> {
+                    db.tvFamilyTreasurerHint.isVisible = true
+                    db.tvFamilyTreasurerHint.text = ctx.getString(R.string.family_treasurer_selected_hint)
+                    db.containerFamilyContributions.isVisible = false
+                }
+                other != null -> {
+                    db.tvFamilyTreasurerHint.isVisible = false
+                    db.tvFamilyContributionTitle.text =
+                        ctx.getString(R.string.contribution_section_title_fmt, other.name)
+                    db.tvFamilyContributionHint.text = ctx.getString(R.string.contribution_section_hint)
+                    db.containerFamilyContributions.isVisible = true
+                }
+                else -> {
+                    db.tvFamilyTreasurerHint.isVisible = true
+                    db.tvFamilyTreasurerHint.text = ctx.getString(R.string.contribution_no_treasurer_hint)
+                    db.containerFamilyContributions.isVisible = false
+                }
+            }
+        }
+        db.switchFamilyTreasurer.setOnCheckedChangeListener { _, _ -> syncTreasurerSection() }
+        syncTreasurerSection()
 
         fun typedDefaultWeight(): Double {
             val parsed = Num.parseDouble(db.etFamilyChildWeight.text?.toString())
@@ -404,25 +456,46 @@ class FamiliesFragment : Fragment() {
                         }
                     }
                 }
+                val isTreasurer = db.switchFamilyTreasurer.isChecked
+                val contributionVisible = !isTreasurer && hasOtherTreasurer()
+                var parsedContributions: MutableMap<String, Double>? = null
+                if (contributionVisible) {
+                    for (c in dialogCurrencies) {
+                        val til = contributionFields[c] ?: continue
+                        til.error = null
+                        if (parseContributionField(til) == null) {
+                            til.error = ctx.getString(R.string.error_contribution_amount)
+                            ok = false
+                        }
+                    }
+                    if (ok) {
+                        parsedContributions = collectContributions(existing, dialogCurrencies, contributionFields)
+                            .toMutableMap()
+                    }
+                }
                 if (!ok) return@setOnClickListener
 
                 val phone = db.etFamilyPhone.text?.toString()?.trim().orEmpty()
 
                 if (existing == null) {
-                    TripRepository.addFamily(
-                        trip,
-                        Family(
-                            id = UUID.randomUUID().toString(),
-                            name = name,
-                            adults = finalAdults,
-                            children = finalChildren,
-                            allFull = allFull,
-                            childWeight = storedWeight,
-                            phoneNumber = phone,
-                            childWeights = finalWeights
-                        )
+                    val newFamily = Family(
+                        id = UUID.randomUUID().toString(),
+                        name = name,
+                        adults = finalAdults,
+                        children = finalChildren,
+                        allFull = allFull,
+                        childWeight = storedWeight,
+                        phoneNumber = phone,
+                        childWeights = finalWeights,
+                        initialContributions = parsedContributions ?: mutableMapOf()
                     )
+                    TripRepository.addFamily(trip, newFamily)
+                    if (isTreasurer) {
+                        trip.treasurerFamilyId = newFamily.id
+                        TripRepository.updateFamily()
+                    }
                 } else {
+                    val wasTreasurer = trip.treasurerFamilyId == existing.id
                     existing.name = name
                     existing.adults = finalAdults
                     existing.children = finalChildren
@@ -430,6 +503,14 @@ class FamiliesFragment : Fragment() {
                     existing.childWeight = storedWeight
                     existing.phoneNumber = phone
                     existing.childWeights = finalWeights
+                    if (parsedContributions != null) {
+                        existing.initialContributions.clear()
+                        existing.initialContributions.putAll(parsedContributions)
+                    }
+                    when {
+                        isTreasurer -> trip.treasurerFamilyId = existing.id
+                        wasTreasurer -> trip.treasurerFamilyId = null
+                    }
                     TripRepository.updateFamily()
                 }
                 dialog.dismiss()
@@ -467,9 +548,18 @@ class FamiliesFragment : Fragment() {
                 .show()
             return
         }
+        val isTreasurer = trip.treasurerFamilyId == f.id
+        val hasRecordedFunds = trip.families.any { it.id != f.id && it.hasAnyContribution() }
+        val deleteMessage = buildString {
+            append(ctx.getString(R.string.delete_family_msg, f.name))
+            if (isTreasurer && hasRecordedFunds) {
+                append("\n\n")
+                append(ctx.getString(R.string.delete_treasurer_warning))
+            }
+        }
         MaterialAlertDialogBuilder(ctx)
             .setTitle(R.string.delete_family_title)
-            .setMessage(ctx.getString(R.string.delete_family_msg, f.name))
+            .setMessage(deleteMessage)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.delete) { _, _ ->
                 TripRepository.deleteFamily(trip, f.id)
@@ -496,14 +586,121 @@ private fun dialPhone(ctx: Context, phone: String) {
     }
 }
 
+// ------------------------------------------------------------------ initial fund helpers
+
+internal fun formatContributionInput(ctx: Context, value: Double): String {
+    if (!value.isFinite() || value <= 0.0) return ""
+    val raw = if (value == floor(value)) Num.grouped(value.toLong()) else Num.decimal(value)
+    return Fmt.digits(ctx, raw)
+}
+
+/** Inflates one numeric contribution field per currency and returns them keyed by currency. */
+internal fun addContributionFields(
+    ctx: Context,
+    container: LinearLayout,
+    currencies: List<String>,
+    initial: Map<String, Double>
+): MutableMap<String, TextInputLayout> {
+    val out = LinkedHashMap<String, TextInputLayout>()
+    container.removeAllViews()
+    for (c in currencies) {
+        val row = ItemContributionFieldBinding.inflate(LayoutInflater.from(ctx), container, false)
+        row.tilContribution.hint = ctx.getString(R.string.contribution_amount_hint_fmt, c)
+        val v = initial[c] ?: 0.0
+        if (v.isFinite() && v > 0.0) row.etContribution.setText(formatContributionInput(ctx, v))
+        container.addView(row.root)
+        out[c] = row.tilContribution
+    }
+    return out
+}
+
+/** Parses one contribution field: blank = 0, negative or non-numeric = invalid (null). */
+internal fun parseContributionField(til: TextInputLayout): Double? {
+    val raw = til.editText?.text?.toString()?.trim().orEmpty()
+    if (raw.isEmpty()) return 0.0
+    val v = Num.parseDouble(raw)
+    if (v == null || !v.isFinite() || v < 0.0) return null
+    return v
+}
+
+/** Builds the new contribution map from the dialog fields, keeping entries in currencies not shown. */
+internal fun collectContributions(
+    family: Family?,
+    currencies: List<String>,
+    fields: Map<String, TextInputLayout>
+): Map<String, Double> {
+    val out = LinkedHashMap<String, Double>()
+    if (family != null) {
+        for ((k, v) in family.initialContributions) {
+            if (!currencies.contains(k) && v.isFinite() && v > 0.0) out[k] = v
+        }
+    }
+    for (c in currencies) {
+        val til = fields[c] ?: continue
+        val v = parseContributionField(til) ?: continue
+        if (v > 0.0) out[c] = v
+    }
+    return out
+}
+
+/**
+ * Quick editor for one family's initial fund handed to the treasurer. Opens from a family card
+ * or from the Settlement tab at any time during the trip (not available on archived trips).
+ */
+internal fun openEditContributionDialog(ctx: Context, trip: Trip, family: Family) {
+    if (trip.archived) return
+    val treasurer = TripRepository.treasurerFamily(trip) ?: return
+    if (treasurer.id == family.id) return
+    val currencies = trip.currencies.ifEmpty { listOf("") }
+
+    val db = DialogEditContributionBinding.inflate(LayoutInflater.from(ctx))
+    db.tvContributionDialogTitle.text = ctx.getString(R.string.contribution_dialog_title_fmt, family.name)
+    db.tvContributionDialogHint.text =
+        ctx.getString(R.string.contribution_dialog_hint_fmt, family.name, treasurer.name)
+    val fields = addContributionFields(ctx, db.containerContributionFields, currencies, family.initialContributions)
+
+    val dialog = MaterialAlertDialogBuilder(ctx)
+        .setView(db.root)
+        .setPositiveButton(R.string.save, null)
+        .setNegativeButton(R.string.cancel, null)
+        .setNeutralButton(R.string.clear_all, null)
+        .create()
+    dialog.setOnShowListener {
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            for (c in currencies) fields[c]?.editText?.setText("")
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            var ok = true
+            for (c in currencies) {
+                val til = fields[c] ?: continue
+                til.error = null
+                if (parseContributionField(til) == null) {
+                    til.error = ctx.getString(R.string.error_contribution_amount)
+                    ok = false
+                }
+            }
+            if (!ok) return@setOnClickListener
+            val updated = collectContributions(family, currencies, fields)
+            family.initialContributions.clear()
+            family.initialContributions.putAll(updated)
+            TripRepository.updateFamily()
+            dialog.dismiss()
+        }
+    }
+    dialog.show()
+}
+
 private class FamilyAdapter(
     private val onEdit: (Family) -> Unit,
     private val onDelete: (Family) -> Unit,
-    private val onCall: (String) -> Unit
+    private val onCall: (String) -> Unit,
+    private val onEditContribution: (Family) -> Unit
 ) : RecyclerView.Adapter<FamilyAdapter.VH>() {
 
     private var items: List<Family> = emptyList()
     var editable: Boolean = true
+    var trip: Trip? = null
+    var treasurerId: String? = null
 
     fun submit(list: List<Family>) {
         items = list
@@ -527,6 +724,26 @@ private class FamilyAdapter(
             b.tvFamilyDetail.text = Texts.familyDetail(ctx, f)
             b.tvFamilyShare.text = ctx.getString(R.string.share_count_fmt, Fmt.share(ctx, f.shares))
             b.tvFamilyAvatar.text = f.name.trim().firstOrNull()?.toString()?.uppercase() ?: "•"
+
+            val tid = treasurerId
+            val isTreasurer = tid != null && f.id == tid
+            b.tvTreasurerBadge.isVisible = isTreasurer
+
+            val activeTrip = trip
+            val showContribution = tid != null && !isTreasurer && activeTrip != null
+            b.contributionRow.isVisible = showContribution
+            if (showContribution && activeTrip != null) {
+                b.tvFamilyContribution.text = ctx.getString(
+                    R.string.contribution_summary_fmt,
+                    Texts.contributionSummaryText(ctx, activeTrip, f)
+                )
+                b.ivEditContribution.isVisible = editable
+                b.contributionRow.isClickable = editable
+                b.contributionRow.isFocusable = editable
+                b.contributionRow.setOnClickListener {
+                    if (editable) onEditContribution(f)
+                }
+            }
 
             val hasPhone = f.phoneNumber.isNotBlank()
             b.phoneRow.isVisible = hasPhone

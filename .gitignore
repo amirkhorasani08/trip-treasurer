@@ -9,3 +9,12 @@ dist/
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Signing secrets — NEVER commit these to the repository
+*.jks
+*.p12
+*.keystore
+*.keystore.base64
+*.p12.base64
+*.p12.base64.txt
+keystore.properties

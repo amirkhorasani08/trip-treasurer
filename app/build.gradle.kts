@@ -3,6 +3,17 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Release signing comes from environment variables so that no keystore or
+// password ever lives in this repository. When they are not set (normal local
+// debug builds, forks), the debug build type is untouched and a release build
+// is simply left unsigned.
+val releaseKeystorePath: String? = System.getenv("KEYSTORE_FILE")?.trim()?.takeIf { it.isNotEmpty() }
+val releaseKeystorePassword: String? = System.getenv("KEYSTORE_PASSWORD")?.takeIf { it.isNotEmpty() }
+val releaseKeyAlias: String? = System.getenv("KEY_ALIAS")?.trim()?.takeIf { it.isNotEmpty() }
+val releaseKeyPassword: String? = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotEmpty() } ?: releaseKeystorePassword
+val hasReleaseSigning: Boolean =
+    releaseKeystorePath != null && releaseKeystorePassword != null && releaseKeyAlias != null
+
 android {
     namespace = "com.amirkhorasani.triptreasurer"
     compileSdk = 34
@@ -11,8 +22,22 @@ android {
         applicationId = "com.amirkhorasani.triptreasurer"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                val keystore = file(releaseKeystorePath!!)
+                require(keystore.exists()) { "KEYSTORE_FILE does not exist: ${keystore.absolutePath}" }
+                storeFile = keystore
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                storeType = "PKCS12"
+            }
+        }
     }
 
     buildTypes {
@@ -22,6 +47,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

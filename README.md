@@ -10,9 +10,9 @@
 
 [English](#english) · [فارسی](#persian) · [العربية](#arabic)
 
-[**⬇ Download TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
+[**⬇ Download TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
 
-<sub>Android 7.0+ (API 24+) · ~5.9 MB · no permissions requested</sub>
+<sub>Android 7.0+ (API 24+) · ~4.9 MB · no permissions requested</sub>
 
 </div>
 
@@ -39,11 +39,11 @@
 
 ### Download & install
 
-1. Download the latest APK: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (about 5.9 MB).
+1. Download the latest APK: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (about 4.9 MB).
 2. Open it on a phone running **Android 7.0 (API 24) or newer**.
 3. If Android asks, allow installation from this source and confirm.
 
-The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). It is debug-signed, which is suitable for personal use and side-loading.
+The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). v1.0.1 is signed with a permanent release key (store-ready), so every future update installs cleanly on top. If an earlier debug-signed v1.0.0 is still installed, uninstall it once before installing v1.0.1.
 
 ### How the split is calculated
 
@@ -59,7 +59,7 @@ The APK is built automatically on every push to `main` and published on the [`la
 | --- | --- |
 | Language & UI | Native Kotlin, Material 3 XML views with ViewBinding (no Compose) |
 | SDK | `minSdk 24` (Android 7.0) · `targetSdk 34` · `compileSdk 34` · Java 17 |
-| Build | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| Build | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (release-signed via GitHub Actions secrets) / `gradle assembleDebug` |
 | Storage | `SharedPreferences` + `org.json` — one local JSON document, no database, no network |
 | Libraries | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | Localization | `res/values` (English, default) · `values-fa` (فارسی) · `values-ar` (العربية) |
@@ -70,8 +70,8 @@ The APK is built automatically on every push to `main` and published on the [`la
 The GitHub Actions workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) runs on every push to `main` (and on manual dispatch):
 
 1. Sets up JDK 17 and Gradle 8.9
-2. Runs `gradle assembleDebug`
-3. Copies the APK to `dist/TripTreasurer.apk`
+2. Runs `gradle assembleRelease`, signed with the release key from the GitHub Actions secrets (falls back to `gradle assembleDebug` when the secrets are not configured)
+3. Copies the APK to `dist/TripTreasurer-v<version>.apk` (for v1.0.1: `dist/TripTreasurer-v1.0.1.apk`)
 4. Publishes it to the [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) GitHub Release
 
 To build locally:
@@ -130,11 +130,11 @@ app/src/main/
 
 ### دانلود و نصب
 
-1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (حدود ۵٫۹ مگابایت).
+1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (حدود ۴٫۹ مگابایت).
 2. فایل را روی گوشی‌ای با **اندروید ۷٫۰ (API 24) یا جدیدتر** باز کنید.
 3. اگر اندروید اجازه خواست، نصب از این منبع را تأیید کنید.
 
-این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخه با امضای debug ساخته شده و برای نصب شخصی روی گوشی مناسب است.
+این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخهٔ ۱٫۰٫۱ با کلید دائمی (release key) امضا شده و آمادهٔ انتشار در مارکت است، بنابراین همهٔ آپدیت‌های بعدی مستقیم روی آن نصب می‌شوند. اگر نسخهٔ قدیمی ۱٫۰٫۰ با امضای debug هنوز روی گوشی نصب است، پیش از نصب ۱٫۰٫۱ یک‌بار آن را حذف کنید.
 
 ### سهم‌ها چگونه حساب می‌شود؟
 
@@ -150,7 +150,7 @@ app/src/main/
 | --- | --- |
 | زبان و رابط کاربری | Kotlin بومی، ویوهای Material 3 با ViewBinding (بدون Compose) |
 | SDK | `minSdk 24` (اندروید ۷٫۰) · `targetSdk 34` · `compileSdk 34` · Java 17 |
-| ساخت | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| ساخت | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (با امضای دائمی از GitHub Actions secrets) / `gradle assembleDebug` |
 | ذخیره‌سازی | `SharedPreferences` + `org.json` — یک سند JSON محلی، بدون پایگاه داده و بدون شبکه |
 | کتابخانه‌ها | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | چندزبانه | `res/values` (انگلیسی، پیش‌فرض) · `values-fa` (فارسی) · `values-ar` (عربی) |
@@ -161,8 +161,8 @@ app/src/main/
 ورک‌فلوی GitHub Actions در [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) با هر push روی شاخه `main` (و با اجرای دستی) اجرا می‌شود:
 
 1. JDK 17 و Gradle 8.9 را نصب می‌کند
-2. `gradle assembleDebug` را اجرا می‌کند
-3. فایل APK را به `dist/TripTreasurer.apk` کپی می‌کند
+2. `gradle assembleRelease` را با کلید امضای دائمی از GitHub Actions secrets اجرا می‌کند (اگر secretها تنظیم نشده باشند، `gradle assembleDebug`)
+3. فایل APK را به `dist/TripTreasurer-v<version>.apk` کپی می‌کند (برای نسخهٔ ۱٫۰٫۱: `dist/TripTreasurer-v1.0.1.apk`)
 4. آن را در انتشار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) گیت‌هاب قرار می‌دهد
 
 برای ساخت روی سیستم خودتان:
@@ -223,11 +223,11 @@ app/src/main/
 
 ### التنزيل والتثبيت
 
-1. نزّل أحدث نسخة: [**TripTreasurer-v1.0.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.0.apk) (نحو ٥٫٩ ميغابايت).
+1. نزّل أحدث نسخة: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (نحو ٤٫٩ ميغابايت).
 2. افتح الملف على هاتف يعمل بـ **أندرويد 7.0 (API 24) أو أحدث**.
 3. إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فاقبل وأكمل التثبيت.
 
-يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الملف موقّع بمفتاح debug، وهو مناسب للاستخدام الشخصي والتثبيت المباشر.
+يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الإصدار 1.0.1 موقّع بمفتاح إصدار دائم (release key) وجاهز للنشر في المتاجر، لذا تُثبّت جميع التحديثات المستقبلية فوقه مباشرةً. إذا كانت نسخة 1.0.0 القديمة الموقّعة بمفتاح debug ما زالت مثبّتة، فاحذفها مرة واحدة قبل تثبيت 1.0.1.
 
 ### كيف تُحسب الحصص؟
 
@@ -243,7 +243,7 @@ app/src/main/
 | --- | --- |
 | اللغة والواجهة | Kotlin أصلية، وواجهات Material 3 بملفات XML مع ViewBinding (بلا Compose) |
 | SDK | `minSdk 24` (أندرويد 7.0) · `targetSdk 34` · `compileSdk 34` · Java 17 |
-| البناء | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleDebug` |
+| البناء | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (موقّع بمفتاح دائم عبر GitHub Actions secrets) / `gradle assembleDebug` |
 | التخزين | `SharedPreferences` + `org.json` — مستند JSON محلي واحد، بلا قاعدة بيانات وبلا شبكة |
 | المكتبات | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 |
 | تعدد اللغات | `res/values` (الإنجليزية، الافتراضية) · `values-fa` (الفارسية) · `values-ar` (العربية) |
@@ -254,8 +254,8 @@ app/src/main/
 يعمل سير عمل GitHub Actions في [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) مع كل push إلى الفرع `main` (وعند التشغيل اليدوي):
 
 1. يهيّئ JDK 17 وGradle 8.9
-2. يشغّل `gradle assembleDebug`
-3. ينسخ ملف APK إلى `dist/TripTreasurer.apk`
+2. يشغّل `gradle assembleRelease` موقّعًا بمفتاح الإصدار الدائم من GitHub Actions secrets (أو `gradle assembleDebug` إذا لم تُضبط الـ secrets)
+3. ينسخ ملف APK إلى `dist/TripTreasurer-v<version>.apk` (للإصدار 1.0.1: `dist/TripTreasurer-v1.0.1.apk`)
 4. ينشره في إصدار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) على GitHub
 
 وللبناء على جهازك:

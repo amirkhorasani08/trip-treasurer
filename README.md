@@ -10,9 +10,9 @@
 
 [English](#english) · [فارسی](#persian) · [العربية](#arabic)
 
-[**⬇ Download TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
+[**⬇ Download TripTreasurer-v1.1.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.1.0.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
 
-<sub>Android 7.0+ (API 24+) · ~4.9 MB · no permissions requested</sub>
+<sub>Android 7.0+ (API 24+) · ~5.0 MB · no permissions requested</sub>
 
 </div>
 
@@ -30,28 +30,31 @@
 - 🧳 **Multiple trips & trip history** — keep several trips side by side, archive a finished trip with *Finish & archive*, browse archived reports read-only, and reopen, rename or delete any trip.
 - 🏠 **Dorms, roommates & shared apartments** — not just family trips: add each roommate as 1 adult / 0 children, untick anyone who did not share a specific expense, treat each month or billing cycle as its own trip, archive past months for history, and share the monthly settlement text or screenshot straight to the group chat.
 - 👨‍👩‍👧 **Families with flexible share weights** — each family has a name, a number of adults and a number of children. A child counts as a configurable share weight (e.g. `0.5`, any value above 0 up to 1), set once for all families or per family, and each family can also switch on *count all members as full*. When a family has more than one child, **each child gets its own weight row** (1st child, 2nd child, 3rd child, …) so a baby can count 0.25 and an older child 0.75; the family card shows one value when all children match and the individual list when they differ. A live preview shows the resulting share units while you type.
+- 💱 **Multi-currency trips** — list any number of currencies per trip (comma-separated, e.g. `لیر ترکیه، دلار امریکا، فرانک سویس` or `USD, EUR, CHF`; the default follows the app language). Each expense has a currency control right under the amount: a dropdown when the trip uses 2+ currencies, or a read-only `Currency: Toman` field when it has only one. The Settlement tab switches between **per currency** (separate balances and transfers for every currency) and **unified in base currency** (pick the base currency, enter one exchange rate per other currency, and watch the total converted into the base currency update live together with a per-currency breakdown).
 - 📇 **Contacts integration without the contact permission** — the system contact picker (`ACTION_PICK`) is used both from the **Pick from contacts** button inside the add/edit family dialog and from the direct **Import from contacts** button on the Families tab, filling in the name and phone number. No `READ_CONTACTS` permission is requested. The phone number is optional: tap it on a family card to open the dialer (`ACTION_DIAL`), and use the SMS button beside a settlement to open a pre-filled message for the debtor (`ACTION_SENDTO`).
-- 🧾 **Expenses / shopping table with a date picker** — record every purchase with what was bought, the amount in Tomans, who paid, whether all families share it or only a selected subset, an optional note, and a tappable **date field with a date picker** (pre-filled with today for new expenses). Dates are entered and shown in the active calendar — **Solar Hijri (Jalali)**, **Lunar Hijri (Islamic)** or **Gregorian** — chosen in Settings; the default follows the app language (Persian → Jalali, Arabic → Hijri, English/other → Gregorian).
-- ⚖️ **End-of-trip settlement** — total trip cost, total share units, cost per full share, and for every family: paid, fair share, balance and creditor / debtor / settled status, plus the per-adult and per-child cost. The final settlement is a greedy minimum-transfer plan (largest debtor pays largest creditor until everything is even, at most one payment fewer than the number of families involved). Balances are rounded to whole Tomans with the largest-remainder method so they still add up to exactly zero.
-- 📤 **Share as text or image** — on the Settlement tab, *Share report* opens a clean choice dialog: the whole trip (families, expenses, balances and the final settlement) as a plain-text report, or a crisp PNG **screenshot of the settlement summary and transfers** (with the trip name and a `trip treasurer` header) rendered at full height and handed to any messaging app through a secure file URI.
+- 🧾 **Expenses / shopping table with a date picker** — record every purchase with what was bought, the amount and its currency, who paid, whether all families share it or only a selected subset, an optional note, and a tappable **date field with a date picker** (pre-filled with today for new expenses). Dates are entered and shown in the active calendar — **Solar Hijri (Jalali)**, **Lunar Hijri (Islamic)** or **Gregorian** — chosen in Settings; the default follows the app language (Persian → Jalali, Arabic → Hijri, English/other → Gregorian).
+- ⚖️ **End-of-trip settlement** — total trip cost, total share units, cost per full share, and for every family: paid, fair share, balance and creditor / debtor / settled status, plus the per-adult and per-child cost. The final settlement is a greedy minimum-transfer plan (largest debtor pays largest creditor until everything is even, at most one payment fewer than the number of families involved). Balances are rounded to whole units with the largest-remainder method so they still add up to exactly zero. With several currencies, settlement works either **per currency** or **unified in the base currency** using your exchange rates.
+- 📤 **Share as text or image** — on the Settlement tab, *Share report* opens a clean choice dialog: the whole trip (families, expenses, balances and the final settlement) as a plain-text report, or a crisp PNG **full Settlement page screenshot** — brand header, the hero **Total trip cost** card (total, shares, cost per full unit), per-family balances and minimal transfers. In multi-currency per-currency mode every currency gets its own complete block with its own hero card; in unified mode the converted total and exchange rates are shown. The export forces the correct RTL/LTR direction and arrow orientation off-screen (arrows are no longer flipped) and uses the Estedad font in Persian.
+- 🧮 **Detailed calculation table with PNG + Excel export** — right below *Share report*, the **Calculation table** button opens a scrollable (horizontal & vertical) matrix with one clearly titled table per currency: first column `#` and expense (with payer and amount), every family as a column, and in each expense row every family's **share** plus the **signed impact** (`+` green when they paid more than their share, `−` red when they owe), and bottom rows for **Total paid**, **Fair share** and **Net balance**. *Export / Share* offers two checkboxes — **Image (PNG)** and **Excel (.xlsx)** — tick either or both: the PNG is rendered off-screen with explicit RTL/LTR and the Estedad font, and the `.xlsx` is a real workbook built in pure Kotlin (no library) with one worksheet per currency, bold headers, numeric cells so Excel can sum and format them, and a right-to-left sheet view for Persian/Arabic.
 - 🌐 **Trilingual UI with proper RTL** — English, فارسی and العربية. By default the app follows the phone's language and switches the layout direction (RTL/LTR) automatically; the language can be changed any time from the picker inside Settings.
 - 🎨 **Six Material 3 theme presets** — Teal, Ocean, Violet, Coral, Rose and Slate, applied instantly from Settings, plus a *delete all trips and data* reset that starts you with a fresh empty trip.
 
 ### Download & install
 
-1. Download the latest APK: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (about 4.9 MB).
+1. Download the latest APK: [**TripTreasurer-v1.1.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.1.0.apk) (about 5.0 MB — 5,220,355 bytes).
 2. Open it on a phone running **Android 7.0 (API 24) or newer**.
 3. If Android asks, allow installation from this source and confirm.
 
-The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). v1.0.1 is signed with a permanent release key (store-ready), so every future update installs cleanly on top. If an earlier debug-signed v1.0.0 is still installed, uninstall it once before installing v1.0.1.
+The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). v1.1.0 is signed with the same permanent release key (store-ready) as v1.0.1, so it installs cleanly on top of v1.0.1 with all data kept. If an earlier debug-signed v1.0.0 is still installed, uninstall it once before installing v1.1.0.
 
 ### How the split is calculated
 
 1. **Share units per family** — every adult is worth 1 unit; every child is worth its own weight (or the family / global default, e.g. `0.5`). With *count all as full* on, every member counts as 1.
 2. **Fair share per expense** — each expense is split among the families that share it (all families by default, or only the selected ones) in proportion to their share units.
-3. **Balance per family** — `paid − fair share`, rounded to whole Tomans with the largest-remainder method so the balances still sum to exactly zero.
+3. **Balance per family** — `paid − fair share`, rounded to whole units with the largest-remainder method so the balances still sum to exactly zero.
 4. **Final settlement** — the largest debtor always pays the largest creditor, repeated until every balance is zero. This greedy pairing settles the trip in as few transfers as possible.
-5. **Report** — the same numbers are exported as plain text: families, expenses, balances and the payment list.
+5. **Multi-currency** — in per-currency mode every currency is calculated and settled on its own; in unified mode each expense is converted with its currency's exchange rate into the base currency and the whole calculation, including the minimum-transfer plan, is done in the base currency.
+6. **Report** — the same numbers are exported as plain text: families, expenses, balances and the payment list.
 
 ### Tech stack
 
@@ -71,7 +74,7 @@ The GitHub Actions workflow [`.github/workflows/build-apk.yml`](.github/workflow
 
 1. Sets up JDK 17 and Gradle 8.9
 2. Runs `gradle assembleRelease`, signed with the release key from the GitHub Actions secrets (falls back to `gradle assembleDebug` when the secrets are not configured)
-3. Copies the APK to `dist/TripTreasurer-v<version>.apk` (for v1.0.1: `dist/TripTreasurer-v1.0.1.apk`)
+3. Copies the APK to `dist/TripTreasurer-v<version>.apk` (for v1.1.0: `dist/TripTreasurer-v1.1.0.apk`)
 4. Publishes it to the [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) GitHub Release
 
 To build locally:
@@ -94,7 +97,7 @@ app/src/main/
 ├── java/com/amirkhorasani/triptreasurer/
 │   ├── data/          Models (Trip, Family, Expense) and TripRepository (JSON storage + settlement maths)
 │   ├── ui/            MainActivity and the Families, Expenses and Settlement tabs
-│   └── util/          Fmt (number formats), CalendarUtil (Jalali / Hijri / Gregorian dates), Texts (report builder), ThemeManager
+│   └── util/          Fmt (number formats), CalendarUtil (Jalali / Hijri / Gregorian dates), Texts (report builder), ThemeManager, XlsxWriter (pure-Kotlin .xlsx export)
 └── res/
     ├── values/        English (default)
     ├── values-fa/     فارسی
@@ -121,28 +124,31 @@ app/src/main/
 - 🧳 **چند سفر هم‌زمان و تاریخچه سفرها** — چند سفر را کنار هم مدیریت کنید؛ سفر تمام‌شده را با «پایان و بایگانی» به تاریخچه بفرستید، گزارش سفرهای بایگانی‌شده را فقط‌خواندنی ببینید و هر سفر را بازگردانی، تغییر نام یا حذف کنید.
 - 🏠 **خوابگاه، هم‌خونه‌ای‌ها و خانه مشترک** — نه فقط سفر خانوادگی: هر هم‌خانه را به‌صورت ۱ بزرگسال / ۰ کودک اضافه کنید، هر کس در خریدی شریک نبوده را از همان خرید کنار بگذارید، هر ماه یا دوره را یک سفر جدا حساب کنید، ماه‌های گذشته را بایگانی کنید و متن یا عکس تسویه هر ماه را مستقیم در گروه بفرستید.
 - 👨‍👩‍👧 **خانواده‌ها با ضریب سهم انعطاف‌پذیر** — هر خانواده نام، تعداد بزرگسال و تعداد کودک دارد. هر کودک با ضریبی که خودتان تعیین می‌کنید حساب می‌شود (مثلاً ۰٫۵؛ هر عددی بزرگ‌تر از ۰ تا ۱)، هم به‌صورت یکجا برای همه خانواده‌ها و هم جداگانه برای هر خانواده؛ هر خانواده هم می‌تواند «همه اعضا کامل حساب شوند» را روشن کند. اگر خانواده‌ای چند کودک داشته باشد، **سهم هر کودک جداگانه پرسیده می‌شود** (کودک اول، کودک دوم، کودک سوم و…) تا مثلاً برای نوزاد ۰٫۲۵ و برای کودک بزرگ‌تر ۰٫۷۵ بگذارید؛ کارت خانواده وقتی همه ضریب‌ها یکسان باشند یک مقدار و در غیر این صورت فهرست ضریب‌ها را نشان می‌دهد. پیش‌نمایش زنده، تعداد سهم حاصل را همان‌طور که تایپ می‌کنید نشان می‌دهد.
+- 💱 **چند ارزی برای هر سفر** — هر تعداد واحد پولی را برای سفر بنویسید (با ویرگول جدا کنید؛ مثلاً «لیر ترکیه، دلار امریکا، فرانک سویس» یا `USD, EUR, CHF`؛ پیش‌فرض از زبان برنامه پیروی می‌کند). هر خرید زیر فیلد مبلغ یک انتخابگر واحد پولی دارد: منوی کشویی وقتی سفر دو ارز یا بیشتر دارد، یا متن فقط‌خواندنی «واحد: تومان» وقتی فقط یک ارز دارد. تب تسویه حساب بین دو حالت جابه‌جا می‌شود: **جداگانه برای هر ارز** (محاسبه و بده‌بستان مستقل برای هر واحد پولی) یا **یکپارچه بر اساس ارز اصلی** (ارز اصلی را انتخاب کنید، نرخ هر ارز دیگر را وارد کنید و مبلغ کل تبدیل‌شده به ارز اصلی همراه با تفکیک هر ارز را همان لحظه ببینید).
 - 📇 **افزودن از مخاطبین، بدون مجوز مخاطبین** — انتخابگر مخاطبین خود اندروید (`ACTION_PICK`) هم از دکمه «انتخاب از مخاطبین» داخل فرم افزودن/ویرایش خانواده استفاده می‌شود و هم از دکمه مستقیم «افزودن از مخاطبین» در تب خانواده‌ها؛ نام و شماره تماس مستقیم در فرم پر می‌شوند و برنامه به مجوز `READ_CONTACTS` نیازی ندارد. شماره تماس اختیاری است: با لمس شماره روی کارت خانواده صفحه تماس باز می‌شود (`ACTION_DIAL`) و دکمه پیامک کنار هر تسویه، پیام ازپیش‌نوشته برای بدهکار آماده می‌کند (`ACTION_SENDTO`).
-- 🧾 **جدول خریدها با انتخابگر تاریخ** — برای هر خرید ثبت کنید: شرح کالا، مبلغ به تومان، پرداخت‌کننده، اینکه همه خانواده‌ها در آن شریک باشند یا فقط چند خانواده انتخاب‌شده، یادداشت اختیاری و یک **فیلد تاریخ قابل لمس با انتخابگر تاریخ** (برای خرید جدید، امروز). تاریخ‌ها با تقویم فعال وارد و نمایش داده می‌شوند — **شمسی (هجری خورشیدی)**، **قمری (هجری قمری)** یا **میلادی** — که از تنظیمات انتخاب می‌شود؛ پیش‌فرض از زبان برنامه پیروی می‌کند (فارسی ← شمسی، عربی ← قمری، انگلیسی/سایر ← میلادی).
-- ⚖️ **تسویه حساب پایان سفر** — مجموع هزینه سفر، مجموع سهم‌ها، هزینه هر سهم کامل و برای هر خانواده: پرداخت‌شده، سهم واقعی، مانده حساب و وضعیت طلبکار / بدهکار / تسویه‌شده، به‌همراه سهم هر بزرگسال و هر کودک. «بده‌بستان نهایی» با روش حریصانه و کمترین تعداد انتقال ساخته می‌شود (بزرگ‌ترین بدهکار به بزرگ‌ترین طلبکار می‌پردازد تا همه حساب‌ها صفر شود؛ حداکثر یک انتقال کمتر از تعداد خانواده‌های درگیر). مانده‌ها به روش بزرگ‌ترین باقیمانده به تومان صحیح گرد می‌شوند تا جمعشان دقیقاً صفر بماند.
-- 📤 **اشتراک‌گذاری به‌صورت متن یا عکس** — در تب تسویه حساب، دکمه «اشتراک‌گذاری گزارش» یک پنجره انتخاب تمیز باز می‌کند: کل سفر (خانواده‌ها، خریدها، مانده‌ها و بده‌بستان نهایی) به‌صورت متن ساده، یا **عکس (اسکرین‌شات) از خلاصه تسویه حساب و پرداخت‌ها** با سربرگ نام سفر و `trip treasurer` که با ارتفاع کامل تولید و از طریق نشانی امن فایل به هر پیام‌رسان فرستاده می‌شود.
+- 🧾 **جدول خریدها با انتخابگر تاریخ** — برای هر خرید ثبت کنید: شرح کالا، مبلغ و واحد پولی آن، پرداخت‌کننده، اینکه همه خانواده‌ها در آن شریک باشند یا فقط چند خانواده انتخاب‌شده، یادداشت اختیاری و یک **فیلد تاریخ قابل لمس با انتخابگر تاریخ** (برای خرید جدید، امروز). تاریخ‌ها با تقویم فعال وارد و نمایش داده می‌شوند — **شمسی (هجری خورشیدی)**، **قمری (هجری قمری)** یا **میلادی** — که از تنظیمات انتخاب می‌شود؛ پیش‌فرض از زبان برنامه پیروی می‌کند (فارسی ← شمسی، عربی ← قمری، انگلیسی/سایر ← میلادی).
+- ⚖️ **تسویه حساب پایان سفر** — مجموع هزینه سفر، مجموع سهم‌ها، هزینه هر سهم کامل و برای هر خانواده: پرداخت‌شده، سهم واقعی، مانده حساب و وضعیت طلبکار / بدهکار / تسویه‌شده، به‌همراه سهم هر بزرگسال و هر کودک. «بده‌بستان نهایی» با روش حریصانه و کمترین تعداد انتقال ساخته می‌شود (بزرگ‌ترین بدهکار به بزرگ‌ترین طلبکار می‌پردازد تا همه حساب‌ها صفر شود؛ حداکثر یک انتقال کمتر از تعداد خانواده‌های درگیر). مانده‌ها به روش بزرگ‌ترین باقیمانده به واحد صحیح گرد می‌شوند تا جمعشان دقیقاً صفر بماند. در حالت چندارزی، تسویه حساب به دو صورت «جداگانه برای هر ارز» یا «یکپارچه بر اساس ارز اصلی» با نرخ‌های ارز شما انجام می‌شود.
+- 📤 **اشتراک‌گذاری به‌صورت متن یا عکس** — در تب تسویه حساب، دکمه «اشتراک‌گذاری گزارش» یک پنجره انتخاب تمیز باز می‌کند: کل سفر (خانواده‌ها، خریدها، مانده‌ها و بده‌بستان نهایی) به‌صورت متن ساده، یا **تصویر کامل صفحه تسویه حساب**: سربرگ برند، کارت خلاصه **کل هزینه سفر** (مبلغ کل، مجموع سهم‌ها، هزینه هر سهم کامل)، وضعیت هر خانواده و بده‌بستان نهایی. در حالت چندارزیِ جداگانه، هر ارز بلوک کامل خودش را با کارت خلاصه مخصوص خود دارد و در حالت یکپارچه، مبلغ کل تبدیل‌شده و نرخ‌ها هم نمایش داده می‌شوند. در تصویر خروجی جهت راست‌به‌چپ/چپ‌به‌راست و جهت فلش‌ها صریحاً اعمال می‌شود (فلش‌ها دیگر برعکس نمی‌شوند) و در فارسی فونت استعداد استفاده می‌شود.
+- 🧮 **جدول محاسبات با خروجی عکس و اکسل** — دکمه «جدول محاسبات» زیر دکمه اشتراک‌گذاری، ماتریسی قابل اسکرول (افقی و عمودی) باز می‌کند: برای هر واحد پولی یک جدول با عنوان مشخص؛ ستون اول `#` و شرح خرید (با پرداخت‌کننده و مبلغ)، هر خانواده یک ستون، و در هر خرید سهم هر خانواده به‌همراه اثر علامت‌دار آن (سبز `+` وقتی بیش از سهمش پرداخته و قرمز `−` وقتی بدهکار است) و ردیف‌های پایانی **پرداختی**، **سهم واقعی** و **تراز**. دکمه «اشتراک‌گذاری / خروجی» دو گزینه دارد و می‌توانید یکی یا هر دو را تیک بزنید: **عکس (PNG)** که با جهت RTL/LTR صریح و فونت استعداد رندر می‌شود، و **فایل اکسل (.xlsx)** که یک ورک‌بوک واقعی (ساخته‌شده با Kotlin خالص و بدون کتابخانه) است: برای هر واحد پولی یک برگه، سربرگ پررنگ، خانه‌های عددی برای جمع‌زدن در اکسل و نمایش برگه راست‌به‌چپ در فارسی و عربی.
 - 🌐 **رابط سه‌زبانه با راست‌به‌چپ درست** — فارسی، انگلیسی و عربی. زبان پیش‌فرض از زبان گوشی پیروی می‌کند و جهت چیدمان (RTL/LTR) خودکار عوض می‌شود؛ زبان را هر زمان می‌توانید از انتخابگر زبان در تنظیمات عوض کنید.
 - 🎨 **شش رنگ‌بندی Material 3** — سبزابی، آبی اقیانوسی، بنفش، نارنجی مرجانی، صورتی سرخابی و خاکستری ذغالی که بلافاصله از تنظیمات اعمال می‌شوند، به‌همراه گزینه «حذف همه سفرها و داده‌ها» برای شروع دوباره با یک سفر خالی.
 
 ### دانلود و نصب
 
-1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (حدود ۴٫۹ مگابایت).
+1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.1.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.1.0.apk) (حدود ۵٫۰ مگابایت — ۵٬۲۲۰٬۳۵۵ بایت).
 2. فایل را روی گوشی‌ای با **اندروید ۷٫۰ (API 24) یا جدیدتر** باز کنید.
 3. اگر اندروید اجازه خواست، نصب از این منبع را تأیید کنید.
 
-این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخهٔ ۱٫۰٫۱ با کلید دائمی (release key) امضا شده و آمادهٔ انتشار در مارکت است، بنابراین همهٔ آپدیت‌های بعدی مستقیم روی آن نصب می‌شوند. اگر نسخهٔ قدیمی ۱٫۰٫۰ با امضای debug هنوز روی گوشی نصب است، پیش از نصب ۱٫۰٫۱ یک‌بار آن را حذف کنید.
+این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخهٔ ۱٫۱٫۰ با همان کلید دائمی (release key) نسخهٔ ۱٫۰٫۱ امضا شده و آمادهٔ انتشار در مارکت است؛ بنابراین مستقیم روی ۱٫۰٫۱ نصب می‌شود و همهٔ داده‌ها حفظ می‌شوند. اگر نسخهٔ قدیمی ۱٫۰٫۰ با امضای debug هنوز روی گوشی نصب است، پیش از نصب ۱٫۱٫۰ یک‌بار آن را حذف کنید.
 
 ### سهم‌ها چگونه حساب می‌شود؟
 
 1. **واحد سهم هر خانواده** — هر بزرگسال ۱ واحد است و هر کودک به‌اندازه ضریب خودش (یا ضریب پیش‌فرض خانواده / کل، مثلاً ۰٫۵). با روشن بودن «همه اعضا کامل حساب شوند»، هر نفر ۱ واحد کامل دارد.
 2. **سهم هر خرید** — هر خرید بین خانواده‌هایی که در آن شریک‌اند (همه خانواده‌ها یا فقط خانواده‌های انتخاب‌شده) به نسبت واحد سهمشان تقسیم می‌شود.
-3. **مانده هر خانواده** — «پرداخت‌شده − سهم واقعی»، که به روش بزرگ‌ترین باقیمانده به تومان صحیح گرد می‌شود تا جمع مانده‌ها دقیقاً صفر بماند.
+3. **مانده هر خانواده** — «پرداخت‌شده − سهم واقعی»، که به روش بزرگ‌ترین باقیمانده به واحد صحیح گرد می‌شود تا جمع مانده‌ها دقیقاً صفر بماند.
 4. **بده‌بستان نهایی** — بزرگ‌ترین بدهکار همیشه به بزرگ‌ترین طلبکار می‌پردازد و این کار تا صفر شدن همه مانده‌ها ادامه پیدا می‌کند؛ نتیجه، تسویه با کمترین تعداد انتقال است.
-5. **گزارش** — همین اعداد به‌صورت متن ساده برای اشتراک‌گذاری آماده می‌شوند: خانواده‌ها، خریدها، مانده‌ها و فهرست پرداخت‌ها.
+5. **چندارزی** — در حالت «جداگانه برای هر ارز» هر واحد پولی مستقل حساب و تسویه می‌شود؛ در حالت «یکپارچه بر اساس ارز اصلی» هر خرید با نرخ ارز خودش به ارز اصلی تبدیل و کل محاسبه و بده‌بستان به ارز اصلی انجام می‌شود.
+6. **گزارش** — همین اعداد به‌صورت متن ساده برای اشتراک‌گذاری آماده می‌شوند: خانواده‌ها، خریدها، مانده‌ها و فهرست پرداخت‌ها.
 
 ### مشخصات فنی
 
@@ -162,7 +168,7 @@ app/src/main/
 
 1. JDK 17 و Gradle 8.9 را نصب می‌کند
 2. `gradle assembleRelease` را با کلید امضای دائمی از GitHub Actions secrets اجرا می‌کند (اگر secretها تنظیم نشده باشند، `gradle assembleDebug`)
-3. فایل APK را به `dist/TripTreasurer-v<version>.apk` کپی می‌کند (برای نسخهٔ ۱٫۰٫۱: `dist/TripTreasurer-v1.0.1.apk`)
+3. فایل APK را به `dist/TripTreasurer-v<version>.apk` کپی می‌کند (برای نسخهٔ ۱٫۱٫۰: `dist/TripTreasurer-v1.1.0.apk`)
 4. آن را در انتشار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) گیت‌هاب قرار می‌دهد
 
 برای ساخت روی سیستم خودتان:
@@ -185,7 +191,7 @@ app/src/main/
 ├── java/com/amirkhorasani/triptreasurer/
 │   ├── data/          مدل‌ها (Trip، Family، Expense) و TripRepository (ذخیره‌سازی JSON و محاسبات تسویه)
 │   ├── ui/            MainActivity و سه تب خانواده‌ها، خریدها و تسویه حساب
-│   └── util/          Fmt (قالب اعداد)، CalendarUtil (تاریخ شمسی/قمری/میلادی)، Texts (ساخت گزارش)، ThemeManager
+│   └── util/          Fmt (قالب اعداد)، CalendarUtil (تاریخ شمسی/قمری/میلادی)، Texts (ساخت گزارش)، ThemeManager، XlsxWriter (خروجی ‎.xlsx با Kotlin خالص)
 └── res/
     ├── values/        انگلیسی (پیش‌فرض)
     ├── values-fa/     فارسی
@@ -214,28 +220,31 @@ app/src/main/
 - 🧳 **عدة رحلات وسجل للرحلات** — أدِر عدة رحلات في الوقت نفسه، وأنهِ الرحلة المنتهية بخيار «إنهاء وأرشفة» لتنقلها إلى سجل الرحلات، واطّلع على تقارير الرحلات المؤرشفة للقراءة فقط، وأعِد تنشيط أي رحلة أو أعد تسميتها أو احذفها.
 - 🏠 **السكن الجامعي وزملاء السكن والشقق المشتركة** — ليس للرحلات العائلية فقط: أضف كل زميل سكن كبالغ واحد / ٠ أطفال، وأزل من لم يشارك في مشترى معين من ذلك المشترى، واجعل كل شهر أو دورة فاتورة رحلة مستقلة، وأرشف الأشهر السابقة، وأرسل نص أو صورة تسوية الشهر مباشرة إلى مجموعة السكن.
 - 👨‍👩‍👧 **العائلات بأوزان حصص مرنة** — لكل عائلة اسم وعدد البالغين وعدد الأطفال. يُحسب كل طفل بوزن تحدده أنت (مثل ٠٫٥؛ أي قيمة أكبر من ٠ وحتى ١)، سواء مرة واحدة لجميع العائلات أو لكل عائلة على حدة، ويمكن لكل عائلة تشغيل «احسب جميع الأعضاء كاملين». وإذا كان للعائلة أكثر من طفل فـ**يُسأل عن وزن كل طفل على حدة** (الطفل الأول، الطفل الثاني، الطفل الثالث…) فيمكن جعل وزن الرضيع ٠٫٢٥ ووزن الطفل الأكبر ٠٫٧٥؛ وتعرض بطاقة العائلة قيمة واحدة عندما تتساوى الأوزان وقائمة الأوزان عند اختلافها. وتعرض المعاينة الفورية وحدات الحصص الناتجة أثناء الكتابة.
+- 💱 **رحلات متعددة العملات** — اكتب أي عدد من العملات للرحلة (مفصولة بفواصل، مثل «دولار، ليرة تركية، فرنك سويسري» أو `USD, EUR, CHF`؛ والافتراضي يتبع لغة التطبيق). ولكل مشترى تحت حقل المبلغ منتقي عملة: قائمة منسدلة عندما تستخدم الرحلة عملتين أو أكثر، أو حقل للقراءة فقط «العملة: تومان» عندما تكون بعملة واحدة. ويبدّل تبويب التسوية بين وضعين: **لكل عملة منفردة** (حساب وتسوية مستقلة لكل عملة) أو **موحّد بالعملة الأساسية** (اختر العملة الأساسية وأدخل سعر صرف كل عملة أخرى لترى فورًا الإجمالي المحوَّل بالعملة الأساسية مع تفصيل كل عملة).
 - 📇 **إضافة من جهات الاتصال دون إذن جهات الاتصال** — يُستخدم منتقي جهات الاتصال الخاص بالنظام (`ACTION_PICK`) من زر «اختيار من جهات الاتصال» داخل نموذج إضافة/تعديل العائلة ومن زر «إضافة من جهات الاتصال» المباشر في تبويب العائلات، فيُملأ الاسم ورقم الهاتف مباشرة، دون طلب إذن `READ_CONTACTS`. رقم الهاتف اختياري: المسّه على بطاقة العائلة لفتح شاشة الاتصال (`ACTION_DIAL`)، واستخدم زر الرسالة النصية بجانب كل تسوية لفتح رسالة جاهزة للمدين (`ACTION_SENDTO`).
-- 🧾 **جدول المشتريات مع منتقي تاريخ** — سجّل كل عملية شراء مع الوصف والمبلغ بالتومان والدافع، وسواء اشتركت فيها جميع العائلات أم مجموعة مختارة فقط، وملاحظة اختيارية و**حقل تاريخ قابل للنقر مع منتقي تاريخ** (مملوء بتاريخ اليوم للمشتريات الجديدة). تُدخل التواريخ وتُعرض بالتقويم النشط — **هجري شمسي** أو **هجري قمري** أو **ميلادي** — المختار من الإعدادات؛ والافتراضي يتبع لغة التطبيق (الفارسية ← شمسي، العربية ← قمري، الإنجليزية/غيرها ← ميلادي).
-- ⚖️ **تسوية نهاية الرحلة** — إجمالي تكلفة الرحلة، ومجموع وحدات الحصص، وتكلفة كل حصة كاملة، ولكل عائلة: المدفوع والحصة العادلة والرصيد والحالة (دائن / مدين / مسوّى)، إضافةً إلى تكلفة كل بالغ وكل طفل. وتُبنى «التسوية النهائية» بطريقة جشعة بأقل عدد من التحويلات (أكبر مدين يدفع لأكبر دائن حتى تتساوى جميع الأرصدة؛ بعدد تحويلات يقل بواحد على الأكثر عن عدد العائلات المشتركة). وتُقرَّب الأرصدة إلى تومان صحيح بطريقة أكبر باقٍ بحيث يبقى مجموعها صفرًا تمامًا.
-- 📤 **المشاركة كنص أو صورة** — في تبويب التسوية يفتح زر «مشاركة التقرير» نافذة اختيار أنيقة: الرحلة كاملة (العائلات، المشتريات، الأرصدة والتسوية النهائية) كنص عادي، أو **صورة (لقطة شاشة) لملخص التسوية والتحويلات** بعنوان الرحلة وترويسة `trip treasurer` تُولَّد بالارتفاع الكامل وتُرسل إلى أي تطبيق مراسلة عبر رابط ملف آمن.
+- 🧾 **جدول المشتريات مع منتقي تاريخ** — سجّل كل عملية شراء مع الوصف والمبلغ وعملته والدافع، وسواء اشتركت فيها جميع العائلات أم مجموعة مختارة فقط، وملاحظة اختيارية و**حقل تاريخ قابل للنقر مع منتقي تاريخ** (مملوء بتاريخ اليوم للمشتريات الجديدة). تُدخل التواريخ وتُعرض بالتقويم النشط — **هجري شمسي** أو **هجري قمري** أو **ميلادي** — المختار من الإعدادات؛ والافتراضي يتبع لغة التطبيق (الفارسية ← شمسي، العربية ← قمري، الإنجليزية/غيرها ← ميلادي).
+- ⚖️ **تسوية نهاية الرحلة** — إجمالي تكلفة الرحلة، ومجموع وحدات الحصص، وتكلفة كل حصة كاملة، ولكل عائلة: المدفوع والحصة العادلة والرصيد والحالة (دائن / مدين / مسوّى)، إضافةً إلى تكلفة كل بالغ وكل طفل. وتُبنى «التسوية النهائية» بطريقة جشعة بأقل عدد من التحويلات (أكبر مدين يدفع لأكبر دائن حتى تتساوى جميع الأرصدة؛ بعدد تحويلات يقل بواحد على الأكثر عن عدد العائلات المشتركة). وتُقرَّب الأرصدة إلى وحدة صحيحة بطريقة أكبر باقٍ بحيث يبقى مجموعها صفرًا تمامًا. وفي وضع تعدد العملات تتوفر التسوية لكل عملة منفردة أو موحّدة بالعملة الأساسية بأسعار الصرف التي تدخلها.
+- 📤 **المشاركة كنص أو صورة** — في تبويب التسوية يفتح زر «مشاركة التقرير» نافذة اختيار أنيقة: الرحلة كاملة (العائلات، المشتريات، الأرصدة والتسوية النهائية) كنص عادي، أو **صورة كاملة لصفحة التسوية**: ترويسة التطبيق، وبطاقة **إجمالي تكلفة الرحلة** (الإجمالي، مجموع الحصص، تكلفة كل حصة كاملة)، وأرصدة العائلات والتحويلات النهائية. في وضع العملات المنفردة تحصل كل عملة على كتلة كاملة ببطاقة إجمالي خاصة بها، وفي الوضع الموحّد يظهر الإجمالي المحوَّل وأسعار الصرف. تُفرض على الصورة جهة RTL/LTR واتجاه الأسهم صراحةً (فلا تنعكس الأسهم بعد الآن) ويُستخدم خط استعداد في الفارسية.
+- 🧮 **جدول الحسابات بتصدير صورة وإكسل** — يفتح زر «جدول الحسابات» أسفل زر المشاركة مصفوفة قابلة للتمرير أفقيًا وعموديًا: جدول بعنوان واضح لكل عملة؛ العمود الأول `#` ووصف المشترى (مع الدافع والمبلغ)، وكل عائلة عمود، وفي كل مشترى حصة كل عائلة مع أثرها الموقَّع (أخضر `+` إذا دفع أكثر من حصته وأحمر `−` إذا كان مدينًا)، وصفوف أخيرة **المدفوع** و**الحصة العادلة** و**صافي الرصيد**. زر «تصدير / مشاركة» يعرض خيارين يمكن تيك أحدهما أو كلاهما: **صورة (PNG)** تُرسم باتجاه RTL/LTR صريح وخط استعداد، و**ملف إكسل (.xlsx)** وهو مصنّف حقيقي (مبني بـ Kotlin خالص بلا مكتبات): ورقة عمل لكل عملة، وترويسة عريضة، وخلايا رقمية تجمعها إكسل بسهولة، وعرض ورقة من اليمين إلى اليسار للفارسية والعربية.
 - 🌐 **واجهة بثلاث لغات ودعم صحيح للاتجاه** — العربية والإنجليزية والفارسية. تتبع اللغة الافتراضية لغة الهاتف ويتغيّر اتجاه الواجهة (RTL/LTR) تلقائيًا، ويمكن تغيير اللغة في أي وقت من منتقي اللغة داخل الإعدادات.
 - 🎨 **ستة ألوان Material 3 جاهزة** — أخضر مزرق، وأزرق محيطي، وبنفسجي، وبرتقالي مرجاني، ووردي داكن، ورمادي فحمي، تُطبَّق فورًا من الإعدادات، مع خيار «حذف جميع الرحلات والبيانات» للبدء برحلة فارغة جديدة.
 
 ### التنزيل والتثبيت
 
-1. نزّل أحدث نسخة: [**TripTreasurer-v1.0.1.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.0.1.apk) (نحو ٤٫٩ ميغابايت).
+1. نزّل أحدث نسخة: [**TripTreasurer-v1.1.0.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.1.0.apk) (نحو ٥٫٠ ميغابايت — ٥٬٢٢٠٬٣٥٥ بايت).
 2. افتح الملف على هاتف يعمل بـ **أندرويد 7.0 (API 24) أو أحدث**.
 3. إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فاقبل وأكمل التثبيت.
 
-يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الإصدار 1.0.1 موقّع بمفتاح إصدار دائم (release key) وجاهز للنشر في المتاجر، لذا تُثبّت جميع التحديثات المستقبلية فوقه مباشرةً. إذا كانت نسخة 1.0.0 القديمة الموقّعة بمفتاح debug ما زالت مثبّتة، فاحذفها مرة واحدة قبل تثبيت 1.0.1.
+يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الإصدار 1.1.0 موقّع بنفس مفتاح الإصدار الدائم للإصدار 1.0.1 وجاهز للنشر، لذا يُثبَّت مباشرة فوق 1.0.1 مع الحفاظ على جميع البيانات. إذا كانت نسخة 1.0.0 القديمة الموقّعة بمفتاح debug ما زالت مثبّتة، فاحذفها مرة واحدة قبل تثبيت 1.1.0.
 
 ### كيف تُحسب الحصص؟
 
 1. **وحدات الحصة لكل عائلة** — كل بالغ يساوي وحدة واحدة، وكل طفل يساوي وزنه الخاص (أو الوزن الافتراضي للعائلة / للجميع، مثل ٠٫٥). وعند تشغيل «احسب جميع الأعضاء كاملين» يُحسب كل فرد بوحدة كاملة.
 2. **الحصة العادلة لكل مصروف** — يُقسَّم كل مصروف بين العائلات المشاركة فيه (جميع العائلات افتراضيًا، أو المختارة فقط) بنسبة وحدات حصصها.
-3. **رصيد كل عائلة** — «المدفوع − الحصة العادلة»، ويُقرَّب إلى تومان صحيح بطريقة أكبر باقٍ بحيث يبقى مجموع الأرصدة صفرًا تمامًا.
+3. **رصيد كل عائلة** — «المدفوع − الحصة العادلة»، ويُقرَّب إلى وحدة صحيحة بطريقة أكبر باقٍ بحيث يبقى مجموع الأرصدة صفرًا تمامًا.
 4. **التسوية النهائية** — أكبر مدين يدفع دائمًا لأكبر دائن، ويتكرر ذلك حتى تصبح جميع الأرصدة صفرًا؛ فتُسوَّى الرحلة بأقل عدد ممكن من التحويلات.
-5. **التقرير** — تُصدَّر الأرقام نفسها نصًا عاديًا: العائلات، والمشتريات، والأرصدة، وقائمة المدفوعات.
+5. **تعدد العملات** — في وضع العملات المنفردة تُحسب كل عملة وتُسوّى على حدة؛ وفي الوضع الموحّد يُحوَّل كل مشترى بسعر صرف عملته إلى العملة الأساسية وتُجرى التسوية كلها بالعملة الأساسية.
+6. **التقرير** — تُصدَّر الأرقام نفسها نصًا عاديًا: العائلات، والمشتريات، والأرصدة، وقائمة المدفوعات.
 
 ### المواصفات التقنية
 
@@ -255,7 +264,7 @@ app/src/main/
 
 1. يهيّئ JDK 17 وGradle 8.9
 2. يشغّل `gradle assembleRelease` موقّعًا بمفتاح الإصدار الدائم من GitHub Actions secrets (أو `gradle assembleDebug` إذا لم تُضبط الـ secrets)
-3. ينسخ ملف APK إلى `dist/TripTreasurer-v<version>.apk` (للإصدار 1.0.1: `dist/TripTreasurer-v1.0.1.apk`)
+3. ينسخ ملف APK إلى `dist/TripTreasurer-v<version>.apk` (للإصدار 1.1.0: `dist/TripTreasurer-v1.1.0.apk`)
 4. ينشره في إصدار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) على GitHub
 
 وللبناء على جهازك:
@@ -278,7 +287,7 @@ app/src/main/
 ├── java/com/amirkhorasani/triptreasurer/
 │   ├── data/          النماذج (Trip، Family، Expense) وTripRepository (تخزين JSON وحسابات التسوية)
 │   ├── ui/            MainActivity وتبويبات العائلات والمشتريات والتسوية
-│   └── util/          Fmt (تنسيق الأرقام)، CalendarUtil (التواريخ الهجرية الشمسية/القمرية/الميلادية)، Texts (بناء التقرير)، ThemeManager
+│   └── util/          Fmt (تنسيق الأرقام)، CalendarUtil (التواريخ الهجرية الشمسية/القمرية/الميلادية)، Texts (بناء التقرير)، ThemeManager، XlsxWriter (تصدير ‎.xlsx بـ Kotlin خالص)
 └── res/
     ├── values/        الإنجليزية (الافتراضية)
     ├── values-fa/     الفارسية

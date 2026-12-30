@@ -305,6 +305,10 @@ class SettlementFragment : Fragment() {
             dialog.dismiss()
             shareSettlementImage()
         }
+        db.cardSharePdf.setOnClickListener {
+            dialog.dismiss()
+            shareSettlementPdf()
+        }
         dialog.show()
     }
 
@@ -356,6 +360,32 @@ class SettlementFragment : Fragment() {
             Toast.makeText(ctx, R.string.share_image_error, Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(ctx, R.string.share_image_error, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun shareSettlementPdf() {
+        val ctx = context ?: return
+        val trip = TripRepository.activeTrip
+        val effectiveMode = if (trip.currencies.size >= 2) mode else SettlementMode.PER_CURRENCY
+        try {
+            val dir = File(ctx.cacheDir, "shared")
+            if (!dir.exists()) dir.mkdirs()
+            val file = File(dir, "settlement-report.pdf")
+            val bytes = PdfExports.settlementReportPdf(ctx, trip, effectiveMode)
+            FileOutputStream(file).use { it.write(bytes) }
+            val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file)
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/pdf"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.share_pdf_subject))
+                clipData = ClipData.newUri(ctx.contentResolver, "settlement-pdf", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(intent, ctx.getString(R.string.share_pdf_chooser_title)))
+        } catch (e: OutOfMemoryError) {
+            Toast.makeText(ctx, R.string.share_pdf_error, Toast.LENGTH_SHORT).show()
+        } catch (e: Exception) {
+            Toast.makeText(ctx, R.string.share_pdf_error, Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -428,18 +458,17 @@ private fun prepareExportArrows(b: ItemTransferBinding, isRtl: Boolean) {
  * In per-currency mode each currency gets its own complete block (with its own hero card);
  * in unified mode a single block in the base currency includes the exchange-rate note.
  */
-private fun renderSettlementBitmap(ctx: Context, trip: Trip, mode: SettlementMode): Bitmap {
+internal fun buildSettlementExportLayout(
+    ctx: Context,
+    trip: Trip,
+    mode: SettlementMode
+): ExportSettlementImageBinding {
     val eb = ExportSettlementImageBinding.inflate(LayoutInflater.from(ctx))
     val isRtl = isRtlLayout(ctx)
     val multi = trip.currencies.size >= 2
     val unified = multi && mode == SettlementMode.UNIFIED
 
     eb.tvExportBrand.text = ctx.getString(R.string.app_name)
-    eb.tvExportBadge.background = GradientDrawable().apply {
-        shape = GradientDrawable.RECTANGLE
-        cornerRadius = Ui.dp(ctx, 8f)
-        setColor(ThemeManager.selected(ctx).primary)
-    }
     eb.tvExportTrip.text = trip.name
     eb.tvExportDate.text = ctx.getString(
         R.string.report_date_fmt,
@@ -527,8 +556,15 @@ private fun renderSettlementBitmap(ctx: Context, trip: Trip, mode: SettlementMod
     // Off-screen views don't inherit the Activity window's RTL direction — force it explicitly.
     applyExportDirection(eb.root, isRtl)
     if (Fmt.isPersian(ctx)) applyEstedadFont(ctx, eb.root)
+    return eb
+}
 
-    val widthPx = ctx.resources.displayMetrics.widthPixels.coerceAtLeast(320)
+/** Measures, lays out and rasterizes an already-populated settlement export layout. */
+internal fun renderSettlementBindingBitmap(
+    ctx: Context,
+    eb: ExportSettlementImageBinding
+): Bitmap {
+    val widthPx = ctx.resources.displayMetrics.widthPixels.coerceIn(320, 1440)
     eb.root.measure(
         View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY),
         View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
@@ -547,6 +583,10 @@ private fun renderSettlementBitmap(ctx: Context, trip: Trip, mode: SettlementMod
     canvas.scale(outW.toFloat() / widthPx, outH.toFloat() / heightPx)
     eb.root.draw(canvas)
     return bmp
+}
+
+private fun renderSettlementBitmap(ctx: Context, trip: Trip, mode: SettlementMode): Bitmap {
+    return renderSettlementBindingBitmap(ctx, buildSettlementExportLayout(ctx, trip, mode))
 }
 
 private fun bindSettlementRow(

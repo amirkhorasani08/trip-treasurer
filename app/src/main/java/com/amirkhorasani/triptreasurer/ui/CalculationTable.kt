@@ -39,11 +39,12 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToLong
 
-private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.1-calculations.xlsx"
+private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.2-calculations.xlsx"
 private const val CALC_IMAGE_FILE_NAME = "calculation_table.png"
+private const val CALC_PDF_FILE_NAME = "TripTreasurer-v1.2.2-calculation-table.pdf"
 
 /** Width of the first (# / expense) column and of each family column, in dp. */
-private const val TABLE_FIRST_COL_DP = 132f
+private const val TABLE_FIRST_COL_DP = 176f
 private const val TABLE_FAMILY_COL_DP = 96f
 
 /** Horizontal padding (each side) of the exported calculation table image, in dp. */
@@ -90,6 +91,7 @@ internal fun openCalculationExportChoice(ctx: Context, trip: Trip) {
     val db = DialogCalcExportBinding.inflate(LayoutInflater.from(ctx))
     db.cbExportImage.isChecked = true
     db.cbExportExcel.isChecked = true
+    db.cbExportPdf.isChecked = false
     val dialog = MaterialAlertDialogBuilder(ctx)
         .setTitle(R.string.calc_export_title)
         .setView(db.root)
@@ -100,12 +102,13 @@ internal fun openCalculationExportChoice(ctx: Context, trip: Trip) {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val wantImage = db.cbExportImage.isChecked
             val wantExcel = db.cbExportExcel.isChecked
-            if (!wantImage && !wantExcel) {
+            val wantPdf = db.cbExportPdf.isChecked
+            if (!wantImage && !wantExcel && !wantPdf) {
                 Toast.makeText(ctx, R.string.calc_export_select_one, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             dialog.dismiss()
-            shareCalculationExport(ctx, trip, wantImage, wantExcel)
+            shareCalculationExport(ctx, trip, wantImage, wantExcel, wantPdf)
         }
     }
     dialog.show()
@@ -201,7 +204,7 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
     }
 
     val headerHeight = Ui.dp(ctx, 44f).toInt()
-    val rowHeight = Ui.dp(ctx, 58f).toInt()
+    val rowHeight = Ui.dp(ctx, 66f).toInt()
     val summaryHeight = Ui.dp(ctx, 36f).toInt()
 
     // ---- Header row: # / Expense + family names
@@ -250,7 +253,9 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
             10f, textSecondary, false, false
         )
         subTv.gravity = Gravity.START or Gravity.CENTER_VERTICAL
-        subTv.maxLines = 1
+        subTv.maxLines = 2
+        subTv.isSingleLine = false
+        subTv.ellipsize = TextUtils.TruncateAt.END
         subTv.textDirection = if (isRtl) View.TEXT_DIRECTION_RTL else View.TEXT_DIRECTION_LTR
         first.addView(subTv)
         row.addView(first)
@@ -327,12 +332,12 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
 
 // ------------------------------------------------------------------ export
 
-private fun shareCalculationExport(ctx: Context, trip: Trip, wantImage: Boolean, wantExcel: Boolean) {
+private fun shareCalculationExport(ctx: Context, trip: Trip, wantImage: Boolean, wantExcel: Boolean, wantPdf: Boolean) {
     try {
         val dir = File(ctx.cacheDir, "shared")
         if (!dir.exists()) dir.mkdirs()
         val uris = ArrayList<Uri>()
-        var mime = "*/*"
+        var singleMime = "*/*"
         val groups = trip.currencies.ifEmpty { listOf("") }.map { TripRepository.calcPerCurrency(trip, it) }
 
         if (wantImage) {
@@ -348,7 +353,7 @@ private fun shareCalculationExport(ctx: Context, trip: Trip, wantImage: Boolean,
                 bitmap.recycle()
             }
             uris.add(FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file))
-            if (!wantExcel) mime = "image/png"
+            if (!wantExcel && !wantPdf) singleMime = "image/png"
         }
 
         if (wantExcel) {
@@ -356,13 +361,21 @@ private fun shareCalculationExport(ctx: Context, trip: Trip, wantImage: Boolean,
             val bytes = XlsxWriter.buildCalculationWorkbook(ctx, trip, groups)
             FileOutputStream(file).use { it.write(bytes) }
             uris.add(FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file))
-            if (!wantImage) mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            if (!wantImage && !wantPdf) singleMime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        }
+
+        if (wantPdf) {
+            val file = File(dir, CALC_PDF_FILE_NAME)
+            val bytes = PdfExports.calculationTablePdf(ctx, trip, groups)
+            FileOutputStream(file).use { it.write(bytes) }
+            uris.add(FileProvider.getUriForFile(ctx, ctx.packageName + ".fileprovider", file))
+            if (!wantImage && !wantExcel) singleMime = "application/pdf"
         }
 
         val chooserTitle = ctx.getString(R.string.calc_export_chooser_title)
         if (uris.size == 1) {
             val intent = Intent(Intent.ACTION_SEND).apply {
-                type = mime
+                type = singleMime
                 putExtra(Intent.EXTRA_STREAM, uris[0])
                 putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.calc_export_subject))
                 clipData = ClipData.newUri(ctx.contentResolver, "calculation", uris[0])
@@ -375,7 +388,7 @@ private fun shareCalculationExport(ctx: Context, trip: Trip, wantImage: Boolean,
                 putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                 putExtra(Intent.EXTRA_SUBJECT, ctx.getString(R.string.calc_export_subject))
                 val cd = ClipData.newUri(ctx.contentResolver, "calculation", uris[0])
-                cd.addItem(ClipData.Item(uris[1]))
+                for (i in 1 until uris.size) cd.addItem(ClipData.Item(uris[i]))
                 clipData = cd
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
@@ -394,11 +407,6 @@ internal fun renderCalculationTableBitmap(ctx: Context, trip: Trip, groups: List
     val eb = ExportCalculationTableBinding.inflate(LayoutInflater.from(ctx))
     val isRtl = isRtlLayout(ctx)
     eb.tvExportBrand.text = ctx.getString(R.string.app_name)
-    eb.tvExportBadge.background = GradientDrawable().apply {
-        shape = GradientDrawable.RECTANGLE
-        cornerRadius = Ui.dp(ctx, 8f)
-        setColor(ThemeManager.selected(ctx).primary)
-    }
     eb.tvExportTrip.text = trip.name
     eb.tvExportDate.text = ctx.getString(R.string.report_date_fmt, Texts.formatDate(ctx, System.currentTimeMillis()))
     eb.containerExportTables.addView(buildCalculationTablesView(ctx, trip, groups, isRtl))

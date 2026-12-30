@@ -308,7 +308,7 @@
     <string name="calc_excel_impact_section">Signed impact per expense (paid − share)</string>
     <string name="calc_export_button">Export / Share</string>
     <string name="calc_export_title">Export calculation table</string>
-    <string name="calc_export_hint">Choose one format or both</string>
+    <string name="calc_export_hint">Choose one or more formats</string>
     <string name="calc_export_image">Image (PNG)</string>
     <string name="calc_export_image_desc">Picture of the calculation table</string>
     <string name="calc_export_excel">Excel file (.xlsx)</string>
@@ -353,4 +353,13 @@
     <string name="report_balance_line_fund_debtor">• %1$s (%2$s shares): paid %3$s | fund %4$s | share %5$s | debtor %6$s</string>
     <string name="report_balance_line_fund_settled">• %1$s (%2$s shares): paid %3$s | fund %4$s | share %5$s | settled</string>
     <string name="calc_row_initial_fund">Initial fund</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">Report PDF</string>
+    <string name="share_option_pdf_desc">Full settlement report as a PDF file</string>
+    <string name="share_pdf_chooser_title">Share report PDF</string>
+    <string name="share_pdf_subject">Trip report — trip treasurer</string>
+    <string name="share_pdf_error">Could not create the report PDF.</string>
+    <string name="calc_export_pdf">Table PDF</string>
+    <string name="calc_export_pdf_desc">Full-width table on a custom PDF page</string>
 </resources>

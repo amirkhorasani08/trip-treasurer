@@ -308,7 +308,7 @@
     <string name="calc_excel_impact_section">أثر كل مشترى (المدفوع − الحصة)</string>
     <string name="calc_export_button">تصدير / مشاركة</string>
     <string name="calc_export_title">تصدير جدول الحسابات</string>
-    <string name="calc_export_hint">اختر صيغة واحدة أو كلتيهما</string>
+    <string name="calc_export_hint">اختر صيغة واحدة أو أكثر</string>
     <string name="calc_export_image">صورة (PNG)</string>
     <string name="calc_export_image_desc">صورة جدول الحسابات</string>
     <string name="calc_export_excel">ملف إكسل (.xlsx)</string>
@@ -353,4 +353,13 @@
     <string name="report_balance_line_fund_debtor">• %1$s (%2$s حصة): دفع %3$s | المبلغ الأولي %4$s | حصة %5$s | مدين %6$s</string>
     <string name="report_balance_line_fund_settled">• %1$s (%2$s حصة): دفع %3$s | المبلغ الأولي %4$s | حصة %5$s | مسوّى</string>
     <string name="calc_row_initial_fund">المبلغ الأولي</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">ملف PDF للتقرير</string>
+    <string name="share_option_pdf_desc">تقرير التسوية الكامل في ملف PDF</string>
+    <string name="share_pdf_chooser_title">مشاركة ملف PDF للتقرير</string>
+    <string name="share_pdf_subject">تقرير الرحلة — trip treasurer</string>
+    <string name="share_pdf_error">تعذر إنشاء ملف PDF للتقرير.</string>
+    <string name="calc_export_pdf">ملف PDF للجدول</string>
+    <string name="calc_export_pdf_desc">الجدول كاملًا بعرض غير مقيد في ملف PDF</string>
 </resources>

@@ -29,18 +29,13 @@
             android:paddingTop="6dp"
             android:paddingBottom="6dp">
 
-            <TextView
-                android:id="@+id/tvLogoBadge"
+            <ImageView
+                android:id="@+id/ivLogoBadge"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:background="@drawable/bg_logo_badge"
-                android:fontFamily="sans-serif-black"
-                android:gravity="center"
-                android:includeFontPadding="false"
-                android:text="tt"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_logo_badge" />
 
             <LinearLayout
                 android:layout_width="0dp"

@@ -308,7 +308,7 @@
     <string name="calc_excel_impact_section">اثر هر خرید (پرداختی − سهم)</string>
     <string name="calc_export_button">اشتراک‌گذاری / خروجی</string>
     <string name="calc_export_title">خروجی جدول محاسبات</string>
-    <string name="calc_export_hint">یک یا هر دو قالب را انتخاب کنید</string>
+    <string name="calc_export_hint">یک یا چند قالب را انتخاب کنید</string>
     <string name="calc_export_image">عکس (PNG)</string>
     <string name="calc_export_image_desc">تصویر جدول محاسبات</string>
     <string name="calc_export_excel">فایل اکسل (.xlsx)</string>
@@ -353,4 +353,13 @@
     <string name="report_balance_line_fund_debtor">• %1$s (%2$s سهم): پرداخت %3$s | پول اولیه %4$s | سهم %5$s | بدهکار %6$s</string>
     <string name="report_balance_line_fund_settled">• %1$s (%2$s سهم): پرداخت %3$s | پول اولیه %4$s | سهم %5$s | تسویه</string>
     <string name="calc_row_initial_fund">پول اولیه</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">PDF گزارش</string>
+    <string name="share_option_pdf_desc">گزارش کامل تسویه در یک فایل PDF</string>
+    <string name="share_pdf_chooser_title">اشتراک‌گذاری PDF گزارش</string>
+    <string name="share_pdf_subject">گزارش سفر — trip treasurer</string>
+    <string name="share_pdf_error">ساخت فایل PDF گزارش ممکن نشد.</string>
+    <string name="calc_export_pdf">PDF جدول</string>
+    <string name="calc_export_pdf_desc">جدول کامل با عرض بدون محدودیت در یک فایل PDF</string>
 </resources>

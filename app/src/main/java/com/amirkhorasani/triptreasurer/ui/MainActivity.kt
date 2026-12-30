@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -12,6 +13,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import com.amirkhorasani.triptreasurer.App
 import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
@@ -297,20 +299,32 @@ class MainActivity : AppCompatActivity() {
 
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         val currentLang = prefs.getString(KEY_LANG_CHOICE, "system") ?: "system"
-        when (currentLang) {
-            "fa" -> db.radioLangFa.isChecked = true
-            "en" -> db.radioLangEn.isChecked = true
-            "ar" -> db.radioLangAr.isChecked = true
-            else -> db.radioLangSystem.isChecked = true
-        }
-        db.radioGroupLang.setOnCheckedChangeListener { _, checkedId ->
-            val choice = when (checkedId) {
-                R.id.radioLangFa -> "fa"
-                R.id.radioLangEn -> "en"
-                R.id.radioLangAr -> "ar"
-                else -> "system"
-            }
-            if (choice == currentLang) return@setOnCheckedChangeListener
+        // Never use a tall radio list for 11 languages — a compact ExposedDropdownMenu shows
+        // the current language and opens a scrollable list with every language's native name.
+        val langChoices = listOf(
+            "system" to getString(R.string.lang_system),
+            "en" to getString(R.string.lang_en),
+            "fa" to getString(R.string.lang_fa),
+            "ar" to getString(R.string.lang_ar),
+            "es" to getString(R.string.lang_es),
+            "de" to getString(R.string.lang_de),
+            "sv" to getString(R.string.lang_sv),
+            "fr" to getString(R.string.lang_fr),
+            "zh-CN" to getString(R.string.lang_zh),
+            "ko" to getString(R.string.lang_ko),
+            "ja" to getString(R.string.lang_ja)
+        )
+        val langCodes = langChoices.map { it.first }
+        val langLabels = langChoices.map { it.second }
+        val currentLangIndex = langCodes.indexOf(currentLang).coerceAtLeast(0)
+        db.etLanguage.setAdapter(
+            ArrayAdapter(this, android.R.layout.simple_list_item_1, langLabels.toTypedArray())
+        )
+        db.etLanguage.threshold = 0
+        db.etLanguage.setText(langLabels[currentLangIndex], false)
+        db.etLanguage.setOnItemClickListener { _, _, position, _ ->
+            val choice = langCodes.getOrNull(position) ?: return@setOnItemClickListener
+            if (choice == currentLang) return@setOnItemClickListener
             prefs.edit().putString(KEY_LANG_CHOICE, choice).apply()
             dialog.dismiss()
             applyLanguage(choice)
@@ -352,11 +366,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyLanguage(choice: String) {
-        when (choice) {
-            "fa" -> AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("fa"))
-            "en" -> AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("en"))
-            "ar" -> AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ar"))
-            else -> AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+        val locales = if (choice in App.SUPPORTED_LANGUAGE_TAGS) {
+            LocaleListCompat.forLanguageTags(choice)
+        } else {
+            LocaleListCompat.getEmptyLocaleList()
         }
+        AppCompatDelegate.setApplicationLocales(locales)
     }
 }

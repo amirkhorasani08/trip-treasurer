@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">Min resa</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">Familjer</string>
+    <string name="nav_expenses">Utgifter</string>
+    <string name="nav_settlement">Avräkning</string>
+
+    <!-- Common -->
+    <string name="save">Spara</string>
+    <string name="cancel">Avbryt</string>
+    <string name="delete">Ta bort</string>
+    <string name="ok">OK</string>
+    <string name="apply">Använd</string>
+    <string name="close">Stäng</string>
+    <string name="amount_toman_fmt">%1$s toman</string>
+    <string name="share_count_fmt">%1$s andelar</string>
+    <string name="family_count_fmt">%1$s familjer</string>
+    <string name="people_count_fmt">%1$s personer</string>
+    <string name="share_units_fmt">%1$s andelar</string>
+    <string name="child_weight_chip_fmt">Barn: %1$s</string>
+    <string name="list_separator">", "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">Resor</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">Aktiv</string>
+    <string name="trip_status_archived">Arkiverad</string>
+    <string name="trip_status_selected">Visas</string>
+    <string name="trips_title">Resor</string>
+    <string name="trips_desc">Byt, skapa, arkivera eller ta bort resor</string>
+    <string name="new_trip">Ny resa</string>
+    <string name="section_active_trips">Aktiva resor</string>
+    <string name="section_archived_trips">Resehistorik</string>
+    <string name="no_active_trips">Inga aktiva resor.</string>
+    <string name="no_archived_trips">Inga arkiverade resor än.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s utgifter</string>
+    <string name="trip_action_archive">Avsluta &amp; arkivera</string>
+    <string name="trip_action_reopen">Öppna igen</string>
+    <string name="trip_action_rename">Byt namn</string>
+    <string name="trip_action_delete">Ta bort</string>
+    <string name="archive_trip_title">Avsluta och arkivera resan?</string>
+    <string name="archive_trip_msg">”%1$s” flyttas till resehistoriken. Du kan fortfarande se den senare och öppna den igen.</string>
+    <string name="archive_trip_confirm">Avsluta &amp; arkivera</string>
+    <string name="delete_trip_title">Ta bort resa</string>
+    <string name="delete_trip_msg">”%1$s” och alla dess familjer och utgifter tas bort permanent.</string>
+    <string name="trip_edit_add_title">Ny resa</string>
+    <string name="trip_edit_rename_title">Byt namn på resa</string>
+    <string name="trip_name_hint">Resans namn (t.ex. Sommarresa)</string>
+    <string name="trip_meta_hint">Datum / anteckning (valfritt)</string>
+    <string name="trip_meta_helper">Valfritt — till exempel: Sommar 2026, Norrlandsresa</string>
+    <string name="error_trip_name_required">Ange ett namn på resan.</string>
+    <string name="trip_archived_banner">Den här resan är arkiverad — öppna den igen för att göra ändringar.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">Totalt antal andelar</string>
+    <string name="global_weight_title">Vikt för barn</string>
+    <string name="global_weight_desc">Gäller alla familjer. För att ändra bara en familj, redigera den familjen.</string>
+    <string name="global_all_full">Räkna alla medlemmar som fulla (vikt 1)</string>
+    <string name="child_weight_hint">Vikt per barn (t.ex. 0,5)</string>
+    <string name="weight_applied">Barnvikten tillämpades på alla familjer.</string>
+    <string name="families_section">Familjer i denna resa</string>
+    <string name="add_family">Lägg till familj</string>
+    <string name="import_from_contacts">Importera från kontakter</string>
+    <string name="empty_families_title">Inga familjer än</string>
+    <string name="empty_families_desc">Lägg till en familjs namn med dess vuxna och barn, eller importera en kontakt.</string>
+    <string name="family_detail_adults">%1$s vuxna</string>
+    <string name="family_detail_children">%1$s barn (%2$s)</string>
+    <string name="family_detail_total">%1$s = %2$s andelar</string>
+    <string name="family_detail_empty">Inga medlemmar = 0 andelar</string>
+    <string name="dialog_add_family_title">Lägg till familj</string>
+    <string name="dialog_edit_family_title">Redigera familj</string>
+    <string name="family_name_hint">Familjens namn (t.ex. Rezaei)</string>
+    <string name="adults_hint">Vuxna</string>
+    <string name="children_hint">Barn</string>
+    <string name="family_all_full">Räkna alla medlemmar i denna familj som fulla</string>
+    <string name="family_child_weight_hint">Vikt per barn (t.ex. 0,5)</string>
+    <string name="family_phone_hint">Telefonnummer (valfritt)</string>
+    <string name="pick_contact">Välj från kontakter</string>
+    <string name="contact_load_error">Kunde inte läsa den valda kontakten.</string>
+    <string name="no_contacts_app">Hittade inget kontakter-program på den här enheten.</string>
+    <string name="error_name_required">Ange ett familjenamn.</string>
+    <string name="error_people_count">Ange ett heltal mellan 0 och 99.</string>
+    <string name="error_at_least_one_person">Lägg till minst en person (vuxen eller barn).</string>
+    <string name="error_weight_range">Vikten måste vara större än 0 och högst 1 (t.ex. 0,5).</string>
+    <string name="delete_family_title">Ta bort familj</string>
+    <string name="delete_family_msg">Ta bort ”%1$s”?</string>
+    <string name="cannot_delete_title">Kan inte ta bort</string>
+    <string name="cannot_delete_payer_msg">Denna familj betalade %1$s utgift(er). Redigera eller ta bort dessa utgifter först.</string>
+    <string name="cannot_delete_participant_msg">Denna familj ingår särskilt i en eller flera utgifter. Redigera dessa utgifter först.</string>
+    <string name="family_call_desc">Ring</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">Resans totala kostnad</string>
+    <string name="expense_count_fmt">%1$s utgifter registrerade</string>
+    <string name="expenses_section">Resans utgifter</string>
+    <string name="add_expense">Lägg till utgift</string>
+    <string name="empty_expenses_title">Inga utgifter än</string>
+    <string name="empty_expenses_desc">Lägg till varje inköp med belopp, betalare och deltagare.</string>
+    <string name="dialog_add_expense_title">Lägg till utgift</string>
+    <string name="dialog_edit_expense_title">Redigera utgift</string>
+    <string name="expense_title_hint">Vad som köptes (t.ex. Bröd och frukost)</string>
+    <string name="expense_amount_hint">Belopp (toman)</string>
+    <string name="expense_payer_hint">Betald av</string>
+    <string name="expense_all_participants">Alla familjer delar denna utgift</string>
+    <string name="expense_participants_label">Familjer som delar denna utgift:</string>
+    <string name="expense_participants_error">Välj minst en familj.</string>
+    <string name="expense_note_hint">Anteckning (valfritt)</string>
+    <string name="error_title_required">Ange vad som köptes.</string>
+    <string name="error_amount_required">Ange beloppet.</string>
+    <string name="error_amount_positive">Beloppet måste vara större än noll.</string>
+    <string name="error_payer_required">Välj betalaren i listan.</string>
+    <string name="no_families_title">Lägg till en familj först</string>
+    <string name="no_families_msg">För att registrera en utgift, lägg först till minst en familj i fliken Familjer.</string>
+    <string name="expense_payer_fmt">Betald av: %1$s</string>
+    <string name="expense_split_all">Alla</string>
+    <string name="expense_split_count">%1$s familjer</string>
+    <string name="expense_split_one">En familj</string>
+    <string name="expense_participants_fmt">Delas av: %1$s</string>
+    <string name="expense_note_fmt">Anteckning: %1$s</string>
+    <string name="delete_expense_title">Ta bort utgift</string>
+    <string name="delete_expense_msg">Ta bort ”%1$s” (%2$s)?</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">Familjesaldon</string>
+    <string name="settlement_transfers_section">Slutavräkning</string>
+    <string name="settlement_transfers_hint">Gäldenär → Belopp → Borgenär</string>
+    <string name="settlement_creditor_fmt">Borgenär: %1$s</string>
+    <string name="settlement_debtor_fmt">Gäldenär: %1$s</string>
+    <string name="settlement_settled">Kvittat</string>
+    <string name="settlement_paid">Betalat</string>
+    <string name="settlement_fair_share">Rättvis andel</string>
+    <string name="settlement_balance">Saldo</string>
+    <string name="settlement_per_adult_child_fmt">Per vuxen: %1$s • Per barn: %2$s</string>
+    <string name="settlement_per_person_fmt">Per person: %1$s</string>
+    <string name="settlement_per_child_fmt">Per barn: %1$s</string>
+    <string name="settlement_all_settled">Alla konton är avräknade; ingen är skyldig något.</string>
+    <string name="settlement_empty_title">Inget att avräkna än</string>
+    <string name="settlement_empty_desc">Lägg till familjer och utgifter först, sedan visas avräkningen här.</string>
+    <string name="settlement_chip_shares_fmt">Andelar: %1$s</string>
+    <string name="settlement_chip_unit_fmt">Per hel enhet: %1$s</string>
+    <string name="share_report">Andelsrapport</string>
+    <string name="share_chooser_title">Andelsrapport</string>
+    <string name="share_subject">Reserapport — trip treasurer</string>
+    <string name="share_no_app">Hittade inget program att dela rapporten med.</string>
+    <string name="transfer_sms_fmt">Hej, din andel för resan ”%1$s” är %2$s. Vänligen betala %3$s.</string>
+    <string name="no_sms_app">Hittade inget meddelandeprogram.</string>
+    <string name="transfer_sms_desc">Skicka SMS</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_theme_desc">Välj appens accentfärg</string>
+    <string name="section_language">Språk</string>
+    <string name="section_language_desc">Systemstandard följer telefonens språk</string>
+    <string name="lang_system">Systemstandard</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_sv">Svenska</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="color_teal">Petrol</string>
+    <string name="color_ocean">Ocean</string>
+    <string name="color_violet">Violett</string>
+    <string name="color_coral">Korall</string>
+    <string name="color_rose">Ros</string>
+    <string name="color_slate">Skiffer</string>
+    <string name="section_data">Data</string>
+    <string name="section_data_desc">Börja om genom att ta bort alla resor och deras historik.</string>
+    <string name="reset_all_button">Ta bort alla resor och all data</string>
+    <string name="reset_all_confirm_title">Ta bort all data?</string>
+    <string name="reset_all_confirm_msg">Alla resor, familjer, utgifter och historik tas bort permanent och en ny tom resa skapas.</string>
+    <string name="reset_all_done">All data borttagen.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — Reserapport</string>
+    <string name="report_trip_fmt">Resa: %1$s</string>
+    <string name="report_date_fmt">Datum: %1$s</string>
+    <string name="report_families_header">— Familjer —</string>
+    <string name="report_expenses_header">— Utgifter —</string>
+    <string name="report_balances_header">— Saldon —</string>
+    <string name="report_settlements_header">— Slutavräkning —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — betald av %3$s</string>
+    <string name="report_expenses_summary">Antal: %1$s • Totalt: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (%2$s andelar): betalat %3$s | andel %4$s | borgenär %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (%2$s andelar): betalat %3$s | andel %4$s | gäldenär %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (%2$s andelar): betalat %3$s | andel %4$s | kvittat</string>
+    <string name="report_settlement_line">• %1$s betalar %2$s till %3$s</string>
+    <string name="report_all_settled">Alla konton är avräknade.</string>
+    <string name="report_footer">Skapad med trip treasurer</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">Kalendertyp</string>
+    <string name="section_calendar_desc">Kalender som används för att visa och välja utgiftsdatum</string>
+    <string name="calendar_auto">Automatiskt (efter språk)</string>
+    <string name="calendar_jalali">Solar Hijra (jalali)</string>
+    <string name="calendar_hijri">Månhijra (islamisk)</string>
+    <string name="calendar_gregorian">Gregoriansk</string>
+    <string name="calendar_short_jalali">Jalali (solar Hijra)</string>
+    <string name="calendar_short_hijri">Hijri (månkalender)</string>
+    <string name="calendar_short_gregorian">Gregoriansk</string>
+    <string name="calendar_active_fmt">Kalender: %1$s</string>
+    <string name="date_full_fmt">%1$s %2$s %3$s</string>
+    <string name="date_year">År</string>
+    <string name="date_month">Månad</string>
+    <string name="date_day">Dag</string>
+    <string name="expense_date_hint">Datum</string>
+    <string name="dialog_date_picker_title">Välj datum</string>
+    <string-array name="months_jalali">
+        <item>Farvardin</item>
+        <item>Ordibehesht</item>
+        <item>Khordad</item>
+        <item>Tir</item>
+        <item>Mordad</item>
+        <item>Shahrivar</item>
+        <item>Mehr</item>
+        <item>Aban</item>
+        <item>Azar</item>
+        <item>Dey</item>
+        <item>Bahman</item>
+        <item>Esfand</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Akhira</item>
+        <item>Rajab</item>
+        <item>Sha\'ban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qi\'dah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>januari</item>
+        <item>februari</item>
+        <item>mars</item>
+        <item>april</item>
+        <item>maj</item>
+        <item>juni</item>
+        <item>juli</item>
+        <item>augusti</item>
+        <item>september</item>
+        <item>oktober</item>
+        <item>november</item>
+        <item>december</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">Andelsvikt för varje barn</string>
+    <string name="child_weight_short_hint">Vikt</string>
+    <string name="child_ordinal_1">1:a barnet</string>
+    <string name="child_ordinal_2">2:a barnet</string>
+    <string name="child_ordinal_3">3:e barnet</string>
+    <string name="child_ordinal_4">4:e barnet</string>
+    <string name="child_ordinal_5">5:e barnet</string>
+    <string name="child_ordinal_n_fmt">Barn %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">Dela avräkning</string>
+    <string name="share_choice_hint">Välj vad du vill dela från fliken Avräkning</string>
+    <string name="share_option_text">Textrapport</string>
+    <string name="share_option_text_desc">Hela reserapporten som oformaterad text</string>
+    <string name="share_option_image">Bild (skärmdump)</string>
+    <string name="share_option_image_desc">Bild av avräkningssammanfattningen och överföringarna</string>
+    <string name="share_image_chooser_title">Dela avräkningsbild</string>
+    <string name="share_image_subject">Avräkning — trip treasurer</string>
+    <string name="share_image_error">Kunde inte skapa avräkningsbilden.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">Valuta: %1$s</string>
+    <string name="currency_count_fmt">%1$s valutor</string>
+    <string name="trip_currencies_hint">Valutor (kommaseparerade)</string>
+    <string name="trip_currencies_helper">Separera med kommatecken — till exempel: USD, EUR, CHF</string>
+    <string name="expense_currency_hint">Valuta</string>
+    <string name="expense_amount_hint_fmt">Belopp (%1$s)</string>
+    <string name="error_currency_required">Välj valutan i listan.</string>
+    <string name="mode_per_currency">Per valuta</string>
+    <string name="mode_unified">Enhetligt i basvaluta</string>
+    <string name="base_currency_hint">Basvaluta</string>
+    <string name="unified_rates_hint">Växelkurs för varje valuta i basvalutan (1 enhet = hur många basenheter)</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">Kurser: %1$s</string>
+    <string name="unified_total_fmt">Totalt i %1$s: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">Totalt: %1$s</string>
+    <string name="unified_section_title_fmt">Enhetlig avräkning — bas: %1$s</string>
+    <string name="calc_table_button">Kalkyltabell</string>
+    <string name="calc_table_title">Kalkyltabell</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense">Nr / Utgift</string>
+    <string name="calc_col_impact_expense">Nr / Utgift — effekt</string>
+    <string name="calc_cell_payer_amount_fmt">Betald av %1$s • %2$s</string>
+    <string name="calc_row_total_paid">Totalt betalat</string>
+    <string name="calc_row_fair_share">Rättvis andel</string>
+    <string name="calc_row_net_balance">Nettosaldo</string>
+    <string name="calc_no_expenses">Inga utgifter i denna valuta.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — betald av %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">Signerad effekt per utgift (betalt − andel)</string>
+    <string name="calc_export_button">Exportera / Dela</string>
+    <string name="calc_export_title">Exportera kalkyltabell</string>
+    <string name="calc_export_hint">Välj ett eller flera format</string>
+    <string name="calc_export_image">Bild (PNG)</string>
+    <string name="calc_export_image_desc">Bild av kalkyltabellen</string>
+    <string name="calc_export_excel">Excel-fil (.xlsx)</string>
+    <string name="calc_export_excel_desc">Ett kalkylblad per valuta, numeriska celler</string>
+    <string name="calc_export_confirm">Dela</string>
+    <string name="calc_export_select_one">Välj minst ett format.</string>
+    <string name="calc_export_error">Kunde inte skapa filerna för kalkyltabellen.</string>
+    <string name="calc_export_chooser_title">Dela kalkyltabell</string>
+    <string name="calc_export_subject">Kalkyltabell — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— Saldon (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— Slutavräkning (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— Saldon (enhetligt i %1$s) —</string>
+    <string name="report_unified_settlements_header_fmt">— Slutavräkning (enhetligt i %1$s) —</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">Kassör</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">Denna familj är resans kassör</string>
+    <string name="family_treasurer_selected_hint">Resans startkassa lämnas till denna familj. Anteckna hur mycket varje annan familj gav i början på deras kort — vem som helst kan fortfarande betala utgifter.</string>
+    <string name="contribution_no_treasurer_hint">Ingen kassör vald än. Slå först på ”Denna familj är resans kassör” för en familj, sedan kan du registrera varje familjs startkassa.</string>
+    <string name="contribution_section_title_fmt">Startkassa lämnad till %1$s (kassör)</string>
+    <string name="contribution_section_hint">Hur mycket denna familj gav till kassören i början av resan. Lämna tomt eller 0 om inget gavs.</string>
+    <string name="contribution_amount_hint_fmt">Startkassa (%1$s)</string>
+    <string name="error_contribution_amount">Ange noll eller ett positivt tal.</string>
+    <string name="contribution_dialog_title_fmt">Startkassa — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">Hur mycket %1$s gav till kassören (%2$s) i början av resan. Lämna tomt eller 0 om inget gavs.</string>
+    <string name="clear_all">Rensa allt</string>
+    <string name="contribution_summary_fmt">Startkassa: %1$s</string>
+    <string name="contribution_none">ej angivet</string>
+    <string name="delete_treasurer_warning">Denna familj är resans kassör. Att ta bort den tar också bort kassörsrollen och rensar alla registrerade startkassebidrag.</string>
+    <string name="edit_contribution_desc">Redigera startkassa</string>
+    <string name="settlement_fund_row_fmt">Startkassa lämnad: %1$s • Effektivt betalat: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">Kassa mottagen: %1$s • Effektivt betalat: %2$s</string>
+    <string name="settlement_pool_title_fmt">Kassör: %1$s</string>
+    <string name="settlement_pool_received_fmt">Kassa mottagen från familjerna: %1$s</string>
+    <string name="settlement_pool_edit_hint">Tryck på en familjs startkassa för att lägga till eller redigera den</string>
+    <string name="export_pool_summary_fmt">Kassör: %1$s • Kassa mottagen från familjerna: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">Kassör: %1$s • Kassa mottagen från familjerna: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (%2$s andelar): betalat %3$s | kassa %4$s | andel %5$s | borgenär %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (%2$s andelar): betalat %3$s | kassa %4$s | andel %5$s | gäldenär %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (%2$s andelar): betalat %3$s | kassa %4$s | andel %5$s | kvittat</string>
+    <string name="calc_row_initial_fund">Startkassa</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">Rapport-PDF</string>
+    <string name="share_option_pdf_desc">Hela avräkningsrapporten som PDF-fil</string>
+    <string name="share_pdf_chooser_title">Dela rapport-PDF</string>
+    <string name="share_pdf_subject">Reserapport — trip treasurer</string>
+    <string name="share_pdf_error">Kunde inte skapa rapport-PDF:en.</string>
+    <string name="calc_export_pdf">Tabell-PDF</string>
+    <string name="calc_export_pdf_desc">Fullbreddstabell på en anpassad PDF-sida</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">Fullständig textrapport</string>
+    <string name="expense_exclude_members">Uteslut medlemmar</string>
+    <string name="expense_exclusions_fmt">Uteslutna: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s vuxna</string>
+    <string name="excl_child_fmt">−barn %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$sV</string>
+    <string name="excl_child_short_fmt">−B%1$s</string>
+    <string name="exclude_dialog_title_fmt">Uteslut medlemmar — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">Familjens andel: %1$s</string>
+    <string name="exclude_adults_label">Uteslutna vuxna</string>
+    <string name="exclude_children_label">Uteslutna barn</string>
+    <string name="exclude_child_option_fmt">%1$s (andel %2$s)</string>
+    <string name="exclude_preview_fmt">Effektiv andel: %1$s av %2$s</string>
+    <string name="exclude_all_members_note">Alla medlemmar är uteslutna — denna familj har ingen andel.</string>
+    <string name="exclude_clear">Rensa</string>
+    <string name="exclude_minus_desc">Minska</string>
+    <string name="exclude_plus_desc">Öka</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — betald av %3$s — uteslutna: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — uteslutna: %2$s</string>
+</resources>

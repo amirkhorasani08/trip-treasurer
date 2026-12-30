@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">我的旅行</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">家庭</string>
+    <string name="nav_expenses">支出</string>
+    <string name="nav_settlement">结算</string>
+
+    <!-- Common -->
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">删除</string>
+    <string name="ok">确定</string>
+    <string name="apply">应用</string>
+    <string name="close">关闭</string>
+    <string name="amount_toman_fmt">%1$s 图曼</string>
+    <string name="share_count_fmt">%1$s 份</string>
+    <string name="family_count_fmt">%1$s 个家庭</string>
+    <string name="people_count_fmt">%1$s 人</string>
+    <string name="share_units_fmt">%1$s 份</string>
+    <string name="child_weight_chip_fmt">儿童：%1$s</string>
+    <string name="list_separator">"，"</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">旅行</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">进行中</string>
+    <string name="trip_status_archived">已归档</string>
+    <string name="trip_status_selected">当前</string>
+    <string name="trips_title">旅行</string>
+    <string name="trips_desc">切换、创建、归档或删除旅行</string>
+    <string name="new_trip">新建旅行</string>
+    <string name="section_active_trips">进行中的旅行</string>
+    <string name="section_archived_trips">旅行历史</string>
+    <string name="no_active_trips">没有进行中的旅行。</string>
+    <string name="no_archived_trips">还没有已归档的旅行。</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s 笔支出</string>
+    <string name="trip_action_archive">结束并归档</string>
+    <string name="trip_action_reopen">重新打开</string>
+    <string name="trip_action_rename">重命名</string>
+    <string name="trip_action_delete">删除</string>
+    <string name="archive_trip_title">结束并归档这次旅行？</string>
+    <string name="archive_trip_msg">“%1$s”将移到旅行历史中。你之后仍然可以查看并重新打开它。</string>
+    <string name="archive_trip_confirm">结束并归档</string>
+    <string name="delete_trip_title">删除旅行</string>
+    <string name="delete_trip_msg">“%1$s”及其所有家庭和支出将被永久删除。</string>
+    <string name="trip_edit_add_title">新建旅行</string>
+    <string name="trip_edit_rename_title">重命名旅行</string>
+    <string name="trip_name_hint">旅行名称（例如：夏日旅行）</string>
+    <string name="trip_meta_hint">日期 / 备注（可选）</string>
+    <string name="trip_meta_helper">可选——例如：2026 年夏天、北方之旅</string>
+    <string name="error_trip_name_required">请输入旅行名称。</string>
+    <string name="trip_archived_banner">这次旅行已归档——重新打开后才能修改。</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">总份数</string>
+    <string name="global_weight_title">儿童权重</string>
+    <string name="global_weight_desc">适用于所有家庭。若要只改一个家庭，请编辑该家庭。</string>
+    <string name="global_all_full">所有成员都按全份计算（权重 1）</string>
+    <string name="child_weight_hint">每个儿童的权重（例如 0.5）</string>
+    <string name="weight_applied">已将儿童权重应用到所有家庭。</string>
+    <string name="families_section">本次旅行的家庭</string>
+    <string name="add_family">添加家庭</string>
+    <string name="import_from_contacts">从联系人导入</string>
+    <string name="empty_families_title">还没有家庭</string>
+    <string name="empty_families_desc">添加家庭名称以及成人和儿童人数，或导入联系人。</string>
+    <string name="family_detail_adults">%1$s 名成人</string>
+    <string name="family_detail_children">%1$s 名儿童（%2$s）</string>
+    <string name="family_detail_total">%1$s = %2$s 份</string>
+    <string name="family_detail_empty">没有成员 = 0 份</string>
+    <string name="dialog_add_family_title">添加家庭</string>
+    <string name="dialog_edit_family_title">编辑家庭</string>
+    <string name="family_name_hint">家庭名称（例如：雷扎伊）</string>
+    <string name="adults_hint">成人</string>
+    <string name="children_hint">儿童</string>
+    <string name="family_all_full">这个家庭的所有成员都按全份计算</string>
+    <string name="family_child_weight_hint">每个儿童的权重（例如 0.5）</string>
+    <string name="family_phone_hint">电话号码（可选）</string>
+    <string name="pick_contact">从联系人选择</string>
+    <string name="contact_load_error">无法读取所选联系人。</string>
+    <string name="no_contacts_app">此设备上没有找到联系人应用。</string>
+    <string name="error_name_required">请输入家庭名称。</string>
+    <string name="error_people_count">请输入 0 到 99 之间的整数。</string>
+    <string name="error_at_least_one_person">请至少添加一个人（成人或儿童）。</string>
+    <string name="error_weight_range">权重必须大于 0 且不超过 1（例如 0.5）。</string>
+    <string name="delete_family_title">删除家庭</string>
+    <string name="delete_family_msg">删除“%1$s”？</string>
+    <string name="cannot_delete_title">无法删除</string>
+    <string name="cannot_delete_payer_msg">这个家庭支付了 %1$s 笔支出。请先编辑或删除这些支出。</string>
+    <string name="cannot_delete_participant_msg">这个家庭被明确包含在一笔或多笔支出中。请先编辑这些支出。</string>
+    <string name="family_call_desc">呼叫</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">旅行总花费</string>
+    <string name="expense_count_fmt">已记录 %1$s 笔支出</string>
+    <string name="expenses_section">旅行支出</string>
+    <string name="add_expense">添加支出</string>
+    <string name="empty_expenses_title">还没有支出</string>
+    <string name="empty_expenses_desc">添加每笔购物，包括金额、付款人和参与者。</string>
+    <string name="dialog_add_expense_title">添加支出</string>
+    <string name="dialog_edit_expense_title">编辑支出</string>
+    <string name="expense_title_hint">买了什么（例如：面包和早餐）</string>
+    <string name="expense_amount_hint">金额（图曼）</string>
+    <string name="expense_payer_hint">付款人</string>
+    <string name="expense_all_participants">所有家庭共同分摊这笔支出</string>
+    <string name="expense_participants_label">分摊这笔支出的家庭：</string>
+    <string name="expense_participants_error">请至少选择一个家庭。</string>
+    <string name="expense_note_hint">备注（可选）</string>
+    <string name="error_title_required">请输入买了什么。</string>
+    <string name="error_amount_required">请输入金额。</string>
+    <string name="error_amount_positive">金额必须大于零。</string>
+    <string name="error_payer_required">请从列表中选择付款人。</string>
+    <string name="no_families_title">请先添加家庭</string>
+    <string name="no_families_msg">要记录支出，请先在“家庭”标签页中至少添加一个家庭。</string>
+    <string name="expense_payer_fmt">付款人：%1$s</string>
+    <string name="expense_split_all">全部</string>
+    <string name="expense_split_count">%1$s 个家庭</string>
+    <string name="expense_split_one">一个家庭</string>
+    <string name="expense_participants_fmt">分摊者：%1$s</string>
+    <string name="expense_note_fmt">备注：%1$s</string>
+    <string name="delete_expense_title">删除支出</string>
+    <string name="delete_expense_msg">删除“%1$s”（%2$s）？</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">家庭余额</string>
+    <string name="settlement_transfers_section">最终结算</string>
+    <string name="settlement_transfers_hint">付款人 → 金额 → 收款人</string>
+    <string name="settlement_creditor_fmt">收款人：%1$s</string>
+    <string name="settlement_debtor_fmt">付款人：%1$s</string>
+    <string name="settlement_settled">已结清</string>
+    <string name="settlement_paid">已付</string>
+    <string name="settlement_fair_share">应摊份额</string>
+    <string name="settlement_balance">余额</string>
+    <string name="settlement_per_adult_child_fmt">每位成人：%1$s • 每位儿童：%2$s</string>
+    <string name="settlement_per_person_fmt">每人：%1$s</string>
+    <string name="settlement_per_child_fmt">每位儿童：%1$s</string>
+    <string name="settlement_all_settled">所有账目都已结清，没有人欠款。</string>
+    <string name="settlement_empty_title">还没有可结算的内容</string>
+    <string name="settlement_empty_desc">请先添加家庭和支出，然后结算会显示在这里。</string>
+    <string name="settlement_chip_shares_fmt">份数：%1$s</string>
+    <string name="settlement_chip_unit_fmt">每整份：%1$s</string>
+    <string name="share_report">份额报告</string>
+    <string name="share_chooser_title">份额报告</string>
+    <string name="share_subject">旅行报告 — trip treasurer</string>
+    <string name="share_no_app">没有找到可以分享报告的应用。</string>
+    <string name="transfer_sms_fmt">你好，你在旅行“%1$s”中的份额是 %2$s。请支付 %3$s。</string>
+    <string name="no_sms_app">没有找到短信或消息应用。</string>
+    <string name="transfer_sms_desc">发送短信</string>
+
+    <!-- Settings -->
+    <string name="settings_title">设置</string>
+    <string name="settings_theme_desc">选择应用的强调色</string>
+    <string name="section_language">语言</string>
+    <string name="section_language_desc">跟随系统会使用手机的语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_sv">Svenska</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="color_teal">青色</string>
+    <string name="color_ocean">海洋蓝</string>
+    <string name="color_violet">紫色</string>
+    <string name="color_coral">珊瑚</string>
+    <string name="color_rose">玫瑰</string>
+    <string name="color_slate">石板灰</string>
+    <string name="section_data">数据</string>
+    <string name="section_data_desc">删除所有旅行及其历史记录，重新开始。</string>
+    <string name="reset_all_button">删除所有旅行和数据</string>
+    <string name="reset_all_confirm_title">删除所有数据？</string>
+    <string name="reset_all_confirm_msg">所有旅行、家庭、支出和历史记录将被永久删除，并创建一个新的空白旅行。</string>
+    <string name="reset_all_done">已删除所有数据。</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — 旅行报告</string>
+    <string name="report_trip_fmt">旅行：%1$s</string>
+    <string name="report_date_fmt">日期：%1$s</string>
+    <string name="report_families_header">— 家庭 —</string>
+    <string name="report_expenses_header">— 支出 —</string>
+    <string name="report_balances_header">— 余额 —</string>
+    <string name="report_settlements_header">— 最终结算 —</string>
+    <string name="report_family_line">• %1$s：%2$s</string>
+    <string name="report_expense_line">• %1$s：%2$s — 付款人 %3$s</string>
+    <string name="report_expenses_summary">数量：%1$s • 总计：%2$s</string>
+    <string name="report_balance_line_creditor">• %1$s（%2$s 份）：已付 %3$s | 应摊 %4$s | 应收 %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s（%2$s 份）：已付 %3$s | 应摊 %4$s | 应付 %5$s</string>
+    <string name="report_balance_line_settled">• %1$s（%2$s 份）：已付 %3$s | 应摊 %4$s | 已结清</string>
+    <string name="report_settlement_line">• %1$s 向 %3$s 支付 %2$s</string>
+    <string name="report_all_settled">所有账目都已结清。</string>
+    <string name="report_footer">由 trip treasurer 制作</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">日历类型</string>
+    <string name="section_calendar_desc">用于显示和选择支出日期的日历</string>
+    <string name="calendar_auto">自动（跟随语言）</string>
+    <string name="calendar_jalali">太阳历（伊朗历）</string>
+    <string name="calendar_hijri">伊斯兰阴历</string>
+    <string name="calendar_gregorian">公历</string>
+    <string name="calendar_short_jalali">伊朗历（太阳历）</string>
+    <string name="calendar_short_hijri">伊斯兰历（阴历）</string>
+    <string name="calendar_short_gregorian">公历</string>
+    <string name="calendar_active_fmt">日历：%1$s</string>
+    <string name="date_full_fmt">%3$s年%2$s%1$s日</string>
+    <string name="date_year">年</string>
+    <string name="date_month">月</string>
+    <string name="date_day">日</string>
+    <string name="expense_date_hint">日期</string>
+    <string name="dialog_date_picker_title">选择日期</string>
+    <string-array name="months_jalali">
+        <item>法尔瓦丁</item>
+        <item>奥尔迪贝赫什特</item>
+        <item>霍尔达德</item>
+        <item>蒂尔</item>
+        <item>莫尔达德</item>
+        <item>沙赫里瓦尔</item>
+        <item>梅赫尔</item>
+        <item>阿班</item>
+        <item>阿扎尔</item>
+        <item>戴伊</item>
+        <item>巴赫曼</item>
+        <item>埃斯凡德</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>穆哈兰姆月</item>
+        <item>萨法尔月</item>
+        <item>赖比尔·安外鲁月</item>
+        <item>赖比尔·阿赫鲁月</item>
+        <item>主马达·乌拉月</item>
+        <item>主马达·阿赫鲁月</item>
+        <item>赖哲卜月</item>
+        <item>舍尔邦月</item>
+        <item>赖买丹月</item>
+        <item>闪瓦鲁月</item>
+        <item>都尔喀尔德月</item>
+        <item>都尔黑哲月</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>一月</item>
+        <item>二月</item>
+        <item>三月</item>
+        <item>四月</item>
+        <item>五月</item>
+        <item>六月</item>
+        <item>七月</item>
+        <item>八月</item>
+        <item>九月</item>
+        <item>十月</item>
+        <item>十一月</item>
+        <item>十二月</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">每个儿童的份额权重</string>
+    <string name="child_weight_short_hint">权重</string>
+    <string name="child_ordinal_1">第 1 个孩子</string>
+    <string name="child_ordinal_2">第 2 个孩子</string>
+    <string name="child_ordinal_3">第 3 个孩子</string>
+    <string name="child_ordinal_4">第 4 个孩子</string>
+    <string name="child_ordinal_5">第 5 个孩子</string>
+    <string name="child_ordinal_n_fmt">孩子 %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">分享结算</string>
+    <string name="share_choice_hint">选择要在结算标签页分享的内容</string>
+    <string name="share_option_text">文字报告</string>
+    <string name="share_option_text_desc">完整旅行报告（纯文本）</string>
+    <string name="share_option_image">图片（截图）</string>
+    <string name="share_option_image_desc">结算摘要和转账的图片</string>
+    <string name="share_image_chooser_title">分享结算图片</string>
+    <string name="share_image_subject">结算 — trip treasurer</string>
+    <string name="share_image_error">无法生成结算图片。</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">货币：%1$s</string>
+    <string name="currency_count_fmt">%1$s 种货币</string>
+    <string name="trip_currencies_hint">货币（用逗号分隔）</string>
+    <string name="trip_currencies_helper">用逗号分隔——例如：USD, EUR, CHF</string>
+    <string name="expense_currency_hint">货币</string>
+    <string name="expense_amount_hint_fmt">金额（%1$s）</string>
+    <string name="error_currency_required">请从列表中选择货币。</string>
+    <string name="mode_per_currency">按货币</string>
+    <string name="mode_unified">统一折算为基准货币</string>
+    <string name="base_currency_hint">基准货币</string>
+    <string name="unified_rates_hint">各货币兑基准货币的汇率（1 单位 = 多少基准单位）</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">汇率：%1$s</string>
+    <string name="unified_total_fmt">%1$s 总计：%2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">总计：%1$s</string>
+    <string name="unified_section_title_fmt">统一结算——基准货币：%1$s</string>
+    <string name="calc_table_button">计算表</string>
+    <string name="calc_table_title">计算表</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / 支出</string>
+    <string name="calc_col_impact_expense"># / 支出 — 影响</string>
+    <string name="calc_cell_payer_amount_fmt">付款人 %1$s • %2$s</string>
+    <string name="calc_row_total_paid">已付合计</string>
+    <string name="calc_row_fair_share">应摊份额</string>
+    <string name="calc_row_net_balance">净余额</string>
+    <string name="calc_no_expenses">该货币下没有支出。</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — 付款人 %3$s（%4$s）</string>
+    <string name="calc_excel_impact_section">每笔支出的带符号影响（已付 − 应摊）</string>
+    <string name="calc_export_button">导出 / 分享</string>
+    <string name="calc_export_title">导出计算表</string>
+    <string name="calc_export_hint">选择一个或多个格式</string>
+    <string name="calc_export_image">图片（PNG）</string>
+    <string name="calc_export_image_desc">计算表图片</string>
+    <string name="calc_export_excel">Excel 文件（.xlsx）</string>
+    <string name="calc_export_excel_desc">每个货币一个工作表，数字单元格</string>
+    <string name="calc_export_confirm">分享</string>
+    <string name="calc_export_select_one">请至少选择一种格式。</string>
+    <string name="calc_export_error">无法生成计算表文件。</string>
+    <string name="calc_export_chooser_title">分享计算表</string>
+    <string name="calc_export_subject">计算表 — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s：%2$s</string>
+    <string name="report_currency_balances_header_fmt">— 余额（%1$s）—</string>
+    <string name="report_currency_settlements_header_fmt">— 最终结算（%1$s）—</string>
+    <string name="report_unified_balances_header_fmt">— 余额（统一折算为 %1$s）—</string>
+    <string name="report_unified_settlements_header_fmt">— 最终结算（统一折算为 %1$s）—</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">出纳</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">这个家庭是旅行的出纳</string>
+    <string name="family_treasurer_selected_hint">旅行启动资金交给这个家庭保管。请在其余每个家庭的卡片上记录开始时交了多少——任何人都仍然可以支付支出。</string>
+    <string name="contribution_no_treasurer_hint">还没有选择出纳。请先为一个家庭打开“这个家庭是旅行的出纳”，然后就可以记录每个家庭的启动资金。</string>
+    <string name="contribution_section_title_fmt">交给 %1$s（出纳）的启动资金</string>
+    <string name="contribution_section_hint">这个家庭在旅行开始时交给出纳多少钱。没交就留空或填 0。</string>
+    <string name="contribution_amount_hint_fmt">启动资金（%1$s）</string>
+    <string name="error_contribution_amount">请输入零或正数。</string>
+    <string name="contribution_dialog_title_fmt">启动资金 — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">%1$s 在旅行开始时交给出纳（%2$s）多少钱。没交就留空或填 0。</string>
+    <string name="clear_all">全部清除</string>
+    <string name="contribution_summary_fmt">启动资金：%1$s</string>
+    <string name="contribution_none">未设置</string>
+    <string name="delete_treasurer_warning">这个家庭是旅行的出纳。删除它也会移除出纳角色并清除所有已记录的启动资金。</string>
+    <string name="edit_contribution_desc">编辑启动资金</string>
+    <string name="settlement_fund_row_fmt">已交启动资金：%1$s • 实际已付：%2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">收到资金：%1$s • 实际已付：%2$s</string>
+    <string name="settlement_pool_title_fmt">出纳：%1$s</string>
+    <string name="settlement_pool_received_fmt">从各家庭收到的资金：%1$s</string>
+    <string name="settlement_pool_edit_hint">点击家庭的启动资金即可添加或编辑</string>
+    <string name="export_pool_summary_fmt">出纳：%1$s • 从各家庭收到的资金：%2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]：%3$s</string>
+    <string name="report_pool_line_fmt">出纳：%1$s • 从各家庭收到的资金：%2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s（%2$s 份）：已付 %3$s | 资金 %4$s | 应摊 %5$s | 应收 %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s（%2$s 份）：已付 %3$s | 资金 %4$s | 应摊 %5$s | 应付 %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s（%2$s 份）：已付 %3$s | 资金 %4$s | 应摊 %5$s | 已结清</string>
+    <string name="calc_row_initial_fund">启动资金</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">报告 PDF</string>
+    <string name="share_option_pdf_desc">完整结算报告（PDF 文件）</string>
+    <string name="share_pdf_chooser_title">分享报告 PDF</string>
+    <string name="share_pdf_subject">旅行报告 — trip treasurer</string>
+    <string name="share_pdf_error">无法生成报告 PDF。</string>
+    <string name="calc_export_pdf">表格 PDF</string>
+    <string name="calc_export_pdf_desc">在自定义 PDF 页面上显示全宽表格</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">完整文字报告</string>
+    <string name="expense_exclude_members">排除成员</string>
+    <string name="expense_exclusions_fmt">已排除：%1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s（%2$s）</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s 名成人</string>
+    <string name="excl_child_fmt">−儿童 %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$s成</string>
+    <string name="excl_child_short_fmt">−儿%1$s</string>
+    <string name="exclude_dialog_title_fmt">排除成员 — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">家庭份额：%1$s</string>
+    <string name="exclude_adults_label">已排除的成人</string>
+    <string name="exclude_children_label">已排除的儿童</string>
+    <string name="exclude_child_option_fmt">%1$s（份额 %2$s）</string>
+    <string name="exclude_preview_fmt">实际份额：%1$s / %2$s</string>
+    <string name="exclude_all_members_note">所有成员都已排除——这个家庭没有份额。</string>
+    <string name="exclude_clear">清除</string>
+    <string name="exclude_minus_desc">减少</string>
+    <string name="exclude_plus_desc">增加</string>
+    <string name="report_expense_line_excluded">• %1$s：%2$s — 付款人 %3$s — 已排除：%4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — 已排除：%2$s</string>
+</resources>

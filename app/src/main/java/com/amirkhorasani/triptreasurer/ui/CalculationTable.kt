@@ -39,9 +39,9 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToLong
 
-private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.3-calculations.xlsx"
+private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.4-calculations.xlsx"
 private const val CALC_IMAGE_FILE_NAME = "calculation_table.png"
-private const val CALC_PDF_FILE_NAME = "TripTreasurer-v1.2.3-calculation-table.pdf"
+private const val CALC_PDF_FILE_NAME = "TripTreasurer-v1.2.4-calculation-table.pdf"
 
 /** Width of the first (# / expense) column and of each family column, in dp. */
 private const val TABLE_FIRST_COL_DP = 176f

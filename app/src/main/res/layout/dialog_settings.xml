@@ -297,37 +297,20 @@
             android:layout_height="wrap_content"
             android:text="@string/section_language_desc" />
 
-        <RadioGroup
-            android:id="@+id/radioGroupLang"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilLanguage"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:orientation="vertical">
+            android:layout_marginTop="8dp"
+            android:hint="@string/section_language">
 
-            <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioLangSystem"
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/etLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/lang_system" />
-
-            <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioLangFa"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/lang_fa" />
-
-            <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioLangEn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/lang_en" />
-
-            <com.google.android.material.radiobutton.MaterialRadioButton
-                android:id="@+id/radioLangAr"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/lang_ar" />
-        </RadioGroup>
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
             style="@style/TextSection"

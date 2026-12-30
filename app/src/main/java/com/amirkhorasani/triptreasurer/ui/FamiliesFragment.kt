@@ -32,6 +32,7 @@ import com.amirkhorasani.triptreasurer.databinding.ItemFamilyBinding
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
+import com.amirkhorasani.triptreasurer.util.ThousandsTextWatcher
 import com.amirkhorasani.triptreasurer.util.Ui
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
@@ -606,6 +607,8 @@ internal fun addContributionFields(
     for (c in currencies) {
         val row = ItemContributionFieldBinding.inflate(LayoutInflater.from(ctx), container, false)
         row.tilContribution.hint = ctx.getString(R.string.contribution_amount_hint_fmt, c)
+        // Live 3-digit thousand grouping while typing (decimals such as 1234.56 preserved).
+        row.etContribution.addTextChangedListener(ThousandsTextWatcher(row.etContribution, allowDecimals = true))
         val v = initial[c] ?: 0.0
         if (v.isFinite() && v > 0.0) row.etContribution.setText(formatContributionInput(ctx, v))
         container.addView(row.root)

@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">내 여행</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">가족</string>
+    <string name="nav_expenses">지출</string>
+    <string name="nav_settlement">정산</string>
+
+    <!-- Common -->
+    <string name="save">저장</string>
+    <string name="cancel">취소</string>
+    <string name="delete">삭제</string>
+    <string name="ok">확인</string>
+    <string name="apply">적용</string>
+    <string name="close">닫기</string>
+    <string name="amount_toman_fmt">%1$s 토만</string>
+    <string name="share_count_fmt">%1$s 지분</string>
+    <string name="family_count_fmt">%1$s 가족</string>
+    <string name="people_count_fmt">%1$s 명</string>
+    <string name="share_units_fmt">%1$s 지분</string>
+    <string name="child_weight_chip_fmt">어린이: %1$s</string>
+    <string name="list_separator">", "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">여행</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">진행 중</string>
+    <string name="trip_status_archived">보관됨</string>
+    <string name="trip_status_selected">보는 중</string>
+    <string name="trips_title">여행</string>
+    <string name="trips_desc">여행을 전환, 생성, 보관 또는 삭제합니다</string>
+    <string name="new_trip">새 여행</string>
+    <string name="section_active_trips">진행 중인 여행</string>
+    <string name="section_archived_trips">여행 기록</string>
+    <string name="no_active_trips">진행 중인 여행이 없습니다.</string>
+    <string name="no_archived_trips">아직 보관된 여행이 없습니다.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">지출 %1$s건</string>
+    <string name="trip_action_archive">마치고 보관</string>
+    <string name="trip_action_reopen">다시 열기</string>
+    <string name="trip_action_rename">이름 변경</string>
+    <string name="trip_action_delete">삭제</string>
+    <string name="archive_trip_title">여행을 마치고 보관할까요?</string>
+    <string name="archive_trip_msg">“%1$s”이(가) 여행 기록으로 이동됩니다. 나중에 다시 보고 다시 열 수도 있습니다.</string>
+    <string name="archive_trip_confirm">마치고 보관</string>
+    <string name="delete_trip_title">여행 삭제</string>
+    <string name="delete_trip_msg">“%1$s”과(와) 모든 가족 및 지출이 영구적으로 삭제됩니다.</string>
+    <string name="trip_edit_add_title">새 여행</string>
+    <string name="trip_edit_rename_title">여행 이름 변경</string>
+    <string name="trip_name_hint">여행 이름 (예: 여름 여행)</string>
+    <string name="trip_meta_hint">날짜 / 메모 (선택)</string>
+    <string name="trip_meta_helper">선택 사항 — 예: 2026년 여름, 북쪽 여행</string>
+    <string name="error_trip_name_required">여행 이름을 입력하세요.</string>
+    <string name="trip_archived_banner">이 여행은 보관되었습니다 — 변경하려면 다시 여세요.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">총 지분 단위</string>
+    <string name="global_weight_title">어린이 가중치</string>
+    <string name="global_weight_desc">모든 가족에 적용됩니다. 한 가족만 바꾸려면 그 가족을 편집하세요.</string>
+    <string name="global_all_full">모든 구성원을 전원으로 계산 (가중치 1)</string>
+    <string name="child_weight_hint">어린이 1인당 가중치 (예: 0.5)</string>
+    <string name="weight_applied">어린이 가중치가 모든 가족에 적용되었습니다.</string>
+    <string name="families_section">이 여행의 가족</string>
+    <string name="add_family">가족 추가</string>
+    <string name="import_from_contacts">연락처에서 가져오기</string>
+    <string name="empty_families_title">아직 가족이 없습니다</string>
+    <string name="empty_families_desc">어른과 어린이 수가 포함된 가족 이름을 추가하거나 연락처를 가져오세요.</string>
+    <string name="family_detail_adults">어른 %1$s명</string>
+    <string name="family_detail_children">어린이 %1$s명 (%2$s)</string>
+    <string name="family_detail_total">%1$s = 지분 %2$s</string>
+    <string name="family_detail_empty">구성원 없음 = 지분 0</string>
+    <string name="dialog_add_family_title">가족 추가</string>
+    <string name="dialog_edit_family_title">가족 편집</string>
+    <string name="family_name_hint">가족 이름 (예: 레자이)</string>
+    <string name="adults_hint">어른</string>
+    <string name="children_hint">어린이</string>
+    <string name="family_all_full">이 가족의 모든 구성원을 전원으로 계산</string>
+    <string name="family_child_weight_hint">어린이 1인당 가중치 (예: 0.5)</string>
+    <string name="family_phone_hint">전화번호 (선택)</string>
+    <string name="pick_contact">연락처에서 선택</string>
+    <string name="contact_load_error">선택한 연락처를 읽을 수 없습니다.</string>
+    <string name="no_contacts_app">이 기기에 연락처 앱이 없습니다.</string>
+    <string name="error_name_required">가족 이름을 입력하세요.</string>
+    <string name="error_people_count">0에서 99 사이의 정수를 입력하세요.</string>
+    <string name="error_at_least_one_person">최소 한 명(어른 또는 어린이)을 추가하세요.</string>
+    <string name="error_weight_range">가중치는 0보다 크고 1 이하여야 합니다 (예: 0.5).</string>
+    <string name="delete_family_title">가족 삭제</string>
+    <string name="delete_family_msg">“%1$s”을(를) 삭제할까요?</string>
+    <string name="cannot_delete_title">삭제할 수 없음</string>
+    <string name="cannot_delete_payer_msg">이 가족이 지출 %1$s건을 결제했습니다. 먼저 그 지출을 편집하거나 삭제하세요.</string>
+    <string name="cannot_delete_participant_msg">이 가족이 하나 이상의 지출에 특정되어 포함되어 있습니다. 먼저 그 지출을 편집하세요.</string>
+    <string name="family_call_desc">전화하기</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">여행 총비용</string>
+    <string name="expense_count_fmt">지출 %1$s건 기록됨</string>
+    <string name="expenses_section">여행 지출</string>
+    <string name="add_expense">지출 추가</string>
+    <string name="empty_expenses_title">아직 지출이 없습니다</string>
+    <string name="empty_expenses_desc">각 구매의 금액, 결제자, 참여자를 추가하세요.</string>
+    <string name="dialog_add_expense_title">지출 추가</string>
+    <string name="dialog_edit_expense_title">지출 편집</string>
+    <string name="expense_title_hint">무엇을 샀는지 (예: 빵과 아침)</string>
+    <string name="expense_amount_hint">금액 (토만)</string>
+    <string name="expense_payer_hint">결제자</string>
+    <string name="expense_all_participants">모든 가족이 이 지출을 나눕니다</string>
+    <string name="expense_participants_label">이 지출을 나누는 가족:</string>
+    <string name="expense_participants_error">가족을 하나 이상 선택하세요.</string>
+    <string name="expense_note_hint">메모 (선택)</string>
+    <string name="error_title_required">무엇을 샀는지 입력하세요.</string>
+    <string name="error_amount_required">금액을 입력하세요.</string>
+    <string name="error_amount_positive">금액은 0보다 커야 합니다.</string>
+    <string name="error_payer_required">목록에서 결제자를 선택하세요.</string>
+    <string name="no_families_title">먼저 가족을 추가하세요</string>
+    <string name="no_families_msg">지출을 기록하려면 먼저 가족 탭에서 가족을 하나 이상 추가하세요.</string>
+    <string name="expense_payer_fmt">결제자: %1$s</string>
+    <string name="expense_split_all">전체</string>
+    <string name="expense_split_count">%1$s 가족</string>
+    <string name="expense_split_one">한 가족</string>
+    <string name="expense_participants_fmt">나누는 가족: %1$s</string>
+    <string name="expense_note_fmt">메모: %1$s</string>
+    <string name="delete_expense_title">지출 삭제</string>
+    <string name="delete_expense_msg">“%1$s” (%2$s)을(를) 삭제할까요?</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">가족 잔액</string>
+    <string name="settlement_transfers_section">최종 정산</string>
+    <string name="settlement_transfers_hint">채무자 → 금액 → 채권자</string>
+    <string name="settlement_creditor_fmt">채권자: %1$s</string>
+    <string name="settlement_debtor_fmt">채무자: %1$s</string>
+    <string name="settlement_settled">정산 완료</string>
+    <string name="settlement_paid">결제함</string>
+    <string name="settlement_fair_share">공정한 지분</string>
+    <string name="settlement_balance">잔액</string>
+    <string name="settlement_per_adult_child_fmt">어른 1인당: %1$s • 어린이 1인당: %2$s</string>
+    <string name="settlement_per_person_fmt">1인당: %1$s</string>
+    <string name="settlement_per_child_fmt">어린이 1인당: %1$s</string>
+    <string name="settlement_all_settled">모든 계정이 정산되었습니다. 빚진 사람이 없습니다.</string>
+    <string name="settlement_empty_title">아직 정산할 내용이 없습니다</string>
+    <string name="settlement_empty_desc">먼저 가족과 지출을 추가하면 여기에 정산이 표시됩니다.</string>
+    <string name="settlement_chip_shares_fmt">지분: %1$s</string>
+    <string name="settlement_chip_unit_fmt">전체 단위당: %1$s</string>
+    <string name="share_report">지분 보고서</string>
+    <string name="share_chooser_title">지분 보고서</string>
+    <string name="share_subject">여행 보고서 — trip treasurer</string>
+    <string name="share_no_app">보고서를 공유할 앱을 찾을 수 없습니다.</string>
+    <string name="transfer_sms_fmt">안녕하세요, “%1$s” 여행의 지분은 %2$s입니다. %3$s을(를) 결제해 주세요.</string>
+    <string name="no_sms_app">메시지 앱을 찾을 수 없습니다.</string>
+    <string name="transfer_sms_desc">문자 보내기</string>
+
+    <!-- Settings -->
+    <string name="settings_title">설정</string>
+    <string name="settings_theme_desc">앱 강조 색상 선택</string>
+    <string name="section_language">언어</string>
+    <string name="section_language_desc">시스템 기본값은 휴대전화 언어를 따릅니다</string>
+    <string name="lang_system">시스템 기본값</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_sv">Svenska</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="color_teal">청록</string>
+    <string name="color_ocean">오션</string>
+    <string name="color_violet">보라</string>
+    <string name="color_coral">코랄</string>
+    <string name="color_rose">로즈</string>
+    <string name="color_slate">슬레이트</string>
+    <string name="section_data">데이터</string>
+    <string name="section_data_desc">모든 여행과 기록을 삭제하고 새로 시작합니다.</string>
+    <string name="reset_all_button">모든 여행 및 데이터 삭제</string>
+    <string name="reset_all_confirm_title">모든 데이터를 삭제할까요?</string>
+    <string name="reset_all_confirm_msg">모든 여행, 가족, 지출 및 기록이 영구적으로 삭제되고 새로운 빈 여행이 만들어집니다.</string>
+    <string name="reset_all_done">모든 데이터가 삭제되었습니다.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — 여행 보고서</string>
+    <string name="report_trip_fmt">여행: %1$s</string>
+    <string name="report_date_fmt">날짜: %1$s</string>
+    <string name="report_families_header">— 가족 —</string>
+    <string name="report_expenses_header">— 지출 —</string>
+    <string name="report_balances_header">— 잔액 —</string>
+    <string name="report_settlements_header">— 최종 정산 —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — 결제자 %3$s</string>
+    <string name="report_expenses_summary">개수: %1$s • 합계: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (지분 %2$s): 결제 %3$s | 지분 %4$s | 채권자 %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (지분 %2$s): 결제 %3$s | 지분 %4$s | 채무자 %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (지분 %2$s): 결제 %3$s | 지분 %4$s | 정산 완료</string>
+    <string name="report_settlement_line">• %1$s이(가) %3$s에게 %2$s 지급</string>
+    <string name="report_all_settled">모든 계정이 정산되었습니다.</string>
+    <string name="report_footer">trip treasurer로 제작</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">달력 유형</string>
+    <string name="section_calendar_desc">지출 날짜를 표시하고 선택하는 데 사용하는 달력</string>
+    <string name="calendar_auto">자동 (언어 따름)</string>
+    <string name="calendar_jalali">태양 히즈라 (잘랄리)</string>
+    <string name="calendar_hijri">태음 히즈라 (이슬람력)</string>
+    <string name="calendar_gregorian">그레고리력</string>
+    <string name="calendar_short_jalali">잘랄리 (태양 히즈라)</string>
+    <string name="calendar_short_hijri">히즈리 (태음력)</string>
+    <string name="calendar_short_gregorian">그레고리력</string>
+    <string name="calendar_active_fmt">달력: %1$s</string>
+    <string name="date_full_fmt">%3$s년 %2$s %1$s일</string>
+    <string name="date_year">년</string>
+    <string name="date_month">월</string>
+    <string name="date_day">일</string>
+    <string name="expense_date_hint">날짜</string>
+    <string name="dialog_date_picker_title">날짜 선택</string>
+    <string-array name="months_jalali">
+        <item>파르바르딘</item>
+        <item>오르디베헤슈트</item>
+        <item>호르다드</item>
+        <item>티르</item>
+        <item>모르다드</item>
+        <item>샤흐리바르</item>
+        <item>메흐르</item>
+        <item>아반</item>
+        <item>아자르</item>
+        <item>데이</item>
+        <item>바흐만</item>
+        <item>에스판드</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>무하람</item>
+        <item>사파르</item>
+        <item>라비 알 아왈</item>
+        <item>라비 알 타니</item>
+        <item>주마다 알 울라</item>
+        <item>주마다 알 아히라</item>
+        <item>라잡</item>
+        <item>샤반</item>
+        <item>라마단</item>
+        <item>샤왈</item>
+        <item>둘 카다</item>
+        <item>둘 히자</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>1월</item>
+        <item>2월</item>
+        <item>3월</item>
+        <item>4월</item>
+        <item>5월</item>
+        <item>6월</item>
+        <item>7월</item>
+        <item>8월</item>
+        <item>9월</item>
+        <item>10월</item>
+        <item>11월</item>
+        <item>12월</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">어린이별 지분 가중치</string>
+    <string name="child_weight_short_hint">가중치</string>
+    <string name="child_ordinal_1">첫째 아이</string>
+    <string name="child_ordinal_2">둘째 아이</string>
+    <string name="child_ordinal_3">셋째 아이</string>
+    <string name="child_ordinal_4">넷째 아이</string>
+    <string name="child_ordinal_5">다섯째 아이</string>
+    <string name="child_ordinal_n_fmt">어린이 %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">정산 공유</string>
+    <string name="share_choice_hint">정산 탭에서 공유할 내용을 선택하세요</string>
+    <string name="share_option_text">텍스트 보고서</string>
+    <string name="share_option_text_desc">전체 여행 보고서 (일반 텍스트)</string>
+    <string name="share_option_image">이미지 (스크린샷)</string>
+    <string name="share_option_image_desc">정산 요약 및 이체 이미지</string>
+    <string name="share_image_chooser_title">정산 이미지 공유</string>
+    <string name="share_image_subject">정산 — trip treasurer</string>
+    <string name="share_image_error">정산 이미지를 만들 수 없습니다.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">통화: %1$s</string>
+    <string name="currency_count_fmt">%1$s개 통화</string>
+    <string name="trip_currencies_hint">통화 (쉼표로 구분)</string>
+    <string name="trip_currencies_helper">쉼표로 구분하세요 — 예: USD, EUR, CHF</string>
+    <string name="expense_currency_hint">통화</string>
+    <string name="expense_amount_hint_fmt">금액 (%1$s)</string>
+    <string name="error_currency_required">목록에서 통화를 선택하세요.</string>
+    <string name="mode_per_currency">통화별</string>
+    <string name="mode_unified">기준 통화로 통합</string>
+    <string name="base_currency_hint">기준 통화</string>
+    <string name="unified_rates_hint">각 통화의 기준 통화 대비 환율 (1 단위 = 기준 단위 몇 개)</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">환율: %1$s</string>
+    <string name="unified_total_fmt">%1$s 기준 합계: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">합계: %1$s</string>
+    <string name="unified_section_title_fmt">통합 정산 — 기준: %1$s</string>
+    <string name="calc_table_button">계산표</string>
+    <string name="calc_table_title">계산표</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / 지출</string>
+    <string name="calc_col_impact_expense"># / 지출 — 영향</string>
+    <string name="calc_cell_payer_amount_fmt">결제자 %1$s • %2$s</string>
+    <string name="calc_row_total_paid">총 결제액</string>
+    <string name="calc_row_fair_share">공정한 지분</string>
+    <string name="calc_row_net_balance">순잔액</string>
+    <string name="calc_no_expenses">이 통화의 지출이 없습니다.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — 결제자 %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">지출별 부호 있는 영향 (결제 − 지분)</string>
+    <string name="calc_export_button">내보내기 / 공유</string>
+    <string name="calc_export_title">계산표 내보내기</string>
+    <string name="calc_export_hint">하나 이상의 형식을 선택하세요</string>
+    <string name="calc_export_image">이미지 (PNG)</string>
+    <string name="calc_export_image_desc">계산표 이미지</string>
+    <string name="calc_export_excel">Excel 파일 (.xlsx)</string>
+    <string name="calc_export_excel_desc">통화별 워크시트 하나, 숫자 셀</string>
+    <string name="calc_export_confirm">공유</string>
+    <string name="calc_export_select_one">형식을 하나 이상 선택하세요.</string>
+    <string name="calc_export_error">계산표 파일을 만들 수 없습니다.</string>
+    <string name="calc_export_chooser_title">계산표 공유</string>
+    <string name="calc_export_subject">계산표 — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— 잔액 (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— 최종 정산 (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— 잔액 (%1$s 기준 통합) —</string>
+    <string name="report_unified_settlements_header_fmt">— 최종 정산 (%1$s 기준 통합) —</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">총무</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">이 가족이 여행의 총무입니다</string>
+    <string name="family_treasurer_selected_hint">여행 시작 자금이 이 가족에게 맡겨집니다. 다른 각 가족의 카드에 처음에 얼마를 냈는지 기록하세요 — 지출은 누구나 계속 결제할 수 있습니다.</string>
+    <string name="contribution_no_treasurer_hint">아직 총무를 선택하지 않았습니다. 먼저 한 가족에게 “이 가족이 여행의 총무입니다”를 켜면 각 가족의 시작 자금을 기록할 수 있습니다.</string>
+    <string name="contribution_section_title_fmt">%1$s(총무)에게 맡긴 시작 자금</string>
+    <string name="contribution_section_hint">이 가족이 여행 시작 시 총무에게 낸 금액. 내지 않았다면 비워 두거나 0을 입력하세요.</string>
+    <string name="contribution_amount_hint_fmt">시작 자금 (%1$s)</string>
+    <string name="error_contribution_amount">0 또는 양수를 입력하세요.</string>
+    <string name="contribution_dialog_title_fmt">시작 자금 — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">%1$s이(가) 여행 시작 시 총무(%2$s)에게 낸 금액. 내지 않았다면 비워 두거나 0을 입력하세요.</string>
+    <string name="clear_all">모두 지우기</string>
+    <string name="contribution_summary_fmt">시작 자금: %1$s</string>
+    <string name="contribution_none">미설정</string>
+    <string name="delete_treasurer_warning">이 가족은 여행의 총무입니다. 삭제하면 총무 역할도 제거되고 기록된 모든 시작 자금이 지워집니다.</string>
+    <string name="edit_contribution_desc">시작 자금 편집</string>
+    <string name="settlement_fund_row_fmt">낸 시작 자금: %1$s • 실제 결제: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">받은 자금: %1$s • 실제 결제: %2$s</string>
+    <string name="settlement_pool_title_fmt">총무: %1$s</string>
+    <string name="settlement_pool_received_fmt">가족에게서 받은 자금: %1$s</string>
+    <string name="settlement_pool_edit_hint">가족의 시작 자금을 눌러 추가하거나 편집하세요</string>
+    <string name="export_pool_summary_fmt">총무: %1$s • 가족에게서 받은 자금: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">총무: %1$s • 가족에게서 받은 자금: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (지분 %2$s): 결제 %3$s | 자금 %4$s | 지분 %5$s | 채권자 %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (지분 %2$s): 결제 %3$s | 자금 %4$s | 지분 %5$s | 채무자 %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (지분 %2$s): 결제 %3$s | 자금 %4$s | 지분 %5$s | 정산 완료</string>
+    <string name="calc_row_initial_fund">시작 자금</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">보고서 PDF</string>
+    <string name="share_option_pdf_desc">전체 정산 보고서 (PDF 파일)</string>
+    <string name="share_pdf_chooser_title">보고서 PDF 공유</string>
+    <string name="share_pdf_subject">여행 보고서 — trip treasurer</string>
+    <string name="share_pdf_error">보고서 PDF를 만들 수 없습니다.</string>
+    <string name="calc_export_pdf">표 PDF</string>
+    <string name="calc_export_pdf_desc">사용자 지정 PDF 페이지의 전체 너비 표</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">전체 텍스트 보고서</string>
+    <string name="expense_exclude_members">구성원 제외</string>
+    <string name="expense_exclusions_fmt">제외됨: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−어른 %1$s명</string>
+    <string name="excl_child_fmt">−어린이 %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$s어</string>
+    <string name="excl_child_short_fmt">−아%1$s</string>
+    <string name="exclude_dialog_title_fmt">구성원 제외 — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">가족 지분: %1$s</string>
+    <string name="exclude_adults_label">제외된 어른</string>
+    <string name="exclude_children_label">제외된 어린이</string>
+    <string name="exclude_child_option_fmt">%1$s (지분 %2$s)</string>
+    <string name="exclude_preview_fmt">실제 지분: %1$s / %2$s</string>
+    <string name="exclude_all_members_note">모든 구성원이 제외되었습니다 — 이 가족은 지분이 없습니다.</string>
+    <string name="exclude_clear">지우기</string>
+    <string name="exclude_minus_desc">줄이기</string>
+    <string name="exclude_plus_desc">늘리기</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — 결제자 %3$s — 제외됨: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — 제외됨: %2$s</string>
+</resources>

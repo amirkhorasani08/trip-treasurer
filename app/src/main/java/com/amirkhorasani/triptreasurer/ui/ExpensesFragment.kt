@@ -35,6 +35,7 @@ import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
 import com.amirkhorasani.triptreasurer.util.ThemeManager
+import com.amirkhorasani.triptreasurer.util.ThousandsTextWatcher
 import com.amirkhorasani.triptreasurer.util.Ui
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -258,10 +259,12 @@ class ExpensesFragment : Fragment() {
             db.etExpenseCurrencyReadonly.setText(ctx.getString(R.string.currency_readonly_fmt, selectedCurrency))
         }
         db.tilExpenseAmount.hint = ctx.getString(R.string.expense_amount_hint_fmt, selectedCurrency)
+        // Live 3-digit thousand grouping while typing (amounts are whole currency units).
+        db.etExpenseAmount.addTextChangedListener(ThousandsTextWatcher(db.etExpenseAmount, allowDecimals = false))
 
         if (existing != null) {
             db.etExpenseTitle.setText(existing.title)
-            db.etExpenseAmount.setText(Fmt.digits(ctx, existing.amount.toString()))
+            db.etExpenseAmount.setText(Num.grouped(existing.amount))
             db.etExpenseNote.setText(existing.note)
         }
 

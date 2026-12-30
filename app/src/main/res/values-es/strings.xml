@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">Mi viaje</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">Familias</string>
+    <string name="nav_expenses">Gastos</string>
+    <string name="nav_settlement">Liquidación</string>
+
+    <!-- Common -->
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+    <string name="ok">Aceptar</string>
+    <string name="apply">Aplicar</string>
+    <string name="close">Cerrar</string>
+    <string name="amount_toman_fmt">%1$s tomans</string>
+    <string name="share_count_fmt">%1$s partes</string>
+    <string name="family_count_fmt">%1$s familias</string>
+    <string name="people_count_fmt">%1$s personas</string>
+    <string name="share_units_fmt">%1$s partes</string>
+    <string name="child_weight_chip_fmt">Niño: %1$s</string>
+    <string name="list_separator">", "</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">Viajes</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">Activo</string>
+    <string name="trip_status_archived">Archivado</string>
+    <string name="trip_status_selected">En vista</string>
+    <string name="trips_title">Viajes</string>
+    <string name="trips_desc">Cambia, crea, archiva o elimina viajes</string>
+    <string name="new_trip">Nuevo viaje</string>
+    <string name="section_active_trips">Viajes activos</string>
+    <string name="section_archived_trips">Historial de viajes</string>
+    <string name="no_active_trips">No hay viajes activos.</string>
+    <string name="no_archived_trips">Aún no hay viajes archivados.</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s gastos</string>
+    <string name="trip_action_archive">Finalizar y archivar</string>
+    <string name="trip_action_reopen">Reabrir</string>
+    <string name="trip_action_rename">Renombrar</string>
+    <string name="trip_action_delete">Eliminar</string>
+    <string name="archive_trip_title">¿Finalizar y archivar el viaje?</string>
+    <string name="archive_trip_msg">«%1$s» pasará al historial de viajes. Aún podrás verlo y reabrirlo más tarde.</string>
+    <string name="archive_trip_confirm">Finalizar y archivar</string>
+    <string name="delete_trip_title">Eliminar viaje</string>
+    <string name="delete_trip_msg">«%1$s» y todas sus familias y gastos se eliminarán permanentemente.</string>
+    <string name="trip_edit_add_title">Nuevo viaje</string>
+    <string name="trip_edit_rename_title">Renombrar viaje</string>
+    <string name="trip_name_hint">Nombre del viaje (p. ej. Viaje de verano)</string>
+    <string name="trip_meta_hint">Fecha / nota (opcional)</string>
+    <string name="trip_meta_helper">Opcional — por ejemplo: Verano 2026, Viaje al norte</string>
+    <string name="error_trip_name_required">Escribe un nombre para el viaje.</string>
+    <string name="trip_archived_banner">Este viaje está archivado — reábrelo para hacer cambios.</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">Unidades de parte totales</string>
+    <string name="global_weight_title">Peso de los niños</string>
+    <string name="global_weight_desc">Se aplica a todas las familias. Para cambiar solo una familia, edita esa familia.</string>
+    <string name="global_all_full">Contar a todos los miembros como completos (peso 1)</string>
+    <string name="child_weight_hint">Peso por niño (p. ej. 0,5)</string>
+    <string name="weight_applied">Peso de los niños aplicado a todas las familias.</string>
+    <string name="families_section">Familias de este viaje</string>
+    <string name="add_family">Añadir familia</string>
+    <string name="import_from_contacts">Importar de contactos</string>
+    <string name="empty_families_title">Aún no hay familias</string>
+    <string name="empty_families_desc">Añade el nombre de una familia con sus adultos y niños, o importa un contacto.</string>
+    <string name="family_detail_adults">%1$s adultos</string>
+    <string name="family_detail_children">%1$s niños (%2$s)</string>
+    <string name="family_detail_total">%1$s = %2$s partes</string>
+    <string name="family_detail_empty">Sin miembros = 0 partes</string>
+    <string name="dialog_add_family_title">Añadir familia</string>
+    <string name="dialog_edit_family_title">Editar familia</string>
+    <string name="family_name_hint">Nombre de la familia (p. ej. Rezaei)</string>
+    <string name="adults_hint">Adultos</string>
+    <string name="children_hint">Niños</string>
+    <string name="family_all_full">Contar a todos los miembros de esta familia como completos</string>
+    <string name="family_child_weight_hint">Peso por niño (p. ej. 0,5)</string>
+    <string name="family_phone_hint">Número de teléfono (opcional)</string>
+    <string name="pick_contact">Elegir de contactos</string>
+    <string name="contact_load_error">No se pudo leer el contacto elegido.</string>
+    <string name="no_contacts_app">No se encontró ninguna aplicación de contactos en este dispositivo.</string>
+    <string name="error_name_required">Escribe un nombre de familia.</string>
+    <string name="error_people_count">Escribe un número entero entre 0 y 99.</string>
+    <string name="error_at_least_one_person">Añade al menos una persona (adulto o niño).</string>
+    <string name="error_weight_range">El peso debe ser mayor que 0 y como máximo 1 (p. ej. 0,5).</string>
+    <string name="delete_family_title">Eliminar familia</string>
+    <string name="delete_family_msg">¿Eliminar «%1$s»?</string>
+    <string name="cannot_delete_title">No se puede eliminar</string>
+    <string name="cannot_delete_payer_msg">Esta familia pagó %1$s gasto(s). Edita o elimina esos gastos primero.</string>
+    <string name="cannot_delete_participant_msg">Esta familia está incluida específicamente en uno o más gastos. Edita esos gastos primero.</string>
+    <string name="family_call_desc">Llamar</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">Costo total del viaje</string>
+    <string name="expense_count_fmt">%1$s gastos registrados</string>
+    <string name="expenses_section">Gastos del viaje</string>
+    <string name="add_expense">Añadir gasto</string>
+    <string name="empty_expenses_title">Aún no hay gastos</string>
+    <string name="empty_expenses_desc">Añade cada compra con su importe, quién pagó y los participantes.</string>
+    <string name="dialog_add_expense_title">Añadir gasto</string>
+    <string name="dialog_edit_expense_title">Editar gasto</string>
+    <string name="expense_title_hint">Qué se compró (p. ej. Pan y desayuno)</string>
+    <string name="expense_amount_hint">Importe (tomans)</string>
+    <string name="expense_payer_hint">Pagado por</string>
+    <string name="expense_all_participants">Todas las familias comparten este gasto</string>
+    <string name="expense_participants_label">Familias que comparten este gasto:</string>
+    <string name="expense_participants_error">Selecciona al menos una familia.</string>
+    <string name="expense_note_hint">Nota (opcional)</string>
+    <string name="error_title_required">Escribe qué se compró.</string>
+    <string name="error_amount_required">Escribe el importe.</string>
+    <string name="error_amount_positive">El importe debe ser mayor que cero.</string>
+    <string name="error_payer_required">Elige quién pagó de la lista.</string>
+    <string name="no_families_title">Añade primero una familia</string>
+    <string name="no_families_msg">Para registrar un gasto, primero añade al menos una familia en la pestaña Familias.</string>
+    <string name="expense_payer_fmt">Pagado por: %1$s</string>
+    <string name="expense_split_all">Todas</string>
+    <string name="expense_split_count">%1$s familias</string>
+    <string name="expense_split_one">Una familia</string>
+    <string name="expense_participants_fmt">Compartido por: %1$s</string>
+    <string name="expense_note_fmt">Nota: %1$s</string>
+    <string name="delete_expense_title">Eliminar gasto</string>
+    <string name="delete_expense_msg">¿Eliminar «%1$s» (%2$s)?</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">Saldos de las familias</string>
+    <string name="settlement_transfers_section">Liquidación final</string>
+    <string name="settlement_transfers_hint">Deudor → Importe → Acreedor</string>
+    <string name="settlement_creditor_fmt">Acreedor: %1$s</string>
+    <string name="settlement_debtor_fmt">Deudor: %1$s</string>
+    <string name="settlement_settled">Saldado</string>
+    <string name="settlement_paid">Pagado</string>
+    <string name="settlement_fair_share">Parte justa</string>
+    <string name="settlement_balance">Saldo</string>
+    <string name="settlement_per_adult_child_fmt">Por adulto: %1$s • Por niño: %2$s</string>
+    <string name="settlement_per_person_fmt">Por persona: %1$s</string>
+    <string name="settlement_per_child_fmt">Por niño: %1$s</string>
+    <string name="settlement_all_settled">Todas las cuentas están saldadas; nadie debe nada.</string>
+    <string name="settlement_empty_title">Aún no hay nada que liquidar</string>
+    <string name="settlement_empty_desc">Añade primero familias y gastos; luego la liquidación aparecerá aquí.</string>
+    <string name="settlement_chip_shares_fmt">Partes: %1$s</string>
+    <string name="settlement_chip_unit_fmt">Por unidad completa: %1$s</string>
+    <string name="share_report">Informe de partes</string>
+    <string name="share_chooser_title">Informe de partes</string>
+    <string name="share_subject">Informe de viaje — trip treasurer</string>
+    <string name="share_no_app">No se encontró ninguna aplicación para compartir el informe.</string>
+    <string name="transfer_sms_fmt">Hola, tu parte del viaje «%1$s» es %2$s. Por favor paga %3$s.</string>
+    <string name="no_sms_app">No se encontró ninguna aplicación de mensajería.</string>
+    <string name="transfer_sms_desc">Enviar SMS</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme_desc">Elige el color de acento de la aplicación</string>
+    <string name="section_language">Idioma</string>
+    <string name="section_language_desc">El predeterminado del sistema sigue el idioma del teléfono</string>
+    <string name="lang_system">Predeterminado del sistema</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_sv">Svenska</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="color_teal">Verde azulado</string>
+    <string name="color_ocean">Océano</string>
+    <string name="color_violet">Violeta</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_rose">Rosa</string>
+    <string name="color_slate">Pizarra</string>
+    <string name="section_data">Datos</string>
+    <string name="section_data_desc">Empieza de cero eliminando todos los viajes y su historial.</string>
+    <string name="reset_all_button">Eliminar todos los viajes y datos</string>
+    <string name="reset_all_confirm_title">¿Eliminar todos los datos?</string>
+    <string name="reset_all_confirm_msg">Todos los viajes, familias, gastos e historial se eliminarán permanentemente y se creará un nuevo viaje vacío.</string>
+    <string name="reset_all_done">Todos los datos eliminados.</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — Informe del viaje</string>
+    <string name="report_trip_fmt">Viaje: %1$s</string>
+    <string name="report_date_fmt">Fecha: %1$s</string>
+    <string name="report_families_header">— Familias —</string>
+    <string name="report_expenses_header">— Gastos —</string>
+    <string name="report_balances_header">— Saldos —</string>
+    <string name="report_settlements_header">— Liquidación final —</string>
+    <string name="report_family_line">• %1$s: %2$s</string>
+    <string name="report_expense_line">• %1$s: %2$s — pagado por %3$s</string>
+    <string name="report_expenses_summary">Cantidad: %1$s • Total: %2$s</string>
+    <string name="report_balance_line_creditor">• %1$s (%2$s partes): pagado %3$s | parte %4$s | acreedor %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s (%2$s partes): pagado %3$s | parte %4$s | deudor %5$s</string>
+    <string name="report_balance_line_settled">• %1$s (%2$s partes): pagado %3$s | parte %4$s | saldado</string>
+    <string name="report_settlement_line">• %1$s paga %2$s a %3$s</string>
+    <string name="report_all_settled">Todas las cuentas están saldadas.</string>
+    <string name="report_footer">Hecho con trip treasurer</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">Tipo de calendario</string>
+    <string name="section_calendar_desc">Calendario usado para mostrar y elegir las fechas de los gastos</string>
+    <string name="calendar_auto">Automático (según el idioma)</string>
+    <string name="calendar_jalali">Hégira solar (jalalí)</string>
+    <string name="calendar_hijri">Hégira lunar (islámico)</string>
+    <string name="calendar_gregorian">Gregoriano</string>
+    <string name="calendar_short_jalali">Jalalí (hégira solar)</string>
+    <string name="calendar_short_hijri">Hijri (lunar)</string>
+    <string name="calendar_short_gregorian">Gregoriano</string>
+    <string name="calendar_active_fmt">Calendario: %1$s</string>
+    <string name="date_full_fmt">%1$s de %2$s de %3$s</string>
+    <string name="date_year">Año</string>
+    <string name="date_month">Mes</string>
+    <string name="date_day">Día</string>
+    <string name="expense_date_hint">Fecha</string>
+    <string name="dialog_date_picker_title">Elegir fecha</string>
+    <string-array name="months_jalali">
+        <item>Farvardin</item>
+        <item>Ordibehesht</item>
+        <item>Khordad</item>
+        <item>Tir</item>
+        <item>Mordad</item>
+        <item>Shahrivar</item>
+        <item>Mehr</item>
+        <item>Aban</item>
+        <item>Azar</item>
+        <item>Dey</item>
+        <item>Bahman</item>
+        <item>Esfand</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Yumada al-Ula</item>
+        <item>Yumada al-Akhira</item>
+        <item>Rayab</item>
+        <item>Sha\'ban</item>
+        <item>Ramadán</item>
+        <item>Shawwal</item>
+        <item>Du al-Qa\'da</item>
+        <item>Du al-Hiyya</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>enero</item>
+        <item>febrero</item>
+        <item>marzo</item>
+        <item>abril</item>
+        <item>mayo</item>
+        <item>junio</item>
+        <item>julio</item>
+        <item>agosto</item>
+        <item>septiembre</item>
+        <item>octubre</item>
+        <item>noviembre</item>
+        <item>diciembre</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">Peso de parte de cada niño</string>
+    <string name="child_weight_short_hint">Peso</string>
+    <string name="child_ordinal_1">1.er hijo</string>
+    <string name="child_ordinal_2">2.º hijo</string>
+    <string name="child_ordinal_3">3.er hijo</string>
+    <string name="child_ordinal_4">4.º hijo</string>
+    <string name="child_ordinal_5">5.º hijo</string>
+    <string name="child_ordinal_n_fmt">Hijo %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">Compartir liquidación</string>
+    <string name="share_choice_hint">Elige qué compartir desde la pestaña Liquidación</string>
+    <string name="share_option_text">Informe de texto</string>
+    <string name="share_option_text_desc">Informe completo del viaje en texto plano</string>
+    <string name="share_option_image">Imagen (captura)</string>
+    <string name="share_option_image_desc">Imagen del resumen de liquidación y las transferencias</string>
+    <string name="share_image_chooser_title">Compartir imagen de liquidación</string>
+    <string name="share_image_subject">Liquidación — trip treasurer</string>
+    <string name="share_image_error">No se pudo crear la imagen de liquidación.</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">Moneda: %1$s</string>
+    <string name="currency_count_fmt">%1$s monedas</string>
+    <string name="trip_currencies_hint">Monedas (separadas por comas)</string>
+    <string name="trip_currencies_helper">Sepáralas con comas — por ejemplo: USD, EUR, CHF</string>
+    <string name="expense_currency_hint">Moneda</string>
+    <string name="expense_amount_hint_fmt">Importe (%1$s)</string>
+    <string name="error_currency_required">Elige la moneda de la lista.</string>
+    <string name="mode_per_currency">Por moneda</string>
+    <string name="mode_unified">Unificado en moneda base</string>
+    <string name="base_currency_hint">Moneda base</string>
+    <string name="unified_rates_hint">Tipo de cambio de cada moneda en la moneda base (1 unidad = cuántas unidades base)</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">Tipos: %1$s</string>
+    <string name="unified_total_fmt">Total en %1$s: %2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">Total: %1$s</string>
+    <string name="unified_section_title_fmt">Liquidación unificada — base: %1$s</string>
+    <string name="calc_table_button">Tabla de cálculo</string>
+    <string name="calc_table_title">Tabla de cálculo</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / Gasto</string>
+    <string name="calc_col_impact_expense"># / Gasto — impacto</string>
+    <string name="calc_cell_payer_amount_fmt">Pagado por %1$s • %2$s</string>
+    <string name="calc_row_total_paid">Total pagado</string>
+    <string name="calc_row_fair_share">Parte justa</string>
+    <string name="calc_row_net_balance">Saldo neto</string>
+    <string name="calc_no_expenses">No hay gastos en esta moneda.</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — pagado por %3$s (%4$s)</string>
+    <string name="calc_excel_impact_section">Impacto con signo por gasto (pagado − parte)</string>
+    <string name="calc_export_button">Exportar / Compartir</string>
+    <string name="calc_export_title">Exportar tabla de cálculo</string>
+    <string name="calc_export_hint">Elige uno o más formatos</string>
+    <string name="calc_export_image">Imagen (PNG)</string>
+    <string name="calc_export_image_desc">Imagen de la tabla de cálculo</string>
+    <string name="calc_export_excel">Archivo de Excel (.xlsx)</string>
+    <string name="calc_export_excel_desc">Una hoja por moneda, celdas numéricas</string>
+    <string name="calc_export_confirm">Compartir</string>
+    <string name="calc_export_select_one">Selecciona al menos un formato.</string>
+    <string name="calc_export_error">No se pudieron crear los archivos de la tabla de cálculo.</string>
+    <string name="calc_export_chooser_title">Compartir tabla de cálculo</string>
+    <string name="calc_export_subject">Tabla de cálculo — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s: %2$s</string>
+    <string name="report_currency_balances_header_fmt">— Saldos (%1$s) —</string>
+    <string name="report_currency_settlements_header_fmt">— Liquidación final (%1$s) —</string>
+    <string name="report_unified_balances_header_fmt">— Saldos (unificado en %1$s) —</string>
+    <string name="report_unified_settlements_header_fmt">— Liquidación final (unificado en %1$s) —</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">Tesorero</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">Esta familia es el tesorero del viaje</string>
+    <string name="family_treasurer_selected_hint">El fondo inicial del viaje se entrega a esta familia. Anota cuánto dio cada otra familia al principio en sus tarjetas — cualquiera puede seguir pagando gastos.</string>
+    <string name="contribution_no_treasurer_hint">Aún no hay tesorero elegido. Activa primero «Esta familia es el tesorero del viaje» para una familia y luego podrás anotar el fondo inicial de cada familia.</string>
+    <string name="contribution_section_title_fmt">Fondo inicial entregado a %1$s (tesorero)</string>
+    <string name="contribution_section_hint">Cuánto entregó esta familia al tesorero al inicio del viaje. Déjalo vacío o 0 si no dio nada.</string>
+    <string name="contribution_amount_hint_fmt">Fondo inicial (%1$s)</string>
+    <string name="error_contribution_amount">Escribe cero o un número positivo.</string>
+    <string name="contribution_dialog_title_fmt">Fondo inicial — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">Cuánto entregó %1$s al tesorero (%2$s) al inicio del viaje. Déjalo vacío o 0 si no dio nada.</string>
+    <string name="clear_all">Borrar todo</string>
+    <string name="contribution_summary_fmt">Fondo inicial: %1$s</string>
+    <string name="contribution_none">sin definir</string>
+    <string name="delete_treasurer_warning">Esta familia es el tesorero del viaje. Al eliminarla también se quita el papel de tesorero y se borran todos los fondos iniciales registrados.</string>
+    <string name="edit_contribution_desc">Editar fondo inicial</string>
+    <string name="settlement_fund_row_fmt">Fondo inicial entregado: %1$s • Pagado efectivo: %2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">Fondo recibido: %1$s • Pagado efectivo: %2$s</string>
+    <string name="settlement_pool_title_fmt">Tesorero: %1$s</string>
+    <string name="settlement_pool_received_fmt">Fondo recibido de las familias: %1$s</string>
+    <string name="settlement_pool_edit_hint">Toca el fondo inicial de una familia para añadirlo o editarlo</string>
+    <string name="export_pool_summary_fmt">Tesorero: %1$s • Fondo recibido de las familias: %2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]: %3$s</string>
+    <string name="report_pool_line_fmt">Tesorero: %1$s • Fondo recibido de las familias: %2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s (%2$s partes): pagado %3$s | fondo %4$s | parte %5$s | acreedor %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s (%2$s partes): pagado %3$s | fondo %4$s | parte %5$s | deudor %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s (%2$s partes): pagado %3$s | fondo %4$s | parte %5$s | saldado</string>
+    <string name="calc_row_initial_fund">Fondo inicial</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">PDF del informe</string>
+    <string name="share_option_pdf_desc">Informe completo de liquidación como archivo PDF</string>
+    <string name="share_pdf_chooser_title">Compartir PDF del informe</string>
+    <string name="share_pdf_subject">Informe de viaje — trip treasurer</string>
+    <string name="share_pdf_error">No se pudo crear el PDF del informe.</string>
+    <string name="calc_export_pdf">PDF de tabla</string>
+    <string name="calc_export_pdf_desc">Tabla de ancho completo en una página PDF personalizada</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">Informe de texto completo</string>
+    <string name="expense_exclude_members">Excluir miembros</string>
+    <string name="expense_exclusions_fmt">Excluidos: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s adultos</string>
+    <string name="excl_child_fmt">−niño %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$sA</string>
+    <string name="excl_child_short_fmt">−N%1$s</string>
+    <string name="exclude_dialog_title_fmt">Excluir miembros — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">Parte de la familia: %1$s</string>
+    <string name="exclude_adults_label">Adultos excluidos</string>
+    <string name="exclude_children_label">Niños excluidos</string>
+    <string name="exclude_child_option_fmt">%1$s (parte %2$s)</string>
+    <string name="exclude_preview_fmt">Parte efectiva: %1$s de %2$s</string>
+    <string name="exclude_all_members_note">Todos los miembros están excluidos — esta familia no tiene parte.</string>
+    <string name="exclude_clear">Borrar</string>
+    <string name="exclude_minus_desc">Disminuir</string>
+    <string name="exclude_plus_desc">Aumentar</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — pagado por %3$s — excluidos: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — excluidos: %2$s</string>
+</resources>

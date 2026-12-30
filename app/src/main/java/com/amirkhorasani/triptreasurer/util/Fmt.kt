@@ -21,16 +21,18 @@ object Num {
         return sb.toString()
     }
 
-    /** Normalizes Persian / Arabic-Indic digits and separators to ASCII. */
+    /** Normalizes Persian / Arabic-Indic / full-width digits and separators to ASCII. */
     fun normalize(input: String): String {
         val sb = StringBuilder(input.length)
         for (c in input) {
             when {
                 c in '۰'..'۹' -> sb.append(('0'.code + (c.code - '۰'.code)).toChar())
                 c in '٠'..'٩' -> sb.append(('0'.code + (c.code - '٠'.code)).toChar())
-                c == '٬' || c == '،' || c == ',' || c == ' ' || c == '\u200c' || c == '\u200d' ||
-                    c == '\u200e' || c == '\u200f' || c == '\u00a0' -> {}
-                c == '٫' -> sb.append('.')
+                c in '０'..'９' -> sb.append(('0'.code + (c.code - '０'.code)).toChar())
+                c == '٬' || c == '،' || c == ',' || c == '，' || c == ' ' || c == '\u200c' ||
+                    c == '\u200d' || c == '\u200e' || c == '\u200f' || c == '\u00a0' ||
+                    c == '\u202f' || c == '\u2009' -> {}
+                c == '٫' || c == '．' -> sb.append('.')
                 else -> sb.append(c)
             }
         }

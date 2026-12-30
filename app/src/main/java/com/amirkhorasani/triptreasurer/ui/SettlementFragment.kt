@@ -44,6 +44,7 @@ import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
 import com.amirkhorasani.triptreasurer.util.ThemeManager
+import com.amirkhorasani.triptreasurer.util.ThousandsTextWatcher
 import com.amirkhorasani.triptreasurer.util.Ui
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
@@ -177,6 +178,8 @@ class SettlementFragment : Fragment() {
             val row = ItemCurrencyRateBinding.inflate(layoutInflater, b.containerRates, false)
             row.tvRatePrefix.text = ctx.getString(R.string.rate_row_prefix_fmt, c)
             row.tilRate.hint = base
+            // Live 3-digit thousand grouping of the integer part while keeping decimals intact.
+            row.etRate.addTextChangedListener(ThousandsTextWatcher(row.etRate, allowDecimals = true))
             val existing = trip.exchangeRates[c]
             if (existing != null && existing.isFinite() && existing > 0.0) {
                 row.etRate.setText(Fmt.digits(ctx, Num.decimal(existing)))

@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">trip treasurer</string>
+    <string name="default_trip_name">私の旅行</string>
+
+    <!-- Navigation -->
+    <string name="nav_families">家族</string>
+    <string name="nav_expenses">支出</string>
+    <string name="nav_settlement">精算</string>
+
+    <!-- Common -->
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete">削除</string>
+    <string name="ok">OK</string>
+    <string name="apply">適用</string>
+    <string name="close">閉じる</string>
+    <string name="amount_toman_fmt">%1$s トマン</string>
+    <string name="share_count_fmt">%1$s 口</string>
+    <string name="family_count_fmt">%1$s 家族</string>
+    <string name="people_count_fmt">%1$s 人</string>
+    <string name="share_units_fmt">%1$s 口</string>
+    <string name="child_weight_chip_fmt">子ども: %1$s</string>
+    <string name="list_separator">"、"</string>
+
+    <!-- Toolbar / Trips -->
+    <string name="trip_switcher_content_desc">旅行</string>
+    <string name="trip_switcher_archived_fmt">%1$s • %2$s</string>
+    <string name="trip_status_active">進行中</string>
+    <string name="trip_status_archived">アーカイブ済み</string>
+    <string name="trip_status_selected">表示中</string>
+    <string name="trips_title">旅行</string>
+    <string name="trips_desc">旅行を切り替え、作成、アーカイブ、削除します</string>
+    <string name="new_trip">新しい旅行</string>
+    <string name="section_active_trips">進行中の旅行</string>
+    <string name="section_archived_trips">旅行の履歴</string>
+    <string name="no_active_trips">進行中の旅行はありません。</string>
+    <string name="no_archived_trips">アーカイブされた旅行はまだありません。</string>
+    <string name="trip_card_meta_fmt">%1$s • %2$s • %3$s</string>
+    <string name="expense_count_short_fmt">%1$s 件の支出</string>
+    <string name="trip_action_archive">終了してアーカイブ</string>
+    <string name="trip_action_reopen">再開</string>
+    <string name="trip_action_rename">名前を変更</string>
+    <string name="trip_action_delete">削除</string>
+    <string name="archive_trip_title">旅行を終了してアーカイブしますか？</string>
+    <string name="archive_trip_msg">「%1$s」は旅行の履歴に移動します。後で見たり、再開したりできます。</string>
+    <string name="archive_trip_confirm">終了してアーカイブ</string>
+    <string name="delete_trip_title">旅行を削除</string>
+    <string name="delete_trip_msg">「%1$s」とそのすべての家族・支出は完全に削除されます。</string>
+    <string name="trip_edit_add_title">新しい旅行</string>
+    <string name="trip_edit_rename_title">旅行の名前を変更</string>
+    <string name="trip_name_hint">旅行の名前（例：夏の旅行）</string>
+    <string name="trip_meta_hint">日付 / メモ（任意）</string>
+    <string name="trip_meta_helper">任意 — 例：2026年夏、北への旅行</string>
+    <string name="error_trip_name_required">旅行の名前を入力してください。</string>
+    <string name="trip_archived_banner">この旅行はアーカイブされています — 変更するには再開してください。</string>
+
+    <!-- Families -->
+    <string name="hero_shares_label">合計口数</string>
+    <string name="global_weight_title">子どもの重み</string>
+    <string name="global_weight_desc">すべての家族に適用されます。1つの家族だけ変えるには、その家族を編集してください。</string>
+    <string name="global_all_full">全員を1人分として計算（重み 1）</string>
+    <string name="child_weight_hint">子ども1人あたりの重み（例：0.5）</string>
+    <string name="weight_applied">子どもの重みをすべての家族に適用しました。</string>
+    <string name="families_section">この旅行の家族</string>
+    <string name="add_family">家族を追加</string>
+    <string name="import_from_contacts">連絡先から読み込み</string>
+    <string name="empty_families_title">まだ家族がありません</string>
+    <string name="empty_families_desc">大人と子どもの人数を含む家族名を追加するか、連絡先を読み込んでください。</string>
+    <string name="family_detail_adults">大人 %1$s 人</string>
+    <string name="family_detail_children">子ども %1$s 人（%2$s）</string>
+    <string name="family_detail_total">%1$s = %2$s 口</string>
+    <string name="family_detail_empty">メンバーなし = 0 口</string>
+    <string name="dialog_add_family_title">家族を追加</string>
+    <string name="dialog_edit_family_title">家族を編集</string>
+    <string name="family_name_hint">家族の名前（例：レザイ）</string>
+    <string name="adults_hint">大人</string>
+    <string name="children_hint">子ども</string>
+    <string name="family_all_full">この家族の全員を1人分として計算</string>
+    <string name="family_child_weight_hint">子ども1人あたりの重み（例：0.5）</string>
+    <string name="family_phone_hint">電話番号（任意）</string>
+    <string name="pick_contact">連絡先から選ぶ</string>
+    <string name="contact_load_error">選んだ連絡先を読み込めませんでした。</string>
+    <string name="no_contacts_app">この端末に連絡先アプリが見つかりません。</string>
+    <string name="error_name_required">家族の名前を入力してください。</string>
+    <string name="error_people_count">0 から 99 までの整数を入力してください。</string>
+    <string name="error_at_least_one_person">少なくとも1人（大人または子ども）を追加してください。</string>
+    <string name="error_weight_range">重みは 0 より大きく 1 以下にしてください（例：0.5）。</string>
+    <string name="delete_family_title">家族を削除</string>
+    <string name="delete_family_msg">「%1$s」を削除しますか？</string>
+    <string name="cannot_delete_title">削除できません</string>
+    <string name="cannot_delete_payer_msg">この家族は %1$s 件の支出を支払っています。先にその支出を編集または削除してください。</string>
+    <string name="cannot_delete_participant_msg">この家族は1件以上の支出に指定して含まれています。先にその支出を編集してください。</string>
+    <string name="family_call_desc">電話する</string>
+
+    <!-- Expenses -->
+    <string name="total_expenses_label">旅行の総額</string>
+    <string name="expense_count_fmt">%1$s 件の支出を記録</string>
+    <string name="expenses_section">旅行の支出</string>
+    <string name="add_expense">支出を追加</string>
+    <string name="empty_expenses_title">まだ支出がありません</string>
+    <string name="empty_expenses_desc">金額、支払者、参加者を含めて各購入を追加してください。</string>
+    <string name="dialog_add_expense_title">支出を追加</string>
+    <string name="dialog_edit_expense_title">支出を編集</string>
+    <string name="expense_title_hint">買ったもの（例：パンと朝食）</string>
+    <string name="expense_amount_hint">金額（トマン）</string>
+    <string name="expense_payer_hint">支払者</string>
+    <string name="expense_all_participants">すべての家族でこの支出を分ける</string>
+    <string name="expense_participants_label">この支出を分ける家族：</string>
+    <string name="expense_participants_error">家族を1つ以上選んでください。</string>
+    <string name="expense_note_hint">メモ（任意）</string>
+    <string name="error_title_required">何を買ったか入力してください。</string>
+    <string name="error_amount_required">金額を入力してください。</string>
+    <string name="error_amount_positive">金額は0より大きくしてください。</string>
+    <string name="error_payer_required">リストから支払者を選んでください。</string>
+    <string name="no_families_title">先に家族を追加してください</string>
+    <string name="no_families_msg">支出を記録するには、まず「家族」タブで家族を1つ以上追加してください。</string>
+    <string name="expense_payer_fmt">支払者：%1$s</string>
+    <string name="expense_split_all">すべて</string>
+    <string name="expense_split_count">%1$s 家族</string>
+    <string name="expense_split_one">1家族</string>
+    <string name="expense_participants_fmt">分ける家族：%1$s</string>
+    <string name="expense_note_fmt">メモ：%1$s</string>
+    <string name="delete_expense_title">支出を削除</string>
+    <string name="delete_expense_msg">「%1$s」（%2$s）を削除しますか？</string>
+
+    <!-- Settlement -->
+    <string name="settlement_section">家族の残高</string>
+    <string name="settlement_transfers_section">最終精算</string>
+    <string name="settlement_transfers_hint">債務者 → 金額 → 債権者</string>
+    <string name="settlement_creditor_fmt">債権者：%1$s</string>
+    <string name="settlement_debtor_fmt">債務者：%1$s</string>
+    <string name="settlement_settled">精算済み</string>
+    <string name="settlement_paid">支払済み</string>
+    <string name="settlement_fair_share">公平な負担額</string>
+    <string name="settlement_balance">残高</string>
+    <string name="settlement_per_adult_child_fmt">大人1人あたり：%1$s • 子ども1人あたり：%2$s</string>
+    <string name="settlement_per_person_fmt">1人あたり：%1$s</string>
+    <string name="settlement_per_child_fmt">子ども1人あたり：%1$s</string>
+    <string name="settlement_all_settled">すべての勘定が精算されました。借りはありません。</string>
+    <string name="settlement_empty_title">まだ精算するものがありません</string>
+    <string name="settlement_empty_desc">先に家族と支出を追加すると、ここに精算が表示されます。</string>
+    <string name="settlement_chip_shares_fmt">口数：%1$s</string>
+    <string name="settlement_chip_unit_fmt">1口あたり：%1$s</string>
+    <string name="share_report">分担レポート</string>
+    <string name="share_chooser_title">分担レポート</string>
+    <string name="share_subject">旅行レポート — trip treasurer</string>
+    <string name="share_no_app">レポートを共有するアプリが見つかりません。</string>
+    <string name="transfer_sms_fmt">こんにちは。旅行「%1$s」の分担額は %2$s です。%3$s をお支払いください。</string>
+    <string name="no_sms_app">メッセージアプリが見つかりません。</string>
+    <string name="transfer_sms_desc">SMSを送る</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_theme_desc">アプリのアクセントカラーを選ぶ</string>
+    <string name="section_language">言語</string>
+    <string name="section_language_desc">システムの既定はスマートフォンの言語に従います</string>
+    <string name="lang_system">システムの既定</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_de">Deutsch</string>
+    <string name="lang_sv">Svenska</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_zh">简体中文</string>
+    <string name="lang_ko">한국어</string>
+    <string name="lang_ja">日本語</string>
+    <string name="color_teal">ティール</string>
+    <string name="color_ocean">オーシャン</string>
+    <string name="color_violet">バイオレット</string>
+    <string name="color_coral">コーラル</string>
+    <string name="color_rose">ローズ</string>
+    <string name="color_slate">スレート</string>
+    <string name="section_data">データ</string>
+    <string name="section_data_desc">すべての旅行と履歴を削除して最初からやり直します。</string>
+    <string name="reset_all_button">すべての旅行とデータを削除</string>
+    <string name="reset_all_confirm_title">すべてのデータを削除しますか？</string>
+    <string name="reset_all_confirm_msg">すべての旅行、家族、支出、履歴が完全に削除され、新しい空の旅行が作成されます。</string>
+    <string name="reset_all_done">すべてのデータを削除しました。</string>
+
+    <!-- Shared report -->
+    <string name="report_title">trip treasurer — 旅行レポート</string>
+    <string name="report_trip_fmt">旅行：%1$s</string>
+    <string name="report_date_fmt">日付：%1$s</string>
+    <string name="report_families_header">— 家族 —</string>
+    <string name="report_expenses_header">— 支出 —</string>
+    <string name="report_balances_header">— 残高 —</string>
+    <string name="report_settlements_header">— 最終精算 —</string>
+    <string name="report_family_line">• %1$s：%2$s</string>
+    <string name="report_expense_line">• %1$s：%2$s — 支払者 %3$s</string>
+    <string name="report_expenses_summary">件数：%1$s • 合計：%2$s</string>
+    <string name="report_balance_line_creditor">• %1$s（%2$s 口）：支払 %3$s | 負担 %4$s | 債権 %5$s</string>
+    <string name="report_balance_line_debtor">• %1$s（%2$s 口）：支払 %3$s | 負担 %4$s | 債務 %5$s</string>
+    <string name="report_balance_line_settled">• %1$s（%2$s 口）：支払 %3$s | 負担 %4$s | 精算済み</string>
+    <string name="report_settlement_line">• %1$s が %3$s に %2$s を支払う</string>
+    <string name="report_all_settled">すべての勘定が精算されました。</string>
+    <string name="report_footer">trip treasurer で作成</string>
+
+    <!-- Calendar type & date picker -->
+    <string name="section_calendar">暦の種類</string>
+    <string name="section_calendar_desc">支出の日付を表示・選択する暦</string>
+    <string name="calendar_auto">自動（言語に従う）</string>
+    <string name="calendar_jalali">太陽ヒジュラ暦（ジャラリ）</string>
+    <string name="calendar_hijri">太陰ヒジュラ暦（イスラム暦）</string>
+    <string name="calendar_gregorian">グレゴリオ暦</string>
+    <string name="calendar_short_jalali">ジャラリ（太陽ヒジュラ暦）</string>
+    <string name="calendar_short_hijri">ヒジュリ（太陰暦）</string>
+    <string name="calendar_short_gregorian">グレゴリオ暦</string>
+    <string name="calendar_active_fmt">暦：%1$s</string>
+    <string name="date_full_fmt">%3$s年%2$s%1$s日</string>
+    <string name="date_year">年</string>
+    <string name="date_month">月</string>
+    <string name="date_day">日</string>
+    <string name="expense_date_hint">日付</string>
+    <string name="dialog_date_picker_title">日付を選択</string>
+    <string-array name="months_jalali">
+        <item>ファルヴァルディーン</item>
+        <item>オルディーベヘシュト</item>
+        <item>ホルダード</item>
+        <item>ティール</item>
+        <item>モルダード</item>
+        <item>シャフリーヴァル</item>
+        <item>メフル</item>
+        <item>アーバーン</item>
+        <item>アーザル</item>
+        <item>デイ</item>
+        <item>バフマン</item>
+        <item>エスファンド</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>ムハッラム</item>
+        <item>サファル</item>
+        <item>ラビー・アル＝アウワル</item>
+        <item>ラビー・アッ＝サーニー</item>
+        <item>ジュマーダー・アル＝ウーラー</item>
+        <item>ジュマーダー・アル＝アーヒラ</item>
+        <item>ラジャブ</item>
+        <item>シャアバーン</item>
+        <item>ラマダーン</item>
+        <item>シャッワール</item>
+        <item>ズル・カダ</item>
+        <item>ズル・ヒッジャ</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>1月</item>
+        <item>2月</item>
+        <item>3月</item>
+        <item>4月</item>
+        <item>5月</item>
+        <item>6月</item>
+        <item>7月</item>
+        <item>8月</item>
+        <item>9月</item>
+        <item>10月</item>
+        <item>11月</item>
+        <item>12月</item>
+    </string-array>
+
+    <!-- Per-child share weights -->
+    <string name="child_weights_label">子どもごとの分担の重み</string>
+    <string name="child_weight_short_hint">重み</string>
+    <string name="child_ordinal_1">1人目の子ども</string>
+    <string name="child_ordinal_2">2人目の子ども</string>
+    <string name="child_ordinal_3">3人目の子ども</string>
+    <string name="child_ordinal_4">4人目の子ども</string>
+    <string name="child_ordinal_5">5人目の子ども</string>
+    <string name="child_ordinal_n_fmt">子ども %1$s</string>
+
+    <!-- Share choices (text or image) -->
+    <string name="share_choice_title">精算を共有</string>
+    <string name="share_choice_hint">精算タブから共有する内容を選んでください</string>
+    <string name="share_option_text">テキストレポート</string>
+    <string name="share_option_text_desc">旅行レポート全体（プレーンテキスト）</string>
+    <string name="share_option_image">画像（スクリーンショット）</string>
+    <string name="share_option_image_desc">精算の概要と送金の画像</string>
+    <string name="share_image_chooser_title">精算画像を共有</string>
+    <string name="share_image_subject">精算 — trip treasurer</string>
+    <string name="share_image_error">精算画像を作成できませんでした。</string>
+
+    <!-- v1.1.0: Multi-currency & calculation table -->
+    <string name="default_currency_label">USD</string>
+    <string name="amount_currency_fmt">%1$s %2$s</string>
+    <string name="currency_readonly_fmt">通貨：%1$s</string>
+    <string name="currency_count_fmt">%1$s 通貨</string>
+    <string name="trip_currencies_hint">通貨（カンマ区切り）</string>
+    <string name="trip_currencies_helper">カンマで区切ってください — 例：USD, EUR, CHF</string>
+    <string name="expense_currency_hint">通貨</string>
+    <string name="expense_amount_hint_fmt">金額（%1$s）</string>
+    <string name="error_currency_required">リストから通貨を選んでください。</string>
+    <string name="mode_per_currency">通貨ごと</string>
+    <string name="mode_unified">基準通貨に統一</string>
+    <string name="base_currency_hint">基準通貨</string>
+    <string name="unified_rates_hint">各通貨の基準通貨に対する為替レート（1単位 = 基準通貨何単位）</string>
+    <string name="rate_row_prefix_fmt">1 %1$s =</string>
+    <string name="rate_line_fmt">1 %1$s = %2$s %3$s</string>
+    <string name="unified_rates_note_fmt">レート：%1$s</string>
+    <string name="unified_total_fmt">%1$s での合計：%2$s</string>
+    <string name="unified_breakdown_line_fmt">%1$s = %2$s</string>
+    <string name="settlement_section_with_currency_fmt">%1$s — %2$s</string>
+    <string name="section_total_fmt">合計：%1$s</string>
+    <string name="unified_section_title_fmt">統合精算 — 基準：%1$s</string>
+    <string name="calc_table_button">計算表</string>
+    <string name="calc_table_title">計算表</string>
+    <string name="calc_table_subtitle_fmt">%1$s — %2$s</string>
+    <string name="calc_table_title_currency_fmt">%1$s — %2$s</string>
+    <string name="calc_col_expense"># / 支出</string>
+    <string name="calc_col_impact_expense"># / 支出 — 影響</string>
+    <string name="calc_cell_payer_amount_fmt">支払者 %1$s • %2$s</string>
+    <string name="calc_row_total_paid">支払合計</string>
+    <string name="calc_row_fair_share">公平な負担額</string>
+    <string name="calc_row_net_balance">純残高</string>
+    <string name="calc_no_expenses">この通貨の支出はありません。</string>
+    <string name="calc_excel_expense_fmt">%1$s. %2$s — 支払者 %3$s（%4$s）</string>
+    <string name="calc_excel_impact_section">支出ごとの符号付き影響（支払 − 負担）</string>
+    <string name="calc_export_button">エクスポート / 共有</string>
+    <string name="calc_export_title">計算表をエクスポート</string>
+    <string name="calc_export_hint">1つ以上の形式を選んでください</string>
+    <string name="calc_export_image">画像（PNG）</string>
+    <string name="calc_export_image_desc">計算表の画像</string>
+    <string name="calc_export_excel">Excelファイル（.xlsx）</string>
+    <string name="calc_export_excel_desc">通貨ごとに1シート、数値セル</string>
+    <string name="calc_export_confirm">共有</string>
+    <string name="calc_export_select_one">形式を1つ以上選んでください。</string>
+    <string name="calc_export_error">計算表のファイルを作成できませんでした。</string>
+    <string name="calc_export_chooser_title">計算表を共有</string>
+    <string name="calc_export_subject">計算表 — trip treasurer</string>
+    <string name="report_currency_total_fmt">%1$s：%2$s</string>
+    <string name="report_currency_balances_header_fmt">— 残高（%1$s）—</string>
+    <string name="report_currency_settlements_header_fmt">— 最終精算（%1$s）—</string>
+    <string name="report_unified_balances_header_fmt">— 残高（%1$s に統一）—</string>
+    <string name="report_unified_settlements_header_fmt">— 最終精算（%1$s に統一）—</string>
+
+    <!-- v1.2.0: Treasurer (مادرخرج) & initial trip fund -->
+    <string name="treasurer_badge">会計係</string>
+    <string name="name_with_badge_fmt">%1$s [%2$s]</string>
+    <string name="family_treasurer_toggle">この家族が旅行の会計係です</string>
+    <string name="family_treasurer_selected_hint">旅行の開始資金はこの家族に預けます。ほかの各家族のカードに、最初にいくら出したかを記録してください — 支出は誰でも支払えます。</string>
+    <string name="contribution_no_treasurer_hint">会計係がまだ選ばれていません。先にどれか1つの家族で「この家族が旅行の会計係です」をオンにすると、各家族の開始資金を記録できます。</string>
+    <string name="contribution_section_title_fmt">%1$s（会計係）に渡した開始資金</string>
+    <string name="contribution_section_hint">この家族が旅行の開始時に会計係へ渡した金額。渡していない場合は空欄か 0。</string>
+    <string name="contribution_amount_hint_fmt">開始資金（%1$s）</string>
+    <string name="error_contribution_amount">0 または正の数を入力してください。</string>
+    <string name="contribution_dialog_title_fmt">開始資金 — %1$s</string>
+    <string name="contribution_dialog_hint_fmt">%1$s が旅行の開始時に会計係（%2$s）へ渡した金額。渡していない場合は空欄か 0。</string>
+    <string name="clear_all">すべてクリア</string>
+    <string name="contribution_summary_fmt">開始資金：%1$s</string>
+    <string name="contribution_none">未設定</string>
+    <string name="delete_treasurer_warning">この家族は旅行の会計係です。削除すると会計係の役割も外れ、記録されたすべての開始資金が消去されます。</string>
+    <string name="edit_contribution_desc">開始資金を編集</string>
+    <string name="settlement_fund_row_fmt">渡した開始資金：%1$s • 実質支払：%2$s</string>
+    <string name="settlement_treasurer_fund_row_fmt">受取資金：%1$s • 実質支払：%2$s</string>
+    <string name="settlement_pool_title_fmt">会計係：%1$s</string>
+    <string name="settlement_pool_received_fmt">各家族から受け取った資金：%1$s</string>
+    <string name="settlement_pool_edit_hint">家族の開始資金をタップして追加・編集</string>
+    <string name="export_pool_summary_fmt">会計係：%1$s • 各家族から受け取った資金：%2$s</string>
+    <string name="report_family_line_treasurer">• %1$s [%2$s]：%3$s</string>
+    <string name="report_pool_line_fmt">会計係：%1$s • 各家族から受け取った資金：%2$s</string>
+    <string name="report_balance_line_fund_creditor">• %1$s（%2$s 口）：支払 %3$s | 資金 %4$s | 負担 %5$s | 債権 %6$s</string>
+    <string name="report_balance_line_fund_debtor">• %1$s（%2$s 口）：支払 %3$s | 資金 %4$s | 負担 %5$s | 債務 %6$s</string>
+    <string name="report_balance_line_fund_settled">• %1$s（%2$s 口）：支払 %3$s | 資金 %4$s | 負担 %5$s | 精算済み</string>
+    <string name="calc_row_initial_fund">開始資金</string>
+
+    <!-- v1.2.2: PDF export -->
+    <string name="share_option_pdf">レポートPDF</string>
+    <string name="share_option_pdf_desc">精算レポート全体をPDFファイルで</string>
+    <string name="share_pdf_chooser_title">レポートPDFを共有</string>
+    <string name="share_pdf_subject">旅行レポート — trip treasurer</string>
+    <string name="share_pdf_error">レポートPDFを作成できませんでした。</string>
+    <string name="calc_export_pdf">表PDF</string>
+    <string name="calc_export_pdf_desc">カスタムPDFページに表を全幅で表示</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">テキストレポート全文</string>
+    <string name="expense_exclude_members">メンバーを除外</string>
+    <string name="expense_exclusions_fmt">除外：%1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s（%2$s）</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−大人 %1$s 人</string>
+    <string name="excl_child_fmt">−子ども %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$s大</string>
+    <string name="excl_child_short_fmt">−子%1$s</string>
+    <string name="exclude_dialog_title_fmt">メンバーを除外 — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">家族の分担：%1$s</string>
+    <string name="exclude_adults_label">除外する大人</string>
+    <string name="exclude_children_label">除外する子ども</string>
+    <string name="exclude_child_option_fmt">%1$s（分担 %2$s）</string>
+    <string name="exclude_preview_fmt">実質分担：%1$s / %2$s</string>
+    <string name="exclude_all_members_note">全員が除外されています — この家族には分担がありません。</string>
+    <string name="exclude_clear">クリア</string>
+    <string name="exclude_minus_desc">減らす</string>
+    <string name="exclude_plus_desc">増やす</string>
+    <string name="report_expense_line_excluded">• %1$s：%2$s — 支払者 %3$s — 除外：%4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — 除外：%2$s</string>
+</resources>

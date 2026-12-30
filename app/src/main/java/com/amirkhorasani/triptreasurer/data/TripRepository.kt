@@ -321,7 +321,7 @@ object TripRepository {
 
     /** Splits a comma separated currency list (English `,` or Persian/Arabic `،`), trims and dedupes. */
     fun parseCurrencies(raw: String, fallback: String): List<String> {
-        val parts = raw.split(',', '،').map { it.trim() }.filter { it.isNotEmpty() }
+        val parts = raw.split(',', '،', '，', '、').map { it.trim() }.filter { it.isNotEmpty() }
         val distinct = LinkedHashSet<String>()
         for (p in parts) distinct.add(p)
         if (distinct.isEmpty()) distinct.add(fallback)

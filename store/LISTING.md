@@ -1,4 +1,4 @@
-# Store listing pack — trip treasurer v1.2.3 (Myket & Cafe Bazaar)
+# Store listing pack — trip treasurer v1.2.4 (Myket & Cafe Bazaar)
 
 > Copy-paste ready listing text, assets and screenshot checklist. This file deliberately avoids
 > promotional superlatives (such as «بهترین»، «بزرگ‌ترین»، «اولین») to match store review rules.
@@ -41,10 +41,17 @@
 - **تسویه حساب پایان سفر:** مجموع هزینه، سهم هر خانواده، وضعیت طلبکار/بدهکار/تسویه‌شده و فهرست کمترین انتقال‌ها برای بده‌بستان نهایی.
 - **خروجی متن، عکس و PDF برای گزارش:** گزارش کامل سفر را به‌صورت متن، تصویر یا فایل PDF صفحه A4 (فارسی/عربی راست‌به‌چپ، با فونت استعداد) بگیرید و به اشتراک بگذارید. در PDF گزارش، زیر کارت‌های تصویری تسویه حساب، **متن کامل گزارش** (دقیقاً همان متن گزینهٔ «متن») با صفحه‌بندی خودکار خط‌به‌خط هم اضافه می‌شود.
 - **جدول محاسبات با خروجی عکس، اکسل و PDF:** جدول هر ارز با ستون `# / شرح خرید` (زیرنویس دوخطی پرداخت‌کننده و مبلغ)، سهم و اثر هر خانواده و ردیف‌های پرداختی، پول اولیه، سهم واقعی و تراز؛ خروجی PNG، فایل واقعی Excel (`.xlsx`) و PDF با عرض کامل و بدون بُرش.
-- **سه‌زبانه و شش رنگ‌بندی:** فارسی، انگلیسی و عربی؛ شش پالت رنگی Material 3.
+- **ده‌زبانه و شش رنگ‌بندی:** انگلیسی، فارسی، عربی، اسپانیایی، آلمانی، سوئدی، فرانسوی، چینی ساده‌شده، کره‌ای و ژاپنی که از منوی کشویی جمع‌وجور تنظیمات انتخاب می‌شوند؛ شش پالت رنگی Material 3.
+- **جداکنندهٔ سه رقم زنده:** مبلغ خرید، پول اولیه و نرخ ارز همان‌طور که تایپ می‌کنید سه‌رقمی جدا می‌شوند (`1000000` ← `1,000,000`) و رقم‌های فارسی/عربی و اعشار حفظ می‌شوند؛ همهٔ گزارش‌ها و خروجی‌ها هم جداکنندهٔ سه‌رقمی یکسان دارند.
 - **مناسب تبلت و نمایشگر عریض:** محتوای صفحه روی تبلت در ستونی خوانا (حداکثر ۷۲۰dp) وسط‌چین می‌شود و پنجرهٔ جدول محاسبات از فضای عریض صفحه استفاده می‌کند.
 - **کاملاً آفلاین و خصوصی:** بدون اینترنت، بدون تبلیغات، بدون جمع‌آوری داده. برای افزودن مخاطب از انتخابگر خود اندروید استفاده می‌شود و هیچ مجوزی برای خواندن دفترچه تلفن درخواست نمی‌شود.
 - **دسترسی به مخاطبین و تماس:** افزودن نام و شماره از انتخابگر مخاطبین اندروید؛ باز کردن شماره‌گیر و ساخت پیامک ازپیش‌نوشته برای هر بدهکار.
+
+### تغییرات نسخهٔ ۱٫۲٫۴
+- **هفت زبان جدید (مجموعاً ۱۰ زبان):** اسپانیایی (Español)، آلمانی (Deutsch)، سوئدی (Svenska)، فرانسوی (Français)، چینی ساده‌شده (简体中文)، کره‌ای (한국어) و ژاپنی (日本語) با ترجمهٔ کامل ۳۲۰ رشتهٔ رابط کاربری، نام ماه‌ها و همهٔ برچسب‌های جدول محاسبات، گزارش‌ها و خروجی‌ها اضافه شدند.
+- **انتخابگر زبان به‌صورت منوی کشویی:** به‌جای فهرست بلند رادیویی، یک منوی کشویی تمیز در تنظیمات، زبان فعلی را نشان می‌دهد و «پیش‌فرض سیستم» + هر ۱۰ زبان را با نام بومی فهرست می‌کند؛ برای اندروید ۱۳+ هم `locales_config.xml` ثبت شده است.
+- **جداکنندهٔ سه رقم زنده برای مبلغ‌ها:** فیلد مبلغ خرید، پول اولیهٔ مادرخرج (تک‌ارزی و چندارزی، در فرم خانواده و ویرایش سریع) و نرخ ارز در تسویه همان‌طور که تایپ می‌کنید سه‌رقمی جدا می‌شوند (`1000000` ← `1,000,000`)، نقطهٔ اعشار و رقم‌های بعدش حفظ می‌شوند، ممیز اعشار ویرگولی پذیرفته می‌شود و رقم‌های فارسی/عربی/تمام‌عرض (`۰۱۲۳۴۵۶۷۸۹`، `٠١٢٣٤٥٦٧٨٩`، `۱۲۳۴`) به‌درستی خوانده می‌شوند.
+- نمایش همهٔ مبلغ‌ها، جدول محاسبات، گزارش متنی، PDF گزارش، PDF جدول و فایل اکسل جداکنندهٔ سه‌رقمی یکسان دارند و داده‌های ذخیره‌شدهٔ نسخه‌های قبل بدون تغییر باز می‌شوند.
 
 ### تغییرات نسخهٔ ۱٫۲٫۳
 - **PDF گزارش حالا متن کامل گزارش را هم دارد:** زیر آخرین کارت تصویری تسویه حساب، خط جداکننده و عنوان «متن کامل گزارش» می‌آید و بعد دقیقاً همان متن گزینهٔ «متن گزارش» با فونت استعداد، جهت درست راست‌به‌چپ/چپ‌به‌راست و صفحه‌بندی خودکار خط‌به‌خط (بدون بریده شدن هیچ خطی) در هر تعداد صفحهٔ A4 که لازم باشد ادامه پیدا می‌کند.
@@ -62,6 +69,7 @@
 
 ### چک‌لیست اسکرین‌شات برای استور
 1. صفحهٔ خانواده‌ها (با نشان مادرخرج و پول اولیه)
+1b. تنظیمات با منوی کشویی زبان (۱۰ زبان) و فیلد مبلغ با جداکنندهٔ سه رقم
 2. صفحهٔ خریدها با چند ارز
 3. صفحهٔ تسویه حساب (خلاصهٔ صندوق، وضعیت خانواده‌ها و انتقال‌ها)
 4. پنجرهٔ اشتراک‌گذاری گزارش با سه گزینه (متن / عکس / PDF گزارش — PDF شامل متن کامل گزارش)
@@ -93,10 +101,17 @@
 - **End-of-trip settlement** — total cost, each family's fair share, creditor/debtor/settled status and a minimal transfer plan.
 - **Text, image and PDF report export** — share the full trip report as plain text, a crisp image or an A4 PDF (RTL-aware for Persian/Arabic, with the Estedad font for Persian). The Report PDF appends the **full text report** underneath the visual settlement cards, paginated line by line across as many A4 pages as needed.
 - **Calculation table with PNG, Excel and PDF export** — one clearly titled table per currency with a two-line payer/amount subtitle in the `# / Expense` column, per-family share and signed impact, and Total paid, Initial fund, Fair share and Net balance rows. Export a PNG image, a real Excel workbook (`.xlsx`) or a full-width PDF table with no clipped columns.
-- **Trilingual & six Material 3 themes** — English, فارسی and العربية, with six colour palettes.
+- **10 languages & six Material 3 themes** — English, فارسی, العربية, Español, Deutsch, Svenska, Français, 简体中文, 한국어 and 日本語, picked from a compact dropdown menu in Settings, with six colour palettes.
+- **Live 3-digit thousand separators** — expense amounts, initial fund contributions and exchange rates are grouped with 3-digit separators while typing (`1000000` → `1,000,000`), keeping decimals and normalizing Persian/Arabic/full-width digits; every report and export uses the same grouping.
 - **Tablet and wide-screen friendly** — on tablets the main content stays centered in a readable column (max 720dp) while the Calculation table dialog uses the available wide screen.
 - **Fully offline & private** — no internet, no ads, no data collection. Contacts are added through Android's system contact picker; the app never requests permission to read your address book.
 - **Contacts, dialer and SMS helpers** — pick a name and phone number from the system contact picker, tap a number to open the dialer, and prepare a pre-filled settlement SMS for a debtor.
+
+### What's new in v1.2.4
+- **7 new languages (10 total):** Spanish (Español), German (Deutsch), Swedish (Svenska), French (Français), Simplified Chinese (简体中文), Korean (한국어) and Japanese (日本語) with complete translations of all 320 UI strings, month names and every label in the calculation table, reports and exports.
+- **Language picker as a dropdown menu:** instead of a tall radio list, Settings now shows a compact dropdown with the current language and lists System default + all 10 languages by their native names; `locales_config.xml` registers them for Android 13+ per-app language settings.
+- **Live 3-digit thousand separators for money inputs:** expense amount, initial fund contributions (single and multi-currency, in the family dialog and quick editor) and exchange rates group the integer part while typing (`1000000` → `1,000,000`), preserve the decimal point and decimals, accept comma-decimal keyboards and normalize Persian/Arabic/full-width digits (`۰۱۲۳۴۵۶۷۸۹`, `٠١٢٣٤٥٦٧٨٩`, `１２３４`).
+- Every displayed amount, the calculation table, text report, Report PDF, Table PDF and Excel file share the same 3-digit grouping; trips saved by earlier versions load unchanged.
 
 ### What's new in v1.2.3
 - **Report PDF now includes the full text report:** below the last visual settlement card a divider and heading (**Full Text Report** / «متن کامل گزارش» / «النص الكامل للتقرير») are added, followed by the exact same text as the **Text report** share option, laid out with Estedad (Persian) and correct RTL/LTR direction and paginated automatically line by line across extra A4 pages without cutting a line.
@@ -114,6 +129,7 @@
 
 ### Screenshot checklist for stores
 1. Families screen (treasurer badge and initial fund)
+1b. Settings with the language dropdown (10 languages) and a money field showing 3-digit separators
 2. Expenses screen with multiple currencies
 3. Settlement screen (pool summary, family balances and transfers)
 4. Share Report dialog showing three choices (Text / Image / Report PDF — the PDF includes the full text report)

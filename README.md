@@ -10,9 +10,9 @@
 
 [English](#english) · [فارسی](#persian) · [العربية](#arabic)
 
-[**⬇ Download TripTreasurer-v1.2.3.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.3.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
+[**⬇ Download TripTreasurer-v1.2.4.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.4.apk) · [Releases page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest)
 
-<sub>Android 7.0+ (API 24+) · ~5.4 MB · no permissions requested</sub>
+<sub>Android 7.0+ (API 24+) · ~5.5 MB · no permissions requested</sub>
 
 </div>
 
@@ -38,18 +38,19 @@
 - ⚖️ **End-of-trip settlement** — total trip cost, total share units, cost per full share, and for every family: paid, fair share, balance and creditor / debtor / settled status, plus the per-adult and per-child cost. The final settlement is a greedy minimum-transfer plan (largest debtor pays largest creditor until everything is even, at most one payment fewer than the number of families involved). Balances are rounded to whole units with the largest-remainder method so they still add up to exactly zero. With several currencies, settlement works either **per currency** or **unified in the base currency** using your exchange rates. When a trip has a treasurer, each family’s card also shows **initial fund given** (or **fund received** for the treasurer) and **effective paid** so every number is 100% transparent.
 - 📤 **Share as text, image or PDF** — on the Settlement tab, *Share report* opens a clean choice dialog: the whole trip (families, expenses, balances and the final settlement) as a plain-text report, or a crisp PNG **full Settlement page screenshot** — brand header, the hero **Total trip cost** card (total, shares, cost per full unit), per-family balances and minimal transfers. In multi-currency per-currency mode every currency gets its own complete block with its own hero card; in unified mode the converted total and exchange rates are shown. When a treasurer exists, the report and the screenshot also include the treasurer badge, a pool-received line per currency, and each family’s initial fund and effective paid. The export forces the correct RTL/LTR direction and arrow orientation off-screen (arrows are no longer flipped) and uses the Estedad font in Persian. A third **Report PDF** option exports the same layout as a paginated A4 portrait PDF with the new `tt` logo badge.
 - 🧮 **Detailed calculation table with PNG, Excel and PDF export** — right below *Share report*, the **Calculation table** button opens a scrollable (horizontal & vertical) matrix with one clearly titled table per currency: first column `#` and expense (with payer and amount), every family as a column, and in each expense row every family's **share** plus the **signed impact** (`+` green when they paid more than their share, `−` red when they owe), and bottom rows for **Total paid**, **Initial fund** (when a treasurer exists: `+deposit` for contributors and `−pool` for the treasurer, so every column visibly adds up to the Net balance), **Fair share** and **Net balance**. *Export / Share* offers three checkboxes — **Image (PNG)**, **Excel (.xlsx)** and **Table PDF** — tick one or more: the PNG is rendered off-screen with explicit RTL/LTR and the Estedad font, measured **unconstrained** so the whole table (all families and all rows) is exported unclipped; and the `.xlsx` is a real workbook built in pure Kotlin (no library) with one worksheet per currency, bold headers, numeric cells so Excel can sum and format them, the same Initial fund row, and a right-to-left sheet view for Persian/Arabic; the **Table PDF** uses Android's built-in `PdfDocument` on a custom page fitted to the full unconstrained table, so no family column is clipped.
+- 🆕 **What's new in v1.2.4** — **7 new languages (10 total):** complete translations for **Español, Deutsch, Svenska, Français, 简体中文, 한국어 and 日本語** cover every one of the 320 UI strings, the three month arrays and every label in the calculation table, text report, Report PDF, Table PDF and Excel `.xlsx`; the Settings language picker is now a compact **dropdown menu** showing the current language and listing System default + all 10 languages by native name, and `locales_config.xml` registers them for Android 13+ per-app language settings. The new locales use Gregorian calendars and LTR layout by default and rely on Android's built-in CJK fonts (no huge bundled font files; Estedad stays for Persian only). **Live 3-digit thousand separators:** a reusable `ThousandsTextWatcher` formats money inputs as you type — Expense amount, Initial fund contributions (add/edit family & quick edit dialogs, single and multi-currency) and Settlement exchange rates — grouping the integer part (`1000000` → `1,000,000`) while keeping the caret in place, preserving the decimal point and trailing decimals (`1234.` → `1,234.`), accepting comma-decimal keyboards, and normalizing Persian/Arabic-Indic/full-width digits and separators (`۰۱۲۳۴۵۶۷۸۹`, `٠١٢٣٤٥٦٧٨٩`, `１２３４`) so stored numbers and all displayed amounts, reports, PNG/PDF exports and Excel sheets keep consistent 3-digit grouping. Privacy policy: [PRIVACY.md](PRIVACY.md) · store copy: [store/LISTING.md](store/LISTING.md).
 - 🆕 **What's new in v1.2.3** — **Report PDF now includes the full text report:** underneath the last visual settlement card the PDF adds a divider + heading (*Full Text Report* / «متن کامل گزارش» / «النص الكامل للتقرير») and then renders the **exact same plain text as the *Text report* share option** with Android `StaticLayout` (Estedad font for Persian, RTL direction for فارسی/العربية, LTR for English, ~10.5 pt, 1.15 line spacing, same margins), paginating automatically line by line across as many A4 pages as needed without ever cutting a line in half. **Per-member exclusions inside a family for any expense:** in the add/edit expense dialog every included family now shows a compact chip (*Exclude members* / «مستثنی کردن فرد خاص» / «استثناء أفراد») that turns into a summary badge once active (e.g. `−۱ بزرگسال`, `−کودک ۲`); tapping it opens a clean dialog with an excluded-adults stepper strictly bounded `0 … family.adults`, one checkbox per child (each labelled with that child's own share weight), a live effective-share preview (`سهم مؤثر: ۲٫۵ از ۳٫۵`), a Clear action and a clear note when every member is excluded. Excluded members drop out of that expense's weight math while the rest of the family keeps its normal share (weight `0.0` when everyone is excluded; if every participating family ends up at `0.0` the payer bears the whole amount so sums stay exact: `sum(fairShares) == amount` and `sum(netBalances) == 0`). Stale values are clamped automatically after a family is edited, saved trips load unchanged (the new JSON fields are optional with defaults), and a compact exclusion note is shown on the expense card, the calculation-table cells (e.g. `−۱ب −ک۲`), the text report, the Report PDF, the calculation-table PNG/PDF and the Excel `.xlsx` labels. Privacy policy: [PRIVACY.md](PRIVACY.md) · store copy: [store/LISTING.md](store/LISTING.md).
 - 🆕 **What's new in v1.2.2** — the Calculation table's `# / Expense` payer/amount subtitle now wraps cleanly over **two lines** with a wider first column; both **Share report** and **Export calculation table** now offer a third **PDF** option (Report PDF in A4 portrait, paginated by card with the Estedad font and RTL support; Table PDF on a custom full-width page), and checking 2–3 formats shares them together; the new teal-cyan `tt` two-way-arrow **logo** is used for the launcher (adaptive + round), the app toolbar and exported headers, with a 512×512 store icon in `store/icon-512.png`; **tablets and wide screens** keep the main content centered at up to 720dp wide while the Calculation table dialog still uses 96% of the screen. Privacy policy: [PRIVACY.md](PRIVACY.md) · store copy: [store/LISTING.md](store/LISTING.md).
-- 🌐 **Trilingual UI with proper RTL** — English, فارسی and العربية. By default the app follows the phone's language and switches the layout direction (RTL/LTR) automatically; the language can be changed any time from the picker inside Settings.
+- 🌐 **10-language UI with proper RTL** — English, فارسی, العربية, Español, Deutsch, Svenska, Français, 简体中文, 한국어 and 日本語, picked from a compact **dropdown menu** in Settings (System default + all 10 languages by native name). By default the app follows the phone's language, switches the layout direction (RTL/LTR) automatically, and uses the Gregorian calendar for the 7 new languages.
 - 🎨 **Six Material 3 theme presets** — Teal, Ocean, Violet, Coral, Rose and Slate, applied instantly from Settings, plus a *delete all trips and data* reset that starts you with a fresh empty trip.
 
 ### Download & install
 
-1. Download the latest APK: [**TripTreasurer-v1.2.3.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.3.apk) (about 5.4 MB — 5,611,153 bytes).
+1. Download the latest APK: [**TripTreasurer-v1.2.4.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.4.apk) (about 5.5 MB — 5,727,401 bytes).
 2. Open it on a phone running **Android 7.0 (API 24) or newer**.
 3. If Android asks, allow installation from this source and confirm.
 
-The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). v1.2.3 is signed with the same permanent release key (store-ready) as v1.2.2, v1.2.1, v1.2.0, v1.1.0 and v1.0.1, so it updates cleanly on top of v1.2.2, v1.2.1, v1.2.0, v1.1.0 or v1.0.1 without losing any data. If an earlier debug-signed v1.0.0 is still installed, uninstall it once before installing v1.2.3.
+The APK is built automatically on every push to `main` and published on the [`latest` release page](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). v1.2.4 is signed with the same permanent release key (store-ready) as v1.2.3, v1.2.2, v1.2.1, v1.2.0, v1.1.0 and v1.0.1, so it updates cleanly on top of v1.2.3, v1.2.2, v1.2.1, v1.2.0, v1.1.0 or v1.0.1 without losing any data. If an earlier debug-signed v1.0.0 is still installed, uninstall it once before installing v1.2.4.
 
 ### How the split is calculated
 
@@ -70,7 +71,7 @@ The APK is built automatically on every push to `main` and published on the [`la
 | Build | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (release-signed via GitHub Actions secrets) / `gradle assembleDebug` |
 | Storage | `SharedPreferences` + `org.json` — one local JSON document, no database, no network |
 | Libraries | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 · ConstraintLayout 2.1.4 · ConstraintLayout 2.1.4 |
-| Localization | `res/values` (English, default) · `values-fa` (فارسی) · `values-ar` (العربية) |
+| Localization | `res/values` (English, default) · `values-fa` (فارسی) · `values-ar` (العربية) · `values-es` (Español) · `values-de` (Deutsch) · `values-sv` (Svenska) · `values-fr` (Français) · `values-zh-rCN` (简体中文) · `values-ko` (한국어) · `values-ja` (日本語) |
 | Persian font | [Estedad](https://github.com/aminabedi68/Estedad) (استعداد) by Amin Abedi — SIL Open Font License 1.1, bundled as static Regular/Medium/Bold weights and applied to the Persian theme |
 
 ### Build & CI
@@ -79,7 +80,7 @@ The GitHub Actions workflow [`.github/workflows/build-apk.yml`](.github/workflow
 
 1. Sets up JDK 17 and Gradle 8.9
 2. Runs `gradle assembleRelease`, signed with the release key from the GitHub Actions secrets (falls back to `gradle assembleDebug` when the secrets are not configured)
-3. Copies the APK to `dist/TripTreasurer-v<version>.apk` (for v1.2.3: `dist/TripTreasurer-v1.2.3.apk`)
+3. Copies the APK to `dist/TripTreasurer-v<version>.apk` (for v1.2.4: `dist/TripTreasurer-v1.2.4.apk`)
 4. Publishes it to the [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) GitHub Release
 
 To build locally:
@@ -106,7 +107,14 @@ app/src/main/
 └── res/
     ├── values/        English (default)
     ├── values-fa/     فارسی
-    └── values-ar/     العربية
+    ├── values-ar/     العربية
+    ├── values-es/     Español
+    ├── values-de/     Deutsch
+    ├── values-sv/     Svenska
+    ├── values-fr/     Français
+    ├── values-zh-rCN/ 简体中文
+    ├── values-ko/     한국어
+    └── values-ja/     日本語
 ```
 
 [↑ Back to top](#top)
@@ -137,18 +145,19 @@ app/src/main/
 - ⚖️ **تسویه حساب پایان سفر** — مجموع هزینه سفر، مجموع سهم‌ها، هزینه هر سهم کامل و برای هر خانواده: پرداخت‌شده، سهم واقعی، مانده حساب و وضعیت طلبکار / بدهکار / تسویه‌شده، به‌همراه سهم هر بزرگسال و هر کودک. «بده‌بستان نهایی» با روش حریصانه و کمترین تعداد انتقال ساخته می‌شود (بزرگ‌ترین بدهکار به بزرگ‌ترین طلبکار می‌پردازد تا همه حساب‌ها صفر شود؛ حداکثر یک انتقال کمتر از تعداد خانواده‌های درگیر). مانده‌ها به روش بزرگ‌ترین باقیمانده به واحد صحیح گرد می‌شوند تا جمعشان دقیقاً صفر بماند. در حالت چندارزی، تسویه حساب به دو صورت «جداگانه برای هر ارز» یا «یکپارچه بر اساس ارز اصلی» با نرخ‌های ارز شما انجام می‌شود. وقتی سفر مادرخرج دارد، کارت هر خانواده **پول اولیهٔ داده‌شده** (برای مادرخرج: **صندوق دریافتی**) و **پرداختی مؤثر** را هم نشان می‌دهد تا همهٔ اعداد شفاف باشند.
 - 📤 **اشتراک‌گذاری به‌صورت متن، عکس یا PDF** — در تب تسویه حساب، دکمه «اشتراک‌گذاری گزارش» یک پنجره انتخاب تمیز باز می‌کند: کل سفر (خانواده‌ها، خریدها، مانده‌ها و بده‌بستان نهایی) به‌صورت متن ساده، یا **تصویر کامل صفحه تسویه حساب**: سربرگ برند، کارت خلاصه **کل هزینه سفر** (مبلغ کل، مجموع سهم‌ها، هزینه هر سهم کامل)، وضعیت هر خانواده و بده‌بستان نهایی. در حالت چندارزیِ جداگانه، هر ارز بلوک کامل خودش را با کارت خلاصه مخصوص خود دارد و در حالت یکپارچه، مبلغ کل تبدیل‌شده و نرخ‌ها هم نمایش داده می‌شوند. در تصویر خروجی جهت راست‌به‌چپ/چپ‌به‌راست و جهت فلش‌ها صریحاً اعمال می‌شود (فلش‌ها دیگر برعکس نمی‌شوند) و در فارسی فونت استعداد استفاده می‌شود. گزینهٔ سوم **PDF گزارش** همان صفحه را به‌صورت PDF عمودی A4 و صفحه‌بندی‌شده با لوگوی جدید `tt` خروجی می‌گیرد. وقتی مادرخرج وجود دارد، گزارش متنی و تصویر خروجی هم نشان مادرخرج، خط صندوق دریافتی برای هر ارز و پول اولیه و پرداختی مؤثر هر خانواده را نشان می‌دهند.
 - 🧮 **جدول محاسبات با خروجی عکس، اکسل و PDF** — دکمه «جدول محاسبات» زیر دکمه اشتراک‌گذاری، ماتریسی قابل اسکرول (افقی و عمودی) باز می‌کند: برای هر واحد پولی یک جدول با عنوان مشخص؛ ستون اول `#` و شرح خرید (با پرداخت‌کننده و مبلغ)، هر خانواده یک ستون، و در هر خرید سهم هر خانواده به‌همراه اثر علامت‌دار آن (سبز `+` وقتی بیش از سهمش پرداخته و قرمز `−` وقتی بدهکار است) و ردیف‌های پایانی **پرداختی**، **پول اولیه** (وقتی مادرخرج وجود دارد: `+` مبلغ داده‌شده برای هر خانواده و `−` کل صندوق برای مادرخرج تا جمع هر ستون به‌طور دیداری به **تراز** برسد)، **سهم واقعی** و **تراز**. دکمه «اشتراک‌گذاری / خروجی» سه گزینه دارد و می‌توانید یک یا چند مورد را تیک بزنید: **عکس (PNG)** که با جهت RTL/LTR صریح و فونت استعداد و **بدون محدودیت عرض** رندر می‌شود تا کل جدول (همهٔ خانواده‌ها و همهٔ ردیف‌ها) بدون بُرش باشد، و **فایل اکسل (.xlsx)** که یک ورک‌بوک واقعی (ساخته‌شده با Kotlin خالص و بدون کتابخانه) است: برای هر واحد پولی یک برگه، سربرگ پررنگ، خانه‌های عددی برای جمع‌زدن در اکسل، همان ردیف **پول اولیه** و نمایش برگه راست‌به‌چپ در فارسی و عربی؛ **PDF جدول** با `PdfDocument` داخلی اندروید و صفحه‌ای هم‌اندازهٔ جدول کامل و بدون محدودیت عرض ساخته می‌شود تا هیچ ستون خانواده‌ای بریده نشود.
+- 🆕 **تغییرات نسخهٔ ۱٫۲٫۴** — **هفت زبان جدید (مجموعاً ۱۰ زبان):** ترجمهٔ کامل **اسپانیایی (Español)، آلمانی (Deutsch)، سوئدی (Svenska)، فرانسوی (Français)، چینی ساده‌شده (简体中文)، کره‌ای (한국어) و ژاپنی (日本語)** برای همهٔ ۳۲۰ رشتهٔ رابط کاربری، هر سه آرایهٔ نام ماه‌ها و همهٔ برچسب‌های جدول محاسبات، گزارش متنی، PDF گزارش، PDF جدول و فایل اکسل (`.xlsx`) اضافه شد؛ انتخابگر زبان در تنظیمات حالا یک **منوی کشویی** جمع‌وجور است که زبان فعلی را نشان می‌دهد و پیش‌فرض سیستم + هر ۱۰ زبان را با نام بومی هر زبان فهرست می‌کند، و فایل `locales_config.xml` این زبان‌ها را برای تنظیم زبان هر برنامه در اندروید ۱۳ به بالا ثبت می‌کند. زبان‌های جدید به‌طور پیش‌فرض تقویم میلادی و چیدمان چپ‌به‌راست دارند و از فونت‌های بومی اندروید برای چینی/کره‌ای/ژاپنی استفاده می‌شود (هیچ فونت بزرگی به APK اضافه نشده و استعداد فقط برای فارسی می‌ماند). **جداکنندهٔ سه رقم زنده:** کلاس `ThousandsTextWatcher` مبلغ‌ها را همان‌طور که تایپ می‌کنید قالب‌بندی می‌کند — مبلغ خرید، پول اولیهٔ داده‌شده به مادرخرج (در فرم افزودن/ویرایش خانواده و پنجرهٔ ویرایش سریع، تک‌ارزی و چندارزی) و فیلدهای نرخ ارز در تسویه — قسمت صحیح را سه‌رقمی جدا می‌کند (`1000000` ← `1,000,000`) و نشانگر تایپ را سر جایش نگه می‌دارد، نقطهٔ اعشار و رقم‌های اعشاری را حفظ می‌کند (`1234.` ← `1,234.`)، صفحه‌کلیدهای با ممیز اعشار ویرگولی را می‌پذیرد و رقم‌ها و جداکننده‌های فارسی/عربی/تمام‌عرض (`۰۱۲۳۴۵۶۷۸۹`، `٠١٢٣٤٥٦٧٨٩`، `۱۲۳۴`) را نرمال می‌کند تا اعداد ذخیره‌شده و همهٔ مبلغ‌های نمایشی، گزارش‌ها، خروجی‌های PNG/PDF و برگه‌های اکسل جداکنندهٔ سه‌رقمی یکسان داشته باشند. سیاست حریم خصوصی: [PRIVACY.md](PRIVACY.md) · متن فروشگاه: [store/LISTING.md](store/LISTING.md).
 - 🆕 **تغییرات نسخهٔ ۱٫۲٫۳** — **PDF گزارش حالا متن کامل گزارش را هم دارد:** زیر آخرین کارت تصویریِ صفحهٔ تسویه حساب، یک خط جداکننده و عنوان «متن کامل گزارش» اضافه می‌شود و بعد **دقیقاً همان متنی که گزینهٔ «متن گزارش» اشتراک می‌گذارد** با `StaticLayout` اندروید (فونت استعداد برای فارسی، جهت راست‌به‌چپ برای فارسی/عربی و چپ‌به‌راست برای انگلیسی، قلم حدود ۱۰٫۵pt، فاصلهٔ خطوط ۱٫۱۵ و همان حاشیه‌ها) نوشته می‌شود و به‌صورت خط‌به‌خط در هر تعداد صفحهٔ A4 که لازم باشد ادامه پیدا می‌کند؛ هیچ خطی از وسط بریده نمی‌شود. **مستثنی کردن افراد خاص داخل یک خانواده برای هر خرید:** در پنجرهٔ افزودن/ویرایش خرید، کنار هر خانوادهٔ انتخاب‌شده یک دکمهٔ کوچک («مستثنی کردن فرد خاص») دیده می‌شود که بعد از انتخاب، به خلاصه‌ای مثل `−۱ بزرگسال` یا `−کودک ۲` تبدیل می‌شود؛ با لمس آن پنجره‌ای تمیز باز می‌شود با شمارندهٔ بزرگسالان مستثنی‌شده (فقط از ۰ تا تعداد بزرگسالان همان خانواده)، یک چک‌باکس برای هر کودک (با نمایش ضریب سهم همان کودک)، پیش‌نمایش زندهٔ سهم مؤثر (`سهم مؤثر: ۲٫۵ از ۳٫۵`)، دکمهٔ «پاک کردن» و یادآوری وقتی همهٔ اعضا مستثنی شده‌اند. اعضای مستثنی از محاسبهٔ وزن آن خرید کنار گذاشته می‌شوند و بقیهٔ خانواده سهم عادی خود را دارند (اگر همه مستثنی شوند وزن ۰ می‌شود و اگر همهٔ خانواده‌های شریک به ۰ برسند، پرداخت‌کننده کل مبلغ را می‌پذیرد تا جمع‌ها دقیق بمانند: `sum(fairShares) == amount` و `sum(netBalances) == 0`). اگر بعداً اعضای خانواده ویرایش شود، مقدارهای قدیمی خودکار محدود می‌شوند، سفرهای ذخیره‌شده بدون تغییر باز می‌شوند (فیلدهای جدید JSON اختیاری‌اند و مقدار پیش‌فرض دارند) و خلاصهٔ مستثنی‌ها روی کارت خرید، خانه‌های جدول محاسبات (مثل `−۱ب −ک۲`)، گزارش متنی، PDF گزارش، PNG/PDF جدول محاسبات و فایل اکسل (`.xlsx`) نمایش داده می‌شود. سیاست حریم خصوصی: [PRIVACY.md](PRIVACY.md) · متن فروشگاه: [store/LISTING.md](store/LISTING.md).
 - 🆕 **تغییرات نسخهٔ ۱٫۲٫۲** — زیرنویس پرداخت‌کننده و مبلغ در ستون `# / شرح خرید` جدول محاسبات حالا **دوخطی** نمایش داده می‌شود و ستون اول پهن‌تر شده است؛ پنجره‌های **اشتراک‌گذاری گزارش** و **خروجی جدول محاسبات** هر دو گزینهٔ سوم **PDF** دارند («PDF گزارش» به‌صورت A4 عمودی و صفحه‌بندی‌شده با فونت استعداد و پشتیبانی راست‌به‌چپ، و «PDF جدول» با صفحهٔ اختصاصی هم‌عرض جدول کامل)؛ با تیک زدن ۲ یا ۳ قالب، فایل‌ها با هم به اشتراک گذاشته می‌شوند. لوگوی جدید **سبزآبی `tt` با فلش دوطرفه** در آیکون برنامه (ساده، گرد و تطبیقی)، نوار بالای برنامه و سربرگ خروجی‌ها اعمال شد و آیکون ۵۱۲×۵۱۲ فروشگاه در `store/icon-512.png` قرار دارد. **تبلت و نمایشگر عریض:** محتوای اصلی روی صفحه‌های عریض در ستونی وسط‌چین با حداکثر عرض ۷۲۰dp نمایش داده می‌شود و پنجرهٔ جدول محاسبات همچنان ۹۶٪ عرض صفحه را می‌گیرد. سیاست حریم خصوصی: [PRIVACY.md](PRIVACY.md) · متن فروشگاه: [store/LISTING.md](store/LISTING.md).
-- 🌐 **رابط سه‌زبانه با راست‌به‌چپ درست** — فارسی، انگلیسی و عربی. زبان پیش‌فرض از زبان گوشی پیروی می‌کند و جهت چیدمان (RTL/LTR) خودکار عوض می‌شود؛ زبان را هر زمان می‌توانید از انتخابگر زبان در تنظیمات عوض کنید.
+- 🌐 **رابط ۱۰زبانه با راست‌به‌چپ درست** — انگلیسی، فارسی، عربی، اسپانیایی، آلمانی، سوئدی، فرانسوی، چینی ساده‌شده، کره‌ای و ژاپنی که از **منوی کشویی** جمع‌وجور تنظیمات انتخاب می‌شوند (پیش‌فرض سیستم + هر ۱۰ زبان با نام بومی). زبان پیش‌فرض از زبان گوشی پیروی می‌کند، جهت چیدمان (RTL/LTR) خودکار عوض می‌شود و تقویم پیش‌فرض هفت زبان جدید میلادی است.
 - 🎨 **شش رنگ‌بندی Material 3** — سبزابی، آبی اقیانوسی، بنفش، نارنجی مرجانی، صورتی سرخابی و خاکستری ذغالی که بلافاصله از تنظیمات اعمال می‌شوند، به‌همراه گزینه «حذف همه سفرها و داده‌ها» برای شروع دوباره با یک سفر خالی.
 
 ### دانلود و نصب
 
-1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.2.3.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.3.apk) (حدود ۵٫۴ مگابایت — ۵٬۶۱۱٬۱۵۳ بایت).
+1. آخرین نسخه را دانلود کنید: [**TripTreasurer-v1.2.4.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.4.apk) (حدود ۵٫۵ مگابایت — ۵٬۷۲۷٬۴۰۱ بایت).
 2. فایل را روی گوشی‌ای با **اندروید ۷٫۰ (API 24) یا جدیدتر** باز کنید.
 3. اگر اندروید اجازه خواست، نصب از این منبع را تأیید کنید.
 
-این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخهٔ ۱٫۲٫۳ با همان کلید دائمی (release key) نسخه‌های ۱٫۲٫۲، ۱٫۲٫۱، ۱٫۲٫۰، ۱٫۱٫۰ و ۱٫۰٫۱ امضا شده و آمادهٔ انتشار در مارکت است؛ بنابراین مستقیم روی ۱٫۲٫۲، ۱٫۲٫۱، ۱٫۲٫۰، ۱٫۱٫۰ یا ۱٫۰٫۱ نصب می‌شود و همهٔ داده‌ها حفظ می‌شوند. اگر نسخهٔ قدیمی ۱٫۰٫۰ با امضای debug هنوز روی گوشی نصب است، پیش از نصب ۱٫۲٫۳ یک‌بار آن را حذف کنید.
+این فایل APK با هر push روی شاخه `main` به‌طور خودکار ساخته و در [صفحه انتشار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) منتشر می‌شود. نسخهٔ ۱٫۲٫۴ با همان کلید دائمی (release key) نسخه‌های ۱٫۲٫۳، ۱٫۲٫۲، ۱٫۲٫۱، ۱٫۲٫۰، ۱٫۱٫۰ و ۱٫۰٫۱ امضا شده و آمادهٔ انتشار در مارکت است؛ بنابراین مستقیم روی ۱٫۲٫۳، ۱٫۲٫۲، ۱٫۲٫۱، ۱٫۲٫۰، ۱٫۱٫۰ یا ۱٫۰٫۱ نصب می‌شود و همهٔ داده‌ها حفظ می‌شوند. اگر نسخهٔ قدیمی ۱٫۰٫۰ با امضای debug هنوز روی گوشی نصب است، پیش از نصب ۱٫۲٫۴ یک‌بار آن را حذف کنید.
 
 ### سهم‌ها چگونه حساب می‌شود؟
 
@@ -169,7 +178,7 @@ app/src/main/
 | ساخت | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (با امضای دائمی از GitHub Actions secrets) / `gradle assembleDebug` |
 | ذخیره‌سازی | `SharedPreferences` + `org.json` — یک سند JSON محلی، بدون پایگاه داده و بدون شبکه |
 | کتابخانه‌ها | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 · ConstraintLayout 2.1.4 · ConstraintLayout 2.1.4 |
-| چندزبانه | `res/values` (انگلیسی، پیش‌فرض) · `values-fa` (فارسی) · `values-ar` (عربی) |
+| چندزبانه | `res/values` (انگلیسی، پیش‌فرض) · `values-fa` (فارسی) · `values-ar` (عربی) · `values-es` (اسپانیایی) · `values-de` (آلمانی) · `values-sv` (سوئدی) · `values-fr` (فرانسوی) · `values-zh-rCN` (چینی ساده‌شده) · `values-ko` (کره‌ای) · `values-ja` (ژاپنی) |
 | فونت فارسی | [استعداد (Estedad)](https://github.com/aminabedi68/Estedad) از امین عابدی — مجوز SIL OFL 1.1، همراه وزن‌های ثابت Regular/Medium/Bold و اعمال‌شده روی تم فارسی |
 
 ### ساخت و CI
@@ -178,7 +187,7 @@ app/src/main/
 
 1. JDK 17 و Gradle 8.9 را نصب می‌کند
 2. `gradle assembleRelease` را با کلید امضای دائمی از GitHub Actions secrets اجرا می‌کند (اگر secretها تنظیم نشده باشند، `gradle assembleDebug`)
-3. فایل APK را به `dist/TripTreasurer-v<version>.apk` کپی می‌کند (برای نسخهٔ ۱٫۲٫۳: `dist/TripTreasurer-v1.2.3.apk`)
+3. فایل APK را به `dist/TripTreasurer-v<version>.apk` کپی می‌کند (برای نسخهٔ ۱٫۲٫۴: `dist/TripTreasurer-v1.2.4.apk`)
 4. آن را در انتشار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) گیت‌هاب قرار می‌دهد
 
 برای ساخت روی سیستم خودتان:
@@ -205,7 +214,14 @@ app/src/main/
 └── res/
     ├── values/        انگلیسی (پیش‌فرض)
     ├── values-fa/     فارسی
-    └── values-ar/     عربی
+    ├── values-ar/     عربی
+    ├── values-es/     اسپانیایی
+    ├── values-de/     آلمانی
+    ├── values-sv/     سوئدی
+    ├── values-fr/     فرانسوی
+    ├── values-zh-rCN/ چینی ساده‌شده
+    ├── values-ko/     کره‌ای
+    └── values-ja/     ژاپنی
 ```
 
 [↑ بازگشت به بالا](#top)
@@ -238,18 +254,19 @@ app/src/main/
 - ⚖️ **تسوية نهاية الرحلة** — إجمالي تكلفة الرحلة، ومجموع وحدات الحصص، وتكلفة كل حصة كاملة، ولكل عائلة: المدفوع والحصة العادلة والرصيد والحالة (دائن / مدين / مسوّى)، إضافةً إلى تكلفة كل بالغ وكل طفل. وتُبنى «التسوية النهائية» بطريقة جشعة بأقل عدد من التحويلات (أكبر مدين يدفع لأكبر دائن حتى تتساوى جميع الأرصدة؛ بعدد تحويلات يقل بواحد على الأكثر عن عدد العائلات المشتركة). وتُقرَّب الأرصدة إلى وحدة صحيحة بطريقة أكبر باقٍ بحيث يبقى مجموعها صفرًا تمامًا. وفي وضع تعدد العملات تتوفر التسوية لكل عملة منفردة أو موحّدة بالعملة الأساسية بأسعار الصرف التي تدخلها. وعندما يكون في الرحلة أمين صندوق، تعرض بطاقة كل عائلة أيضًا **المبلغ الأولي المدفوع** (ولأمين الصندوق: **ما استلمه الصندوق**) و**المدفوع الفعلي** لتكون كل الأرقام واضحة تمامًا.
 - 📤 **المشاركة كنص أو صورة أو PDF** — في تبويب التسوية يفتح زر «مشاركة التقرير» نافذة اختيار أنيقة: الرحلة كاملة (العائلات، المشتريات، الأرصدة والتسوية النهائية) كنص عادي، أو **صورة كاملة لصفحة التسوية**: ترويسة التطبيق، وبطاقة **إجمالي تكلفة الرحلة** (الإجمالي، مجموع الحصص، تكلفة كل حصة كاملة)، وأرصدة العائلات والتحويلات النهائية. في وضع العملات المنفردة تحصل كل عملة على كتلة كاملة ببطاقة إجمالي خاصة بها، وفي الوضع الموحّد يظهر الإجمالي المحوَّل وأسعار الصرف. تُفرض على الصورة جهة RTL/LTR واتجاه الأسهم صراحةً (فلا تنعكس الأسهم بعد الآن) ويُستخدم خط استعداد في الفارسية. وعند وجود أمين صندوق، يتضمن التقرير النصي وصورة التصدير أيضًا شارة أمين الصندوق، وسطر ما استلمه الصندوق لكل عملة، والمبلغ الأولي والمدفوع الفعلي لكل عائلة. ويضيف الخيار الثالث **ملف PDF للتقرير** الصفحة نفسها كملف PDF عمودي بمقاس A4 ومقسّم إلى صفحات، مع شعار `tt` الجديد.
 - 🧮 **جدول الحسابات بتصدير صورة وإكسل وPDF** — يفتح زر «جدول الحسابات» أسفل زر المشاركة مصفوفة قابلة للتمرير أفقيًا وعموديًا: جدول بعنوان واضح لكل عملة؛ العمود الأول `#` ووصف المشترى (مع الدافع والمبلغ)، وكل عائلة عمود، وفي كل مشترى حصة كل عائلة مع أثرها الموقَّع (أخضر `+` إذا دفع أكثر من حصته وأحمر `−` إذا كان مدينًا)، وصفوف أخيرة **المدفوع** و**المبلغ الأولي** (عند وجود أمين صندوق: `+` مبلغ العائلة المساهم و`−` إجمالي الصندوق لأمين الصندوق ليجمع كل عمود بصريًا إلى **صافي الرصيد**) و**الحصة العادلة** و**صافي الرصيد**. زر «تصدير / مشاركة» يعرض ثلاثة خيارات يمكن تيك واحد أو أكثر منها: **صورة (PNG)** تُرسم باتجاه RTL/LTR صريح وخط استعداد **وبلا تقييد للعرض** لتظهر كل العائلات وكل الصفوف بلا بتر، و**ملف إكسل (.xlsx)** وهو مصنّف حقيقي (مبني بـ Kotlin خالص بلا مكتبات): ورقة عمل لكل عملة، وترويسة عريضة، وخلايا رقمية تجمعها إكسل بسهولة، ونفس صف **المبلغ الأولي**، وعرض ورقة من اليمين إلى اليسار للفارسية والعربية؛ ويُبنى **ملف PDF للجدول** بمكوّن `PdfDocument` المدمج في أندرويد وصفحة مخصّصة بعرض الجدول الكامل غير المقيَّد حتى لا يُقتطع أي عمود عائلة.
+- 🆕 **ما الجديد في الإصدار 1.2.4** — **سبع لغات جديدة (المجموع ١٠ لغات):** ترجمات كاملة لـ**الإسبانية (Español) والألمانية (Deutsch) والسويدية (Svenska) والفرنسية (Français) والصينية المبسطة (简体中文) والكورية (한국어) واليابانية (日本語)** تغطي جميع سلاسل الواجهة البالغ عددها ٣٢٠ سلسلة، ومصفوفات أسماء الأشهر الثلاث، وكل تسميات جدول الحسابات والتقرير النصي وملف PDF للتقرير وملف PDF للجدول وملف إكسل (`.xlsx`)؛ وأصبح منتقي اللغة في الإعدادات **قائمة منسدلة** أنيقة تعرض اللغة الحالية وتسرد افتراضي النظام وجميع اللغات العشر بأسمائها الأصلية، ويسجّل ملف `locales_config.xml` هذه اللغات لإعداد لغة كل تطبيق في أندرويد 13 وما بعده. تستخدم اللغات الجديدة افتراضيًا التقويم الميلادي واتجاه LTR وتعتمد على خطوط أندرويد المدمجة للصينية والكورية واليابانية (دون إضافة خطوط كبيرة إلى الـ APK؛ ويبقى استعداد للفارسية فقط). **فواصل الآلاف الثلاثية الفورية:** يقوم `ThousandsTextWatcher` بتنسيق حقول المبالغ أثناء الكتابة — مبلغ المشترى، والمبلغ الأولي المدفوع لأمين الصندوق (في نموذج إضافة/تعديل العائلة ونافذة التعديل السريع، بعملة واحدة أو عدة عملات) وحقول أسعار الصرف في التسوية — فيفصل الجزء الصحيح بفواصل ثلاثية (`1000000` ← `1,000,000`) ويُبقي مؤشر الكتابة في موضعه، ويحافظ على الفاصلة العشرية والأرقام بعدها (`1234.` ← `1,234.`)، ويقبل لوحات المفاتيح ذات الفاصلة العشرية، ويوحّد الأرقام والفواصل الفارسية/العربية/العريضة (`۰۱۲۳۴۵۶۷۸۹`، `٠١٢٣٤٥٦٧٨٩`، `۱۲۳۴`) لتبقى الأرقام المحفوظة وكل المبالغ المعروضة والتقارير وتصديرات PNG/PDF وملفات إكسل بفواصل آلاف ثلاثية متسقة. سياسة الخصوصية: [PRIVACY.md](PRIVACY.md) · نص المتجر: [store/LISTING.md](store/LISTING.md).
 - 🆕 **ما الجديد في الإصدار 1.2.3** — **ملف PDF للتقرير أصبح يحتوي النص الكامل للتقرير:** أسفل آخر بطاقة مرئية في صفحة التسوية يُضاف خط فاصل وعنوان «النص الكامل للتقرير»، ثم يُكتب **نفس النص الذي يشاركه خيار «التقرير النصي» تمامًا** باستخدام `StaticLayout` في أندرويد (خط استعداد للفارسية، واتجاه من اليمين إلى اليسار للفارسية والعربية ومن اليسار إلى اليمين للإنجليزية، بحجم نحو ١٠٫٥pt وتباعد أسطر ١٫١٥ ونفس الهوامش)، ويتوزّع تلقائيًا سطرًا بسطر على أي عدد من صفحات A4 مطلوب دون قطع أي سطر من منتصفه. **استثناء أفراد معيّنين داخل العائلة لأي مشترى:** في نافذة إضافة/تعديل المشترى تظهر بجانب كل عائلة مشاركة شريحة صغيرة («استثناء أفراد») تتحول عند التفعيل إلى ملخص مثل `−١ بالغ` أو `−طفل ٢`؛ بالضغط عليها تُفتح نافذة أنيقة فيها عدّاد للبالغين المستثنين (من ٠ إلى عدد بالغي العائلة فقط)، ومربع اختيار لكل طفل (يظهر بجانبه وزن حصة ذلك الطفل)، ومعاينة فورية للحصة الفعلية (`الحصة الفعلية: ٢٫٥ من ٣٫٥`)، وزر «مسح»، وتنبيه عندما يُستثنى جميع الأفراد. يُستبعد الأفراد المستثنون من حساب وزن ذلك المشترى بينما تحتفظ بقية العائلة بحصتها العادية (الوزن ٠٫٠ إذا استُثنوا جميعًا، وإذا صارت أوزان كل العائلات المشاركة ٠٫٠ يتحمّل الدافع المبلغ كاملًا لتبقى المجاميع دقيقة: `sum(fairShares) == amount` و`sum(netBalances) == 0`). تُقيَّد القيم القديمة تلقائيًا بعد تعديل أعضاء العائلة، وتُفتح الرحلات المحفوظة كما هي (حقول JSON الجديدة اختيارية وبقيم افتراضية)، وتظهر ملاحظة مختصرة للاستثناءات على بطاقة المشترى وخلايا جدول الحسابات (مثل `−١ب −ط٢`) والتقرير النصي وملف PDF للتقرير وصورة/ملف PDF لجدول الحسابات وتسميات ملف إكسل (`.xlsx`). سياسة الخصوصية: [PRIVACY.md](PRIVACY.md) · نص المتجر: [store/LISTING.md](store/LISTING.md).
 - 🆕 **ما الجديد في الإصدار 1.2.2** — أصبح العنوان الفرعي للدافع والمبلغ في عمود `# / المشترى` بجدول الحسابات يلتف على **سطرين** مع عمود أول أوسع؛ وتضيف نافذتا **مشاركة التقرير** و**تصدير جدول الحسابات** خيارًا ثالثًا **PDF** (تقرير PDF بمقاس A4 عمودي ومقسّم حسب البطاقات بخط استعداد ودعم RTL، وجدول PDF بصفحة مخصّصة بعرض الجدول الكامل)، وعند تيك 2–3 صيغ تُشارَك الملفات معًا؛ ويُستخدم شعار `tt` الجديد **باللون الأخضر المزرق وسهم ذي اتجاهين** في أيقونة التطبيق (عادية ودائرية وتكيّفية) وشريط التطبيق وترويسات التصدير، مع أيقونة متجر 512×512 في `store/icon-512.png`؛ وعلى **الأجهزة اللوحية والشاشات العريضة** يبقى المحتوى الرئيسي في منتصف الشاشة بعرض أقصى 720dp بينما تستفيد نافذة جدول الحسابات من 96% من عرض الشاشة. سياسة الخصوصية: [PRIVACY.md](PRIVACY.md) · نص المتجر: [store/LISTING.md](store/LISTING.md).
-- 🌐 **واجهة بثلاث لغات ودعم صحيح للاتجاه** — العربية والإنجليزية والفارسية. تتبع اللغة الافتراضية لغة الهاتف ويتغيّر اتجاه الواجهة (RTL/LTR) تلقائيًا، ويمكن تغيير اللغة في أي وقت من منتقي اللغة داخل الإعدادات.
+- 🌐 **واجهة بعشر لغات ودعم صحيح للاتجاه** — العربية والإنجليزية والفارسية والإسبانية والألمانية والسويدية والفرنسية والصينية المبسطة والكورية واليابانية، تُختار من **قائمة منسدلة** أنيقة في الإعدادات (افتراضي النظام + كل اللغات العشر بأسمائها الأصلية). تتبع اللغة الافتراضية لغة الهاتف ويتغيّر اتجاه الواجهة (RTL/LTR) تلقائيًا، والتقويم الافتراضي للغات السبع الجديدة ميلادي.
 - 🎨 **ستة ألوان Material 3 جاهزة** — أخضر مزرق، وأزرق محيطي، وبنفسجي، وبرتقالي مرجاني، ووردي داكن، ورمادي فحمي، تُطبَّق فورًا من الإعدادات، مع خيار «حذف جميع الرحلات والبيانات» للبدء برحلة فارغة جديدة.
 
 ### التنزيل والتثبيت
 
-1. نزّل أحدث نسخة: [**TripTreasurer-v1.2.3.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.3.apk) (نحو ٥٫٤ ميغابايت — ٥٬٦١١٬١٥٣ بايت).
+1. نزّل أحدث نسخة: [**TripTreasurer-v1.2.4.apk**](https://github.com/amirkhorasani08/trip-treasurer/releases/download/latest/TripTreasurer-v1.2.4.apk) (نحو ٥٫٥ ميغابايت — ٥٬٧٢٧٬٤٠١ بايت).
 2. افتح الملف على هاتف يعمل بـ **أندرويد 7.0 (API 24) أو أحدث**.
 3. إذا طلب أندرويد السماح بالتثبيت من هذا المصدر، فاقبل وأكمل التثبيت.
 
-يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الإصدار 1.2.3 موقّع بنفس مفتاح الإصدار الدائم للإصدارات 1.2.2 و1.2.1 و1.2.0 و1.1.0 و1.0.1 وجاهز للنشر، لذا يُثبَّت مباشرة فوق 1.2.2 أو 1.2.1 أو 1.2.0 أو 1.1.0 أو 1.0.1 مع الحفاظ على جميع البيانات. إذا كانت نسخة 1.0.0 القديمة الموقّعة بمفتاح debug ما زالت مثبّتة، فاحذفها مرة واحدة قبل تثبيت 1.2.3.
+يُبنى ملف APK تلقائيًا مع كل عملية push إلى الفرع `main` ويُنشر في [صفحة الإصدار `latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest). الإصدار 1.2.4 موقّع بنفس مفتاح الإصدار الدائم للإصدارات 1.2.3 و1.2.2 و1.2.1 و1.2.0 و1.1.0 و1.0.1 وجاهز للنشر، لذا يُثبَّت مباشرة فوق 1.2.3 أو 1.2.2 أو 1.2.1 أو 1.2.0 أو 1.1.0 أو 1.0.1 مع الحفاظ على جميع البيانات. إذا كانت نسخة 1.0.0 القديمة الموقّعة بمفتاح debug ما زالت مثبّتة، فاحذفها مرة واحدة قبل تثبيت 1.2.4.
 
 ### كيف تُحسب الحصص؟
 
@@ -270,7 +287,7 @@ app/src/main/
 | البناء | Gradle 8.9 · Android Gradle Plugin 8.5.2 · Kotlin 1.9.24 · `gradle assembleRelease` (موقّع بمفتاح دائم عبر GitHub Actions secrets) / `gradle assembleDebug` |
 | التخزين | `SharedPreferences` + `org.json` — مستند JSON محلي واحد، بلا قاعدة بيانات وبلا شبكة |
 | المكتبات | AndroidX Core KTX 1.13.1 · AppCompat 1.7.0 · Material Components 1.12.0 · RecyclerView 1.3.2 · ConstraintLayout 2.1.4 · ConstraintLayout 2.1.4 |
-| تعدد اللغات | `res/values` (الإنجليزية، الافتراضية) · `values-fa` (الفارسية) · `values-ar` (العربية) |
+| تعدد اللغات | `res/values` (الإنجليزية، الافتراضية) · `values-fa` (الفارسية) · `values-ar` (العربية) · `values-es` (الإسبانية) · `values-de` (الألمانية) · `values-sv` (السويدية) · `values-fr` (الفرنسية) · `values-zh-rCN` (الصينية المبسطة) · `values-ko` (الكورية) · `values-ja` (اليابانية) |
 | الخط الفارسي | خط [Estedad (استعداد)](https://github.com/aminabedi68/Estedad) لأمين عابدي — رخصة SIL OFL 1.1، مضمّن بأوزان ثابتة Regular/Medium/Bold ومطبَّق على سمة اللغة الفارسية |
 
 ### البناء والتكامل المستمر (CI)
@@ -279,7 +296,7 @@ app/src/main/
 
 1. يهيّئ JDK 17 وGradle 8.9
 2. يشغّل `gradle assembleRelease` موقّعًا بمفتاح الإصدار الدائم من GitHub Actions secrets (أو `gradle assembleDebug` إذا لم تُضبط الـ secrets)
-3. ينسخ ملف APK إلى `dist/TripTreasurer-v<version>.apk` (للإصدار 1.2.3: `dist/TripTreasurer-v1.2.3.apk`)
+3. ينسخ ملف APK إلى `dist/TripTreasurer-v<version>.apk` (للإصدار 1.2.4: `dist/TripTreasurer-v1.2.4.apk`)
 4. ينشره في إصدار [`latest`](https://github.com/amirkhorasani08/trip-treasurer/releases/tag/latest) على GitHub
 
 وللبناء على جهازك:
@@ -306,7 +323,14 @@ app/src/main/
 └── res/
     ├── values/        الإنجليزية (الافتراضية)
     ├── values-fa/     الفارسية
-    └── values-ar/     العربية
+    ├── values-ar/     العربية
+    ├── values-es/     الإسبانية
+    ├── values-de/     الألمانية
+    ├── values-sv/     السويدية
+    ├── values-fr/     الفرنسية
+    ├── values-zh-rCN/ الصينية المبسطة
+    ├── values-ko/     الكورية
+    └── values-ja/     اليابانية
 ```
 
 [↑ العودة إلى الأعلى](#top)

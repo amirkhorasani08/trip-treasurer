@@ -183,7 +183,7 @@ object PdfExports {
         return out.toByteArray()
     }
 
-    private fun collectSettlementBlocks(root: View): List<View> {
+    private fun collectSettlementBlocks(root: ViewGroup): List<View> {
         val out = ArrayList<View>()
 
         fun addCards(container: ViewGroup) {

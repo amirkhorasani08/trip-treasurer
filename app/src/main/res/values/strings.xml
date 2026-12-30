@@ -362,4 +362,27 @@
     <string name="share_pdf_error">Could not create the report PDF.</string>
     <string name="calc_export_pdf">Table PDF</string>
     <string name="calc_export_pdf_desc">Full-width table on a custom PDF page</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">Full Text Report</string>
+    <string name="expense_exclude_members">Exclude members</string>
+    <string name="expense_exclusions_fmt">Excluded: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s adults</string>
+    <string name="excl_child_fmt">−child %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$sA</string>
+    <string name="excl_child_short_fmt">−C%1$s</string>
+    <string name="exclude_dialog_title_fmt">Exclude members — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">Family share: %1$s</string>
+    <string name="exclude_adults_label">Excluded adults</string>
+    <string name="exclude_children_label">Excluded children</string>
+    <string name="exclude_child_option_fmt">%1$s (share %2$s)</string>
+    <string name="exclude_preview_fmt">Effective share: %1$s of %2$s</string>
+    <string name="exclude_all_members_note">All members are excluded — this family has no share.</string>
+    <string name="exclude_clear">Clear</string>
+    <string name="exclude_minus_desc">Decrease</string>
+    <string name="exclude_plus_desc">Increase</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — paid by %3$s — excluded: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — excluded: %2$s</string>
 </resources>

@@ -39,9 +39,9 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.roundToLong
 
-private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.2-calculations.xlsx"
+private const val CALC_XLSX_FILE_NAME = "TripTreasurer-v1.2.3-calculations.xlsx"
 private const val CALC_IMAGE_FILE_NAME = "calculation_table.png"
-private const val CALC_PDF_FILE_NAME = "TripTreasurer-v1.2.2-calculation-table.pdf"
+private const val CALC_PDF_FILE_NAME = "TripTreasurer-v1.2.3-calculation-table.pdf"
 
 /** Width of the first (# / expense) column and of each family column, in dp. */
 private const val TABLE_FIRST_COL_DP = 176f
@@ -260,23 +260,36 @@ private fun buildCalculationTable(ctx: Context, trip: Trip, g: CalcGroup, isRtl:
         first.addView(subTv)
         row.addView(first)
 
+        val participantIds = TripRepository.validParticipantIds(trip, r.expense).toSet()
         for (f in trip.families) {
             val c = cell(famW, rowHeight, Color.WHITE)
-            val participating = r.shares.containsKey(f.id)
-            val share = r.shares[f.id] ?: 0.0
+            val isParticipant = participantIds.contains(f.id)
+            val share = r.shares[f.id]
             val paid = r.payerFamilyId == f.id
-            if (!participating && !paid) {
+            if (!isParticipant && !paid) {
                 c.addView(textView("—", 12f, textSecondary, false, true))
             } else {
-                val shareText = if (participating) Fmt.amountNumber(ctx, share, wholeUnits = false) else "—"
+                val excluded = if (isParticipant) TripRepository.effectiveExclusion(f, r.expense) else null
+                val shareValue = share ?: 0.0
+                val shareText = when {
+                    share != null -> Fmt.amountNumber(ctx, shareValue, wholeUnits = false)
+                    isParticipant -> Fmt.digits(ctx, "0")
+                    else -> "—"
+                }
                 c.addView(textView(shareText, 11f, textPrimary, false, true))
-                val impact = (if (paid) r.amount else 0.0) - share
+                val impact = (if (paid) r.amount else 0.0) - shareValue
                 val impactColor = when {
                     impact > 0.005 -> green
                     impact < -0.005 -> red
                     else -> textSecondary
                 }
                 c.addView(textView(Fmt.signedNumber(ctx, impact, wholeUnits = false), 11f, impactColor, true, true))
+                if (excluded != null) {
+                    val tag = Texts.exclusionShortTag(ctx, f, excluded)
+                    if (tag.isNotBlank()) {
+                        c.addView(textView(tag, 9f, red, false, false))
+                    }
+                }
             }
             row.addView(c)
         }

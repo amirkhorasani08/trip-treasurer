@@ -362,4 +362,27 @@
     <string name="share_pdf_error">ساخت فایل PDF گزارش ممکن نشد.</string>
     <string name="calc_export_pdf">PDF جدول</string>
     <string name="calc_export_pdf_desc">جدول کامل با عرض بدون محدودیت در یک فایل PDF</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">متن کامل گزارش</string>
+    <string name="expense_exclude_members">مستثنی کردن فرد خاص</string>
+    <string name="expense_exclusions_fmt">مستثنی‌شده: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s بزرگسال</string>
+    <string name="excl_child_fmt">−کودک %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$sب</string>
+    <string name="excl_child_short_fmt">−ک%1$s</string>
+    <string name="exclude_dialog_title_fmt">مستثنی کردن افراد — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">سهم خانواده: %1$s</string>
+    <string name="exclude_adults_label">بزرگسالان مستثنی‌شده</string>
+    <string name="exclude_children_label">کودکان مستثنی‌شده</string>
+    <string name="exclude_child_option_fmt">%1$s (سهم %2$s)</string>
+    <string name="exclude_preview_fmt">سهم مؤثر: %1$s از %2$s</string>
+    <string name="exclude_all_members_note">همه اعضا مستثنی شدند — این خانواده سهمی ندارد</string>
+    <string name="exclude_clear">پاک کردن</string>
+    <string name="exclude_minus_desc">کاهش</string>
+    <string name="exclude_plus_desc">افزایش</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — پرداخت‌کننده: %3$s — مستثنی: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — مستثنی: %2$s</string>
 </resources>

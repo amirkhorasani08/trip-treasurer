@@ -1,22 +1,29 @@
 package com.amirkhorasani.triptreasurer.ui
 
 import android.content.Context
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.Expense
+import com.amirkhorasani.triptreasurer.data.Family
+import com.amirkhorasani.triptreasurer.data.MemberExclusion
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
 import com.amirkhorasani.triptreasurer.databinding.DialogDatePickerBinding
+import com.amirkhorasani.triptreasurer.databinding.DialogExcludeMembersBinding
 import com.amirkhorasani.triptreasurer.databinding.DialogExpenseBinding
 import com.amirkhorasani.triptreasurer.databinding.FragmentExpensesBinding
 import com.amirkhorasani.triptreasurer.databinding.ItemExpenseBinding
@@ -27,6 +34,7 @@ import com.amirkhorasani.triptreasurer.util.DateCalc
 import com.amirkhorasani.triptreasurer.util.Fmt
 import com.amirkhorasani.triptreasurer.util.Num
 import com.amirkhorasani.triptreasurer.util.Texts
+import com.amirkhorasani.triptreasurer.util.ThemeManager
 import com.amirkhorasani.triptreasurer.util.Ui
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -127,28 +135,103 @@ class ExpensesFragment : Fragment() {
             selectedPayerId = ids[position]
         }
 
+        val exclusions = LinkedHashMap<String, MemberExclusion>()
+        existing?.excludedMembers?.forEach { (fid, ex) ->
+            exclusions[fid] = MemberExclusion(ex.excludedAdults, ex.excludedChildIndices.toMutableList())
+        }
+        fun clampedExclusionOf(fam: Family): MemberExclusion? =
+            TripRepository.normalizeExclusion(fam, exclusions[fam.id])
+
         val preselected: Set<String>? = existing?.participantIds?.takeIf { it.isNotEmpty() }?.toSet()
         val checks = LinkedHashMap<String, MaterialCheckBox>()
+        val chips = LinkedHashMap<String, TextView>()
+        var syncingParticipants = false
+
+        fun refreshChip(famId: String) {
+            val fam = families.firstOrNull { it.id == famId } ?: return
+            val cb = checks[famId] ?: return
+            val chip = chips[famId] ?: return
+            chip.isVisible = cb.isChecked && fam.peopleCount > 0
+            val ex = clampedExclusionOf(fam)
+            chip.text = if (ex == null) ctx.getString(R.string.expense_exclude_members)
+            else Texts.exclusionBadgeText(ctx, fam, ex)
+        }
+
+        fun refreshAllChips() {
+            for (fam in families) refreshChip(fam.id)
+        }
+
+        db.switchAllParticipants.isChecked = preselected == null
+        // Keep the per-family list visible in both modes: with "all families" on, every checkbox
+        // is ticked and each family's "exclude members" chip is still one tap away.
+        db.containerParticipants.isVisible = true
         for (fam in families) {
+            val row = LinearLayout(ctx)
+            row.orientation = LinearLayout.HORIZONTAL
+            row.gravity = Gravity.CENTER_VERTICAL
+            row.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+
             val cb = MaterialCheckBox(ctx)
             cb.text = fam.name
             cb.textSize = 14f
             cb.isChecked = preselected?.contains(fam.id) ?: true
-            cb.layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
+            cb.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+
+            val chip = TextView(ctx)
+            chip.textSize = 11f
+            chip.setTextColor(ThemeManager.selected(ctx).primary)
+            chip.setTypeface(chip.typeface, Typeface.BOLD)
+            chip.background = ContextCompat.getDrawable(ctx, R.drawable.bg_pill_soft)
+            val padH = Ui.dp(ctx, 9f).toInt()
+            val padV = Ui.dp(ctx, 4f).toInt()
+            chip.setPadding(padH, padV, padH, padV)
+            chip.gravity = Gravity.CENTER
+            chip.isClickable = true
+            chip.isFocusable = true
+            chip.layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            cb.setOnCheckedChangeListener { _, _ -> db.tvParticipantsError.isVisible = false }
-            db.containerParticipants.addView(cb)
+
+            chip.setOnClickListener {
+                if (!cb.isChecked) return@setOnClickListener
+                openExcludeMembersDialog(ctx, fam, clampedExclusionOf(fam)) { saved ->
+                    if (saved == null) exclusions.remove(fam.id) else exclusions[fam.id] = saved
+                    refreshChip(fam.id)
+                }
+            }
+
+            cb.setOnCheckedChangeListener { _, _ ->
+                db.tvParticipantsError.isVisible = false
+                if (!syncingParticipants) {
+                    syncingParticipants = true
+                    db.switchAllParticipants.isChecked = checks.values.all { it.isChecked }
+                    syncingParticipants = false
+                }
+                refreshChip(fam.id)
+            }
+
+            row.addView(cb)
+            row.addView(chip)
+            db.containerParticipants.addView(row)
             checks[fam.id] = cb
+            chips[fam.id] = chip
         }
 
-        db.switchAllParticipants.isChecked = preselected == null
-        db.containerParticipants.isVisible = !db.switchAllParticipants.isChecked
         db.switchAllParticipants.setOnCheckedChangeListener { _, checked ->
-            db.containerParticipants.isVisible = !checked
             db.tvParticipantsError.isVisible = false
+            if (syncingParticipants) return@setOnCheckedChangeListener
+            if (checked) {
+                syncingParticipants = true
+                for (cb in checks.values) cb.isChecked = true
+                syncingParticipants = false
+                refreshAllChips()
+            }
         }
+        refreshAllChips()
 
         // ---- Currency control (dropdown for 2+ currencies, read-only when the trip has a single currency) ----
         val tripCurrencies = trip.currencies.ifEmpty { listOf(TripRepository.defaultCurrency(ctx)) }
@@ -272,6 +355,17 @@ class ExpensesFragment : Fragment() {
                 val finalAmount = amount ?: 0L
                 val finalPayer = payerId ?: families.first().id
 
+                // Keep only exclusions of families that actually share this expense, clamped
+                // against the family's current members.
+                val participantSet: Set<String> =
+                    if (participants.isEmpty()) families.map { it.id }.toSet() else participants.toSet()
+                val finalExclusions: MutableMap<String, MemberExclusion> = LinkedHashMap()
+                for (fam in families) {
+                    if (fam.id !in participantSet) continue
+                    val ex = TripRepository.normalizeExclusion(fam, exclusions[fam.id]) ?: continue
+                    finalExclusions[fam.id] = ex
+                }
+
                 if (existing == null) {
                     TripRepository.addExpense(
                         trip,
@@ -283,7 +377,8 @@ class ExpensesFragment : Fragment() {
                             participantIds = participants,
                             note = note,
                             createdAt = selectedDateMillis,
-                            currency = selectedCurrency
+                            currency = selectedCurrency,
+                            excludedMembers = finalExclusions
                         )
                     )
                 } else {
@@ -294,6 +389,7 @@ class ExpensesFragment : Fragment() {
                     existing.note = note
                     existing.createdAt = selectedDateMillis
                     existing.currency = selectedCurrency
+                    existing.excludedMembers = finalExclusions
                     TripRepository.updateExpense()
                 }
                 dialog.dismiss()
@@ -315,6 +411,102 @@ class ExpensesFragment : Fragment() {
             }
             .show()
     }
+}
+
+private fun openExcludeMembersDialog(
+    ctx: Context,
+    family: Family,
+    initial: MemberExclusion?,
+    onSaved: (MemberExclusion?) -> Unit
+) {
+    val b = DialogExcludeMembersBinding.inflate(LayoutInflater.from(ctx))
+    b.tvExcludeTitle.text = ctx.getString(R.string.exclude_dialog_title_fmt, family.name)
+    b.tvExcludeSubtitle.text =
+        ctx.getString(R.string.exclude_dialog_subtitle_fmt, Fmt.share(ctx, family.shares))
+
+    val start = TripRepository.normalizeExclusion(family, initial)
+    var excludedAdults = start?.excludedAdults ?: 0
+    val excludedChildren = LinkedHashSet<Int>()
+    start?.excludedChildIndices?.forEach { if (it in 0 until family.children) excludedChildren.add(it) }
+
+    val hasAdults = family.adults > 0
+    val hasChildren = family.children > 0
+    b.rowExcludedAdults.isVisible = hasAdults
+    b.tvExcludedChildrenLabel.isVisible = hasChildren
+    b.containerExcludedChildren.isVisible = hasChildren
+
+    val childChecks = LinkedHashMap<Int, MaterialCheckBox>()
+
+    fun updatePreview() {
+        b.tvExcludedAdultsCount.text = Fmt.count(ctx, excludedAdults)
+        b.btnAdultsMinus.isEnabled = excludedAdults > 0
+        b.btnAdultsPlus.isEnabled = excludedAdults < family.adults
+        val current = MemberExclusion(excludedAdults, excludedChildren.sorted().toMutableList())
+        val eff = TripRepository.effectiveWeight(family, current)
+        b.tvExcludePreview.text = ctx.getString(
+            R.string.exclude_preview_fmt,
+            Fmt.share(ctx, eff),
+            Fmt.share(ctx, family.shares)
+        )
+        val allOut = family.peopleCount > 0 && eff <= 0.0
+        b.tvExcludeAllNote.isVisible = allOut
+        b.tvExcludePreview.setTextColor(
+            ContextCompat.getColor(ctx, if (allOut) R.color.red_debit else R.color.text_primary)
+        )
+    }
+
+    for (i in 0 until family.children) {
+        val cb = MaterialCheckBox(ctx)
+        val weight = if (family.allFull) 1.0 else family.childWeightAt(i)
+        cb.text = ctx.getString(
+            R.string.exclude_child_option_fmt,
+            childOrdinalLabel(ctx, i + 1),
+            Fmt.share(ctx, weight)
+        )
+        cb.textSize = 14f
+        cb.isChecked = excludedChildren.contains(i)
+        cb.setOnCheckedChangeListener { _, checked ->
+            if (checked) excludedChildren.add(i) else excludedChildren.remove(i)
+            updatePreview()
+        }
+        b.containerExcludedChildren.addView(cb)
+        childChecks[i] = cb
+    }
+
+    b.btnAdultsMinus.setOnClickListener {
+        if (excludedAdults > 0) {
+            excludedAdults -= 1
+            updatePreview()
+        }
+    }
+    b.btnAdultsPlus.setOnClickListener {
+        if (excludedAdults < family.adults) {
+            excludedAdults += 1
+            updatePreview()
+        }
+    }
+    updatePreview()
+
+    val dialog = MaterialAlertDialogBuilder(ctx)
+        .setView(b.root)
+        .setPositiveButton(R.string.save, null)
+        .setNegativeButton(R.string.cancel, null)
+        .setNeutralButton(R.string.exclude_clear, null)
+        .create()
+    dialog.setOnShowListener {
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            excludedAdults = 0
+            for (cb in childChecks.values) cb.isChecked = false
+            excludedChildren.clear()
+            updatePreview()
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val raw = MemberExclusion(excludedAdults, excludedChildren.sorted().toMutableList())
+            onSaved(TripRepository.normalizeExclusion(family, raw))
+            dialog.dismiss()
+        }
+    }
+    dialog.show()
 }
 
 private fun showDatePickerDialog(
@@ -451,6 +643,10 @@ private class ExpenseAdapter(
             b.tvExpenseParticipants.isVisible = subset && participantNames.isNotEmpty()
             b.tvExpenseParticipants.text =
                 ctx.getString(R.string.expense_participants_fmt, participantNames.joinToString(sep))
+
+            val exclText = Texts.expenseExclusionsText(ctx, trip, e)
+            b.tvExpenseExclusions.isVisible = exclText.isNotBlank()
+            b.tvExpenseExclusions.text = ctx.getString(R.string.expense_exclusions_fmt, exclText)
 
             b.tvExpenseNote.isVisible = e.note.isNotBlank()
             b.tvExpenseNote.text = ctx.getString(R.string.expense_note_fmt, e.note)

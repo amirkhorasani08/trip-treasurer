@@ -7,13 +7,22 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
+import android.text.TextPaint
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.amirkhorasani.triptreasurer.R
 import com.amirkhorasani.triptreasurer.data.CalcGroup
 import com.amirkhorasani.triptreasurer.data.SettlementMode
 import com.amirkhorasani.triptreasurer.data.Trip
+import com.amirkhorasani.triptreasurer.util.Fmt
+import com.amirkhorasani.triptreasurer.util.Texts
 import java.io.ByteArrayOutputStream
 import kotlin.math.ceil
 import kotlin.math.min
@@ -22,8 +31,11 @@ import kotlin.math.min
  * Offline PDF exports built on Android's built-in [PdfDocument] — no third-party library.
  *
  * Settlement report: A4 portrait, paginated by visual block (header, hero cards, family cards,
- * transfer cards) so cards are not cut in half. Calculation table: one custom page fitted to the
- * full unconstrained table width and height, so every family column stays side by side.
+ * transfer cards) so cards are not cut in half, followed underneath the last card by the FULL
+ * plain-text report (the exact same text as the "Text report" share option) laid out with
+ * [StaticLayout] and paginated line by line across as many A4 pages as needed.
+ * Calculation table: one custom page fitted to the full unconstrained table width and height,
+ * so every family column stays side by side.
  */
 object PdfExports {
 
@@ -48,7 +60,7 @@ object PdfExports {
                     if (bBottom <= bTop) null else BitmapBlock(bTop, bBottom)
                 }
                 .sortedBy { it.top }
-            return buildPaginatedPdf(bitmap, blocks)
+            return buildReportPdf(ctx, trip, mode, bitmap, blocks)
         } finally {
             bitmap.recycle()
         }
@@ -87,7 +99,53 @@ object PdfExports {
 
     private data class BitmapBlock(val top: Int, val bottom: Int)
 
-    private fun buildPaginatedPdf(bitmap: Bitmap, blocks: List<BitmapBlock>): ByteArray {
+    /** Small state holder that starts/finishes A4 pages while keeping the vertical cursor. */
+    private class ReportPageWriter(
+        private val pdf: PdfDocument,
+        private val pageWidth: Int,
+        private val pageHeight: Int,
+        private val margin: Float
+    ) {
+        private var page: PdfDocument.Page? = null
+        private var pageNo = 0
+        var canvas: Canvas? = null
+            private set
+        var cursorY: Float = margin
+            private set
+
+        fun startPage() {
+            finishCurrent()
+            pageNo += 1
+            val info = PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNo).create()
+            val p = pdf.startPage(info)
+            p.canvas.drawColor(Color.WHITE)
+            page = p
+            canvas = p.canvas
+            cursorY = margin
+        }
+
+        fun advance(dy: Float) {
+            cursorY += dy
+        }
+
+        fun setCursor(y: Float) {
+            cursorY = y
+        }
+
+        fun finishCurrent() {
+            page?.let { pdf.finishPage(it) }
+            page = null
+            canvas = null
+        }
+    }
+
+    private fun buildReportPdf(
+        ctx: Context,
+        trip: Trip,
+        mode: SettlementMode,
+        bitmap: Bitmap,
+        blocks: List<BitmapBlock>
+    ): ByteArray {
         val pdf = PdfDocument()
         val out = ByteArrayOutputStream()
         try {
@@ -98,32 +156,8 @@ object PdfExports {
             val pxToPt = contentW / bitmap.width.toFloat()
             val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
-            var pageNo = 0
-            var page: PdfDocument.Page? = null
-            var canvas: Canvas? = null
-            var cursorY = margin
-
-            fun finishCurrentPage() {
-                val p = page
-                if (p != null) {
-                    pdf.finishPage(p)
-                    page = null
-                    canvas = null
-                }
-            }
-
-            fun startPage() {
-                finishCurrentPage()
-                pageNo += 1
-                val info = PdfDocument.PageInfo.Builder(A4_WIDTH_PT, A4_HEIGHT_PT, pageNo).create()
-                val p = pdf.startPage(info)
-                p.canvas.drawColor(Color.WHITE)
-                page = p
-                canvas = p.canvas
-                cursorY = margin
-            }
-
-            startPage()
+            val writer = ReportPageWriter(pdf, A4_WIDTH_PT, A4_HEIGHT_PT, margin)
+            writer.startPage()
             var prevBottom = blocks.firstOrNull()?.top ?: 0
             var first = true
             for (block in blocks) {
@@ -135,52 +169,157 @@ object PdfExports {
                 first = false
 
                 // Whole block fits on a fresh page: move it rather than splitting it.
-                if (blockH <= contentH && cursorY > margin + 0.5f &&
-                    cursorY + gap + blockH > pageBottom
+                if (blockH <= contentH && writer.cursorY > margin + 0.5f &&
+                    writer.cursorY + gap + blockH > pageBottom
                 ) {
-                    startPage()
+                    writer.startPage()
                     gap = 0f
                 }
 
                 var srcTop = block.top
                 while (srcTop < block.bottom) {
-                    var c = canvas
+                    var c = writer.canvas
                     if (c == null) {
-                        startPage()
-                        c = canvas!!
+                        writer.startPage()
+                        c = writer.canvas!!
                     }
-                    if (cursorY > margin + 0.5f && cursorY + gap >= pageBottom) {
-                        startPage()
+                    if (writer.cursorY > margin + 0.5f && writer.cursorY + gap >= pageBottom) {
+                        writer.startPage()
                         gap = 0f
-                        c = canvas!!
+                        c = writer.canvas!!
                     }
-                    var availablePt = pageBottom - cursorY - gap
+                    var availablePt = pageBottom - writer.cursorY - gap
                     if (availablePt < 4f) {
-                        startPage()
+                        writer.startPage()
                         gap = 0f
-                        c = canvas!!
-                        availablePt = pageBottom - cursorY
+                        c = writer.canvas!!
+                        availablePt = pageBottom - writer.cursorY
                     }
                     val maxSrcH = (availablePt / pxToPt).toInt().coerceAtLeast(1)
                     val srcH = min(block.bottom - srcTop, maxSrcH)
                     if (srcH <= 0) break
                     val dstH = srcH * pxToPt
                     val src = Rect(0, srcTop, bitmap.width, srcTop + srcH)
-                    val dst = RectF(margin, cursorY + gap, margin + contentW, cursorY + gap + dstH)
+                    val dst = RectF(margin, writer.cursorY + gap, margin + contentW, writer.cursorY + gap + dstH)
                     c.drawBitmap(bitmap, src, dst, paint)
-                    cursorY += gap + dstH
+                    writer.advance(gap + dstH)
                     gap = 0f
                     srcTop += srcH
-                    if (srcTop < block.bottom) startPage()
+                    if (srcTop < block.bottom) writer.startPage()
                 }
                 prevBottom = block.bottom
             }
-            finishCurrentPage()
+
+            // Full text report directly below the last visual card, flowing onto new pages.
+            appendFullTextReport(ctx, trip, mode, writer, pageBottom, margin, contentW)
+
+            writer.finishCurrent()
             pdf.writeTo(out)
         } finally {
             pdf.close()
         }
         return out.toByteArray()
+    }
+
+    /**
+     * Renders the same full text report used by the "Text report" share option underneath the
+     * visual settlement cards: a subtle divider + heading, then Estedad/RTL-aware body text
+     * (~10.5pt, 1.15 line spacing) paginated line by line so no line is ever cut in half.
+     */
+    private fun appendFullTextReport(
+        ctx: Context,
+        trip: Trip,
+        mode: SettlementMode,
+        writer: ReportPageWriter,
+        pageBottom: Float,
+        margin: Float,
+        contentW: Float
+    ) {
+        val rtl = isRtlLayout(ctx)
+        val persian = Fmt.isPersian(ctx)
+        val family = if (persian) ResourcesCompat.getFont(ctx, R.font.estedad) else null
+        val bodyTypeface = if (family != null) Typeface.create(family, Typeface.NORMAL) else Typeface.DEFAULT
+        val boldTypeface = if (family != null) Typeface.create(family, Typeface.BOLD) else Typeface.DEFAULT_BOLD
+
+        val bodyColor = ContextCompat.getColor(ctx, R.color.text_primary)
+        val headingColor = ContextCompat.getColor(ctx, R.color.teal_700)
+        val dividerColor = ContextCompat.getColor(ctx, R.color.border_strong)
+
+        val headingText = ctx.getString(R.string.report_pdf_full_text_heading)
+        val headingPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 13f
+            color = headingColor
+            typeface = boldTypeface
+        }
+        val bodyPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = 10.5f
+            color = bodyColor
+            typeface = bodyTypeface
+        }
+
+        // Keep the divider + heading with at least a few lines: move to a fresh page when the
+        // current page has almost no room left below the last visual card.
+        val minBlockNeeded = headingPaint.fontSpacing + bodyPaint.fontSpacing * 3f + 26f
+        if (writer.cursorY > margin + 0.5f && writer.cursorY + minBlockNeeded > pageBottom) {
+            writer.startPage()
+        }
+        if (writer.canvas == null) writer.startPage()
+
+        if (writer.cursorY > margin + 0.5f) {
+            val dividerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = dividerColor
+                strokeWidth = 0.8f
+            }
+            writer.canvas!!.drawLine(margin, writer.cursorY, margin + contentW, writer.cursorY, dividerPaint)
+            writer.advance(12f)
+        }
+
+        headingPaint.textAlign = if (rtl) Paint.Align.RIGHT else Paint.Align.LEFT
+        val headingX = if (rtl) margin + contentW else margin
+        val headingBaseline = writer.cursorY + headingPaint.textSize
+        writer.canvas!!.drawText(headingText, headingX, headingBaseline, headingPaint)
+        writer.setCursor(headingBaseline + headingPaint.descent() + 10f)
+
+        val report = Texts.buildReport(ctx, trip, mode)
+        if (report.isEmpty()) return
+        val widthPx = contentW.toInt().coerceAtLeast(1)
+        val layout = StaticLayout.Builder.obtain(report, 0, report.length, bodyPaint, widthPx)
+            .setAlignment(Layout.Alignment.ALIGN_NORMAL)
+            .setTextDirection(if (rtl) TextDirectionHeuristics.RTL else TextDirectionHeuristics.LTR)
+            .setLineSpacing(2.5f, 1.15f)
+            .setIncludePad(false)
+            .setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY)
+            .setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE)
+            .build()
+
+        val lineCount = layout.lineCount
+        var line = 0
+        while (line < lineCount) {
+            if (writer.cursorY >= pageBottom - 1f) writer.startPage()
+            val yTop = layout.getLineTop(line)
+            val firstLineH = layout.getLineBottom(line) - yTop
+            if (writer.cursorY + firstLineH > pageBottom + 0.01f && writer.cursorY > margin + 0.5f) {
+                writer.startPage()
+            }
+            val avail = pageBottom - writer.cursorY
+            var endLine = line + 1
+            while (endLine < lineCount) {
+                val h = layout.getLineBottom(endLine) - yTop
+                if (h > avail + 0.01f) break
+                endLine++
+            }
+            val used = layout.getLineBottom(endLine - 1) - yTop
+            if (writer.canvas == null) writer.startPage()
+            val pageCanvas = writer.canvas!!
+            val save = pageCanvas.save()
+            pageCanvas.clipRect(margin, writer.cursorY, margin + contentW, writer.cursorY + used + 0.5f)
+            pageCanvas.translate(margin, writer.cursorY - yTop)
+            layout.draw(pageCanvas)
+            pageCanvas.restoreToCount(save)
+            writer.advance(used)
+            line = endLine
+            if (line < lineCount) writer.startPage()
+        }
     }
 
     private fun collectSettlementBlocks(root: ViewGroup): List<View> {

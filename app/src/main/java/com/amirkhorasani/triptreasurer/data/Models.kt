@@ -56,8 +56,27 @@ data class Expense(
     var note: String = "",
     var createdAt: Long = 0L,
     /** Currency this expense was paid in. Blank on legacy data means the trip's first currency. */
-    var currency: String = ""
+    var currency: String = "",
+    /**
+     * Per-family member exclusions for this expense, keyed by familyId.
+     * Empty by default (backward compatible: existing saved trips load unchanged).
+     * Values are always clamped against the family's current members when shares are computed.
+     */
+    var excludedMembers: MutableMap<String, MemberExclusion> = mutableMapOf()
 )
+
+/**
+ * Members of one family that do NOT share a particular expense, even though the family itself
+ * is included in it (e.g. one adult said "no dinner", or a specific child was not there).
+ */
+data class MemberExclusion(
+    /** How many adults of the family are excluded (clamped to 0..family.adults). */
+    var excludedAdults: Int = 0,
+    /** Zero-based indices of excluded children (clamped to the family's current children). */
+    var excludedChildIndices: MutableList<Int> = mutableListOf()
+) {
+    fun isEmpty(): Boolean = excludedAdults <= 0 && excludedChildIndices.isEmpty()
+}
 
 data class Trip(
     var id: String,

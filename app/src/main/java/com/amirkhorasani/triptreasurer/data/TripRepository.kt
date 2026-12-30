@@ -189,6 +189,29 @@ object TripRepository {
         return list
     }
 
+    private fun parseMemberExclusions(obj: JSONObject?): MutableMap<String, MemberExclusion> {
+        val map = LinkedHashMap<String, MemberExclusion>()
+        if (obj == null) return map
+        val keys = obj.keys()
+        while (keys.hasNext()) {
+            val familyId = keys.next()
+            val exObj = obj.optJSONObject(familyId) ?: continue
+            if (familyId.isBlank()) continue
+            val adults = exObj.optInt("excludedAdults", 0).coerceAtLeast(0)
+            val childIdx = LinkedHashSet<Int>()
+            val childArr = exObj.optJSONArray("excludedChildIndices")
+            if (childArr != null) {
+                for (k in 0 until childArr.length()) {
+                    val idx = childArr.optInt(k, -1)
+                    if (idx >= 0) childIdx.add(idx)
+                }
+            }
+            val ex = MemberExclusion(adults, childIdx.sorted().toMutableList())
+            if (!ex.isEmpty()) map[familyId] = ex
+        }
+        return map
+    }
+
     private fun parseExpenses(arr: JSONArray): MutableList<Expense> {
         val list = mutableListOf<Expense>()
         for (j in 0 until arr.length()) {
@@ -205,7 +228,8 @@ object TripRepository {
                     participantIds = pIds,
                     note = eo.optString("note", ""),
                     createdAt = eo.optLong("createdAt", 0L),
-                    currency = eo.optString("currency", "").trim()
+                    currency = eo.optString("currency", "").trim(),
+                    excludedMembers = parseMemberExclusions(eo.optJSONObject("excludedMembers"))
                 )
             )
         }
@@ -266,6 +290,17 @@ object TripRepository {
             eo.put("note", e.note)
             eo.put("createdAt", e.createdAt)
             eo.put("currency", e.currency)
+            if (e.excludedMembers.isNotEmpty()) {
+                val excl = JSONObject()
+                for ((fid, ex) in e.excludedMembers) {
+                    if (fid.isBlank() || ex.isEmpty()) continue
+                    val exo = JSONObject()
+                    exo.put("excludedAdults", ex.excludedAdults.coerceAtLeast(0))
+                    exo.put("excludedChildIndices", JSONArray(ex.excludedChildIndices.distinct().sorted()))
+                    excl.put(fid, exo)
+                }
+                if (excl.length() > 0) eo.put("excludedMembers", excl)
+            }
             expArr.put(eo)
         }
         o.put("expenses", expArr)
@@ -500,7 +535,10 @@ object TripRepository {
     fun deleteFamily(trip: Trip, id: String) {
         val wasTreasurer = trip.treasurerFamilyId == id
         trip.families.removeAll { it.id == id }
-        for (e in trip.expenses) e.participantIds.removeAll { it == id }
+        for (e in trip.expenses) {
+            e.participantIds.removeAll { it == id }
+            e.excludedMembers.remove(id)
+        }
         if (wasTreasurer) {
             // The fund belonged to the deleted treasurer: clear the role and everyone's recorded contributions.
             trip.treasurerFamilyId = null
@@ -623,14 +661,58 @@ object TripRepository {
         var total = 0.0
         for (id in ids) {
             val f = trip.families.firstOrNull { it.id == id } ?: continue
-            val w = f.shares
+            val w = effectiveWeight(f, e)
             if (w > 0.0) {
                 weights[id] = w
                 total += w
             }
         }
-        if (total <= 0.0) return emptyMap()
+        if (total <= 0.0) {
+            // Every participating family excluded all of its members for this expense.
+            // Nobody else shares it, so the payer bears the whole amount (keeps sums exact:
+            // sum(fairShares) == amount and sum(netBalances) == 0).
+            val payer = trip.families.firstOrNull { it.id == e.payerFamilyId } ?: return emptyMap()
+            return mapOf(payer.id to amount)
+        }
         return weights.mapValues { (_, w) -> amount * w / total }
+    }
+
+    /** Clamps raw stored exclusion values against the family's current members; null when empty. */
+    fun normalizeExclusion(family: Family, raw: MemberExclusion?): MemberExclusion? {
+        if (raw == null) return null
+        val adults = raw.excludedAdults.coerceIn(0, family.adults)
+        val kids = raw.excludedChildIndices
+            .filter { it in 0 until family.children }
+            .distinct()
+            .sorted()
+            .toMutableList()
+        if (adults <= 0 && kids.isEmpty()) return null
+        return MemberExclusion(adults, kids)
+    }
+
+    /** Clamped effective exclusion of [family] on [expense], or null when nobody is excluded. */
+    fun effectiveExclusion(family: Family, expense: Expense): MemberExclusion? =
+        normalizeExclusion(family, expense.excludedMembers[family.id])
+
+    /**
+     * Effective share weight of [family] on [expense] after per-member exclusions.
+     * 0.0 means the whole family (or every member) is excluded and owes nothing for it.
+     */
+    fun effectiveWeight(family: Family, expense: Expense): Double =
+        effectiveWeight(family, effectiveExclusion(family, expense))
+
+    /** Effective share weight of [family] with an explicit (raw or clamped) exclusion. */
+    fun effectiveWeight(family: Family, exclusion: MemberExclusion?): Double {
+        if (exclusion == null) return family.shares
+        val clamped = normalizeExclusion(family, exclusion) ?: return family.shares
+        val remainingAdults = (family.adults - clamped.excludedAdults).coerceAtLeast(0)
+        val excludedKids = clamped.excludedChildIndices.toSet()
+        var childWeightSum = 0.0
+        for (i in 0 until family.children) {
+            if (i in excludedKids) continue
+            childWeightSum += if (family.allFull) 1.0 else family.childWeightAt(i)
+        }
+        return remainingAdults * 1.0 + childWeightSum
     }
 
     /** Fair share of each participating family for one expense, in the expense's own currency. */

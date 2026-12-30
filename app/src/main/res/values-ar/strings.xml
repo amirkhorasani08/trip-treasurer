@@ -362,4 +362,27 @@
     <string name="share_pdf_error">تعذر إنشاء ملف PDF للتقرير.</string>
     <string name="calc_export_pdf">ملف PDF للجدول</string>
     <string name="calc_export_pdf_desc">الجدول كاملًا بعرض غير مقيد في ملف PDF</string>
+
+    <!-- v1.2.3: full text report in PDF & per-member exclusions -->
+    <string name="report_pdf_full_text_heading">النص الكامل للتقرير</string>
+    <string name="expense_exclude_members">استثناء أفراد</string>
+    <string name="expense_exclusions_fmt">المستثنون: %1$s</string>
+    <string name="expense_exclusion_item_fmt">%1$s (%2$s)</string>
+    <string name="exclusion_families_separator">" • "</string>
+    <string name="excl_adult_fmt">−%1$s بالغ</string>
+    <string name="excl_child_fmt">−طفل %1$s</string>
+    <string name="excl_adult_short_fmt">−%1$sب</string>
+    <string name="excl_child_short_fmt">−ط%1$s</string>
+    <string name="exclude_dialog_title_fmt">استثناء أفراد — %1$s</string>
+    <string name="exclude_dialog_subtitle_fmt">حصة العائلة: %1$s</string>
+    <string name="exclude_adults_label">البالغون المستثنون</string>
+    <string name="exclude_children_label">الأطفال المستثنون</string>
+    <string name="exclude_child_option_fmt">%1$s (حصة %2$s)</string>
+    <string name="exclude_preview_fmt">الحصة الفعلية: %1$s من %2$s</string>
+    <string name="exclude_all_members_note">جميع الأفراد مستثنون — لا حصة لهذه العائلة</string>
+    <string name="exclude_clear">مسح</string>
+    <string name="exclude_minus_desc">تقليل</string>
+    <string name="exclude_plus_desc">زيادة</string>
+    <string name="report_expense_line_excluded">• %1$s: %2$s — الدافع: %3$s — مستثنى: %4$s</string>
+    <string name="calc_excel_excluded_fmt">%1$s — مستثنى: %2$s</string>
 </resources>

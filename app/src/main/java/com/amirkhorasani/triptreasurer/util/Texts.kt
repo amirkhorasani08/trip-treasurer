@@ -2,7 +2,9 @@ package com.amirkhorasani.triptreasurer.util
 
 import android.content.Context
 import com.amirkhorasani.triptreasurer.R
+import com.amirkhorasani.triptreasurer.data.Expense
 import com.amirkhorasani.triptreasurer.data.Family
+import com.amirkhorasani.triptreasurer.data.MemberExclusion
 import com.amirkhorasani.triptreasurer.data.SettlementMode
 import com.amirkhorasani.triptreasurer.data.Trip
 import com.amirkhorasani.triptreasurer.data.TripRepository
@@ -65,6 +67,48 @@ object Texts {
         if (distinct.size <= 1) return Fmt.share(ctx, weights.firstOrNull() ?: f.childWeight)
         val sep = ctx.getString(R.string.list_separator)
         return weights.joinToString(sep) { Fmt.share(ctx, it) }
+    }
+
+    /** Compact exclusion summary for one family, e.g. "−۱ بزرگسال، −کودک ۲". */
+    fun exclusionBadgeText(ctx: Context, family: Family, exclusion: MemberExclusion): String {
+        val clamped = TripRepository.normalizeExclusion(family, exclusion) ?: return ""
+        val parts = ArrayList<String>()
+        if (clamped.excludedAdults > 0) {
+            parts.add(ctx.getString(R.string.excl_adult_fmt, Fmt.count(ctx, clamped.excludedAdults)))
+        }
+        for (idx in clamped.excludedChildIndices) {
+            parts.add(ctx.getString(R.string.excl_child_fmt, Fmt.count(ctx, idx + 1)))
+        }
+        return parts.joinToString(ctx.getString(R.string.list_separator))
+    }
+
+    /** Very compact exclusion tag for dense table cells, e.g. "−۱ب، −ک۲". */
+    fun exclusionShortTag(ctx: Context, family: Family, exclusion: MemberExclusion): String {
+        val clamped = TripRepository.normalizeExclusion(family, exclusion) ?: return ""
+        val parts = ArrayList<String>()
+        if (clamped.excludedAdults > 0) {
+            parts.add(ctx.getString(R.string.excl_adult_short_fmt, Fmt.count(ctx, clamped.excludedAdults)))
+        }
+        for (idx in clamped.excludedChildIndices) {
+            parts.add(ctx.getString(R.string.excl_child_short_fmt, Fmt.count(ctx, idx + 1)))
+        }
+        return parts.joinToString(ctx.getString(R.string.list_separator))
+    }
+
+    /** "Ali: −1 adults • Sara: −child 2" for one expense, or "" when nobody is excluded. */
+    fun expenseExclusionsText(ctx: Context, trip: Trip, e: Expense): String {
+        val participantIds = TripRepository.validParticipantIds(trip, e).toSet()
+        val items = ArrayList<String>()
+        for (f in trip.families) {
+            if (f.id !in participantIds) continue
+            val ex = TripRepository.effectiveExclusion(f, e) ?: continue
+            val badge = exclusionBadgeText(ctx, f, ex)
+            if (badge.isNotBlank()) {
+                items.add(ctx.getString(R.string.expense_exclusion_item_fmt, f.name, badge))
+            }
+        }
+        if (items.isEmpty()) return ""
+        return items.joinToString(ctx.getString(R.string.exclusion_families_separator))
     }
 
     fun formatDate(ctx: Context, millis: Long): String = DateCalc.format(ctx, millis)
@@ -185,9 +229,19 @@ object Texts {
         for (e in trip.expenses) {
             val payer = families.firstOrNull { it.id == e.payerFamilyId }?.name ?: "—"
             val currency = TripRepository.expenseCurrency(trip, e)
-            sb.append(
+            val excluded = expenseExclusionsText(ctx, trip, e)
+            val line = if (excluded.isNotBlank()) {
+                ctx.getString(
+                    R.string.report_expense_line_excluded,
+                    e.title,
+                    Fmt.money(ctx, e.amount, currency),
+                    payer,
+                    excluded
+                )
+            } else {
                 ctx.getString(R.string.report_expense_line, e.title, Fmt.money(ctx, e.amount, currency), payer)
-            ).append('\n')
+            }
+            sb.append(line).append('\n')
         }
 
         val multi = trip.currencies.size >= 2

@@ -211,13 +211,19 @@ object XlsxWriter {
             val rn = ++rowNum
             sb.append("<row r=\"$rn\" ht=\"18\" customHeight=\"1\">")
             val payerName = trip.families.firstOrNull { it.id == r.payerFamilyId }?.name ?: "—"
-            val label = ctx.getString(
+            val baseLabel = ctx.getString(
                 R.string.calc_excel_expense_fmt,
                 (idx + 1).toString(),
                 r.expense.title,
                 payerName,
                 Fmt.amountNumber(ctx, r.amount, g.wholeUnits)
             )
+            val exclNote = Texts.expenseExclusionsText(ctx, trip, r.expense)
+            val label = if (exclNote.isNotBlank()) {
+                ctx.getString(R.string.calc_excel_excluded_fmt, baseLabel, exclNote)
+            } else {
+                baseLabel
+            }
             sb.append(cellStr("A$rn", STYLE_TEXT, label))
             for ((ci, f) in trip.families.withIndex()) {
                 val col = columnName(ci + 2)
@@ -281,7 +287,15 @@ object XlsxWriter {
         for ((idx, r) in g.rows.withIndex()) {
             val rn = ++rowNum
             sb.append("<row r=\"$rn\">")
-            sb.append(cellStr("A$rn", STYLE_TEXT, "${idx + 1}. ${r.expense.title}"))
+            val exclNote = Texts.expenseExclusionsText(ctx, trip, r.expense)
+            val impactLabel = "${idx + 1}. ${r.expense.title}"
+            sb.append(
+                cellStr(
+                    "A$rn",
+                    STYLE_TEXT,
+                    if (exclNote.isNotBlank()) ctx.getString(R.string.calc_excel_excluded_fmt, impactLabel, exclNote) else impactLabel
+                )
+            )
             for ((ci, f) in trip.families.withIndex()) {
                 val col = columnName(ci + 2)
                 val participating = r.shares.containsKey(f.id)

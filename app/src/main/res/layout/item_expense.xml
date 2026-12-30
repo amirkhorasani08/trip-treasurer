@@ -80,6 +80,15 @@
             android:textSize="11sp" />
 
         <TextView
+            android:id="@+id/tvExpenseExclusions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/red_debit"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/tvExpenseNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -568,7 +568,7 @@ class FamiliesFragment : Fragment() {
     }
 }
 
-private fun childOrdinalLabel(ctx: Context, number: Int): String = when (number) {
+internal fun childOrdinalLabel(ctx: Context, number: Int): String = when (number) {
     1 -> ctx.getString(R.string.child_ordinal_1)
     2 -> ctx.getString(R.string.child_ordinal_2)
     3 -> ctx.getString(R.string.child_ordinal_3)

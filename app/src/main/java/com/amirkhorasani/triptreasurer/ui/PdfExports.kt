@@ -297,18 +297,18 @@ object PdfExports {
         while (line < lineCount) {
             if (writer.cursorY >= pageBottom - 1f) writer.startPage()
             val yTop = layout.getLineTop(line)
-            val firstLineH = layout.getLineBottom(line) - yTop
+            val firstLineH = (layout.getLineBottom(line) - yTop).toFloat()
             if (writer.cursorY + firstLineH > pageBottom + 0.01f && writer.cursorY > margin + 0.5f) {
                 writer.startPage()
             }
             val avail = pageBottom - writer.cursorY
             var endLine = line + 1
             while (endLine < lineCount) {
-                val h = layout.getLineBottom(endLine) - yTop
+                val h = (layout.getLineBottom(endLine) - yTop).toFloat()
                 if (h > avail + 0.01f) break
                 endLine++
             }
-            val used = layout.getLineBottom(endLine - 1) - yTop
+            val used = (layout.getLineBottom(endLine - 1) - yTop).toFloat()
             if (writer.canvas == null) writer.startPage()
             val pageCanvas = writer.canvas!!
             val save = pageCanvas.save()
